@@ -333,7 +333,8 @@ Página separada (`troca-facil/index.html`) para anúncios de consórcio de veí
 | # | Seção | Conteúdo |
 |---|-------|----------|
 | 0 | **Cabeçalho** | Logo (leva à LP principal da Vero Consórcios: `../index.html`, ou `lp-consorcios.html` no arquivo único), WhatsApp e botão "Simular agora", que leva direto ao formulário. |
-| 1 | **Topo** | No celular, tudo centralizado: "Troca Fácil · Consórcio de Veículos", "Troque de carro sem juros e sem entrada.", a subheadline, os três itens com ícone (avaliação pela FIPE, estratégia de lance, carro novo ou seminovo) e o botão "Simular troca", que leva ao formulário logo abaixo. No computador, o formulário fica à direita. |
+| 1 | **Topo** | Foto de banner no alto (família no carro novo), que esmaece no fundo escuro; o texto e a simulação começam sobre a parte que esmaece, sem cobrir os rostos. No celular, tudo centralizado: "Troca Fácil · Consórcio de Veículos", "Troque de carro sem juros e sem entrada.", a subheadline, os três itens com ícone (avaliação pela FIPE, estratégia de lance, carro novo ou seminovo) e o botão "Simular troca", que leva ao formulário logo abaixo. No computador, o formulário fica à direita. |
+| 1b | **Planos por modelo** | Carrossel de modelos Volkswagen (Tera, Polo, Virtus, Saveiro, T-Cross, Nivus, Taos, Tiguan, ID.4 e Amarok) com foto, valor na Tabela FIPE 0 km, crédito e a **parcela inicial em destaque**. Desliza com o dedo, com as setas, com o teclado ou arrastando com o mouse; os pontos mostram a posição. "Simular este carro" leva o crédito para a simulação. |
 | 2 | **Como Funciona** | Linha do tempo que acompanha a rolagem: a linha se preenche, um carrinho desce por ela e cada etapa acende ao passar pelo meio da tela (Avaliação do Carro, Oferta de Lance, Validação da Contemplação, Faturamento do Bem). |
 | 3 | **Consórcio x Financiamento** | Dois cartões lado a lado (Financiamento x Consórcio, com o selo "Melhor escolha"), barras do valor final pago e a economia. Botões com os valores fixos de R$ 60, 100, 150 e 200 mil. |
 | 4 | **Dúvidas** | Oito perguntas sobre troca com consórcio, em lista única. |
@@ -362,9 +363,26 @@ Página separada (`troca-facil/index.html`) para anúncios de consórcio de veí
 
 O código (`TF-` + 6 letras e números, sem caracteres parecidos como 0/O e 1/I) é criado a cada simulação e enviado ao CRM no campo `codigo_simulacao`. O robô do WhatsApp lê o código na mensagem, busca a simulação no banco e responde na hora com o crédito e a parcela inicial (`analise.parcela_inicial`). Para isso, o CRM precisa receber o lead (`CONFIG.leadEndpoint`). A frase fica em `CONFIG.mensagemProposta`.
 
-**Cálculo da parcela inicial** (`CONFIG.plano`: taxa de administração de 16%, fundo de reserva de 2%, prazo de 100 meses e redutor de 50%):
-- **Troca:** (crédito × 1,18 − valor do carro) ÷ 100 × 0,5. Ex.: carro novo de R$ 150 mil e carro atual de R$ 79.987 na FIPE: (177.000 − 79.987) ÷ 100 × 0,5 = **R$ 485**.
-- **Carta nova (compra):** crédito × 1,18 ÷ 100 × 0,5. Ex.: R$ 100 mil: 118.000 ÷ 100 × 0,5 = **R$ 590**.
+**Cálculo da parcela inicial** (`CONFIG.plano`: taxa de administração de 16%, fundo de reserva de 1,98%, prazo de 100 meses e redutor de 50%; vale para a análise prévia, o carrossel e o comparativo):
+- **Troca:** (crédito × 1,1798 − valor do carro) ÷ 100 × 0,5. Ex.: carro novo de R$ 150 mil e carro atual de R$ 79.987 na FIPE: (176.970 − 79.987) ÷ 100 × 0,5 = **R$ 485**.
+- **Carta nova (compra):** crédito × 1,1798 ÷ 100 × 0,5. Ex.: R$ 100 mil: 117.980 ÷ 100 × 0,5 = **R$ 590**.
+
+**Planos por modelo (carrossel).** Cada cartão mostra o valor do carro na **Tabela FIPE 0 km** (versão de entrada de cada modelo, sem as versões para frotistas e PCD, consulta de dezembro de 2026), o **crédito** (esse valor arredondado para baixo em múltiplos de R$ 5 mil, `CONFIG.carrossel.arredondar`) e a **parcela inicial** (crédito × 1,1798 ÷ 100 × 0,5):
+
+| Modelo | FIPE 0 km | Crédito | Parcela inicial |
+|---|---|---|---|
+| Tera 1.0 MPI | R$ 105.496 | R$ 105.000 | R$ 619 |
+| Polo 1.0 TSI | R$ 107.089 | R$ 105.000 | R$ 619 |
+| Virtus 1.0 TSI | R$ 117.936 | R$ 115.000 | R$ 678 |
+| Saveiro Trendline 1.6 | R$ 121.046 | R$ 120.000 | R$ 708 |
+| T-Cross 200 TSI | R$ 138.566 | R$ 135.000 | R$ 796 |
+| Nivus Comfortline 200 TSI | R$ 145.811 | R$ 145.000 | R$ 855 |
+| Taos Comfortline 250 TSI | R$ 194.726 | R$ 190.000 | R$ 1.121 |
+| Tiguan Allspace R-Line | R$ 291.424 | R$ 290.000 | R$ 1.711 |
+| ID.4 Pro (elétrico) | R$ 299.933 | R$ 295.000 | R$ 1.740 |
+| Amarok Comfortline V6 | R$ 350.746 | R$ 350.000 | R$ 2.065 |
+
+Para atualizar um valor, troque o `data-fipe` do cartão no `troca-facil/index.html` (o crédito e a parcela se recalculam sozinhos) e o mês em `CONFIG.carrossel.referencia`. As fotos dos carros ficam em `troca-facil/assets/img/carros/` (640 × 243, fundo preto) e a foto do topo em `troca-facil/assets/img/topo/familia-carro-novo.webp`.
 
 **Tabela FIPE.** A consulta é feita pelo navegador do visitante na API pública `parallelum.com.br/fipe/api/v1/carros` (marcas → modelos → anos → valor). Ela permite até 500 consultas por dia por visitante, e cada simulação usa 4. As respostas ficam guardadas durante a visita, para não repetir consultas.
 
@@ -373,23 +391,23 @@ O código (`TF-` + 6 letras e números, sem caracteres parecidos como 0/O e 1/I)
 | Premissa | Financiamento | Consórcio |
 |---|---|---|
 | Entrada | 20% | R$ 0 |
-| Taxa | 1,97% a.m. de juros (média de mercado para veículos, Banco Central, outubro/2026) | 16% de taxa de administração + 2% de fundo de reserva, diluídos no prazo |
+| Taxa | 1,97% a.m. de juros (média de mercado para veículos, Banco Central, outubro/2026) | 16% de taxa de administração + 1,98% de fundo de reserva, diluídos no prazo |
 | Custos extras | IOF de ~3% e R$ 1.200 em tarifas, financiados | sem juros |
 | Prazo | 100 meses | 100 meses |
 | Parcela inicial | parcela fixa | com redutor de 50% até a contemplação |
 
 | Carro | Financiamento: parcela / valor final | Consórcio: parcela / valor final | Economia |
 |---|---|---|---|
-| R$ 60 mil | R$ 1.163 / R$ 128.292 | R$ 354 / R$ 70.800 | R$ 57.492 |
-| R$ 100 mil | R$ 1.920 / R$ 211.983 | R$ 590 / R$ 118.000 | R$ 93.983 |
-| R$ 150 mil | R$ 2.866 / R$ 316.597 | R$ 885 / R$ 177.000 | R$ 139.597 |
-| R$ 200 mil | R$ 3.812 / R$ 421.210 | R$ 1.180 / R$ 236.000 | R$ 185.210 |
+| R$ 60 mil | R$ 1.163 / R$ 128.292 | R$ 354 / R$ 70.788 | R$ 57.504 |
+| R$ 100 mil | R$ 1.920 / R$ 211.983 | R$ 590 / R$ 117.980 | R$ 94.003 |
+| R$ 150 mil | R$ 2.866 / R$ 316.597 | R$ 885 / R$ 176.970 | R$ 139.627 |
+| R$ 200 mil | R$ 3.812 / R$ 421.210 | R$ 1.180 / R$ 235.960 | R$ 185.250 |
 
 O CET do financiamento fica em torno de 28% a.a. No consórcio não existe CET: o cartão mostra o custo da taxa de administração e do fundo de reserva dividido pelos anos do plano (2,2% a.a.), com essa explicação no rodapé do bloco.
 
 **Envio para o CRM.** POST JSON para `CONFIG.leadEndpoint`, com `tipo` "troca_facil", `codigo_simulacao`, `mensagem_whatsapp`, `objetivo` ("Troca do carro" ou "Compra de carro"), `valor_novo_veiculo`, `veiculo_atual` (na troca: marca, modelo, ano, combustível, código FIPE, valor FIPE, mês de referência e quitado, ou o valor informado pelo cliente), `compra` (na compra: `comprar_em_meses`, `parcela_ideal`, `recurso_lance`, `valor_recurso_lance`), `analise` (`credito`, `taxa_adm`, `fundo_reserva`, `valor_total_plano`, `abatimento_carro`, `saldo`, `prazo_meses`, `parcela_cheia`, `redutor`, `parcela_inicial`), `nome`, `email`, `celular`, `preferencia_contato`, `melhor_horario`, `aceite_privacidade`, `origem` ("LP Troca Fácil"), `pagina`, `data` e `utm` (inclui `fbclid` dos anúncios do Instagram).
 
-**Eventos (dataLayer).** `troca_iniciada`, `fipe_consultada`, `fipe_erro`, `troca_etapa1`, `lead_troca` (conversão), `proposta_whatsapp` (clique em "Quero receber minha proposta"), `comparativo_valor` e `whatsapp_clique`. O lead também dispara `fbq('track', 'Lead')` com o valor do novo veículo, para otimizar as campanhas do Meta. Cole o Meta Pixel no `<head>` da página.
+**Eventos (dataLayer).** `troca_iniciada`, `fipe_consultada`, `fipe_erro`, `troca_etapa1`, `lead_troca` (conversão), `proposta_whatsapp` (clique em "Quero receber minha proposta"), `plano_simular` (clique em "Simular este carro", com o modelo e o crédito), `comparativo_valor` e `whatsapp_clique`. O lead também dispara `fbq('track', 'Lead')` com o valor do novo veículo, para otimizar as campanhas do Meta. Cole o Meta Pixel no `<head>` da página.
 
 **Campanhas no Instagram.** Use links com UTM, por exemplo `.../lp-troca-facil.html?utm_source=instagram&utm_medium=paid&utm_campaign=troca-facil`. No celular há uma barra fixa "Simular troca" ao rolar.
 
@@ -398,7 +416,9 @@ O CET do financiamento fica em torno de 28% a.a. No consórcio não existe CET: 
 - [ ] Robô do WhatsApp: reconhecer a frase com "LP Troca Fácil" e o código `TF-XXXXXX` e responder com a proposta
 - [ ] Meta Pixel e Google Tag Manager no `<head>`
 - [ ] Imagem de compartilhamento (`og:image`) para quando o link for enviado no WhatsApp ou no Direct
-- [ ] Confirmar a taxa de administração (16%), o fundo de reserva (2%), o prazo (100 meses) e o redutor (50%) com a administradora parceira
+- [ ] Confirmar a taxa de administração (16%), o fundo de reserva (1,98%), o prazo (100 meses) e o redutor (50%) com a administradora parceira
+- [ ] Confirmar a autorização de uso das fotos dos carros e da foto do topo: vieram do site do Consórcio Volkswagen (Volkswagen/Embracon). Se a Vero não tiver essa autorização, troque pelos arquivos do kit da administradora ou por fotos próprias, com os mesmos nomes
+- [ ] Atualizar os valores FIPE do carrossel uma vez por mês
 
 ## Observações
 - **Resultado só depois do cadastro.** O simulador mostra a estimativa apenas após o cadastro, para que o cliente deixe os dados antes de ver o valor.

@@ -653,12 +653,81 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
 
 
 /* ---------- Responsivo ---------- */
+/* ---------- Foto do topo ---------- */
+/* a foto entra como banner no topo; título e simulação começam sobre a parte que esmaece */
+.hero-tf{padding-top:calc(var(--hdr) + 250px)}
+.hero-photo{position:absolute;inset:0 0 auto;height:480px;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hero-photo::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,18,29,.5) 0%,rgba(8,18,29,.05) 24%,rgba(8,18,29,.22) 55%,rgba(8,18,29,.72) 82%,rgba(8,18,29,.85) 100%),
+             linear-gradient(90deg,rgba(8,18,29,.45) 0%,rgba(8,18,29,0) 30%,rgba(8,18,29,0) 70%,rgba(8,18,29,.45) 100%)}
+.hero-tf::after{z-index:1}
+.hero-tf .wrap{z-index:2}
+/* Simulação: o campo do valor pisca de leve quando vem de um cartão do carrossel */
+.sim-tf [data-q="valor"].flash .money{animation:flash 1.4s ease .5s}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px rgba(169,184,203,.55),0 0 26px rgba(169,184,203,.35)}}
+
+/* ---------- Planos por modelo (carrossel) ---------- */
+.planos{margin-top:44px}
+.planos-track{list-style:none;display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+  padding:6px 2px 8px;outline:none;cursor:grab}
+.planos-track::-webkit-scrollbar{display:none}
+.planos-track:focus-visible{box-shadow:0 0 0 2px var(--primary-bright);border-radius:var(--radius-panel)}
+.planos-track.drag{scroll-snap-type:none;cursor:grabbing}
+.planos-track.drag .plano{pointer-events:none}
+.plano{flex:0 0 calc((100% - 36px) / 3);scroll-snap-align:start;display:flex;flex-direction:column;border-radius:var(--radius-panel);overflow:hidden;
+  background:linear-gradient(180deg,#1C2B44 0%,#131F31 100%);border:1px solid var(--border);box-shadow:var(--shadow-md);
+  transition:transform .45s cubic-bezier(.2,.7,.3,1),opacity .45s,border-color .3s}
+.plano:hover{border-color:rgba(169,184,203,.34)}
+.plano-top{padding:22px 22px 0}
+.plano-k{font-size:var(--fs-xs);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+.plano h3{font-family:var(--font-display);font-weight:600;font-size:1.75rem;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.plano-top small{display:block;font-size:var(--fs-sm);color:var(--text-muted);margin-top:2px}
+/* a foto do carro tem fundo preto: com "lighten" o preto dá lugar ao fundo do cartão */
+.plano-img{position:relative;margin-top:4px;background:radial-gradient(50% 44% at 50% 56%,rgba(52,76,112,.85) 0%,rgba(36,54,82,.4) 55%,rgba(28,43,68,0) 100%)}
+.plano-img img{display:block;width:100%;height:auto;mix-blend-mode:lighten;-webkit-user-drag:none;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
+.plano:hover .plano-img img{transform:translateX(8px)}
+.plano-vals{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 22px 0}
+.plano-vals dt{font-size:var(--fs-xs);color:var(--text-muted)}
+.plano-vals dt small{display:block;font-size:.68rem;color:var(--text-faint)}
+.plano-vals dd{margin-top:2px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--text-muted-card)}
+.plano-vals .cred{text-align:right}
+.plano-vals .cred dd{font-family:var(--font-display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em;color:var(--text)}
+.plano-parcela{margin:16px 14px 0;padding:14px 16px 13px;border-radius:var(--radius);background:var(--btn-bg);color:var(--btn-fg);box-shadow:0 18px 36px -22px var(--btn-glow)}
+.plano-parcela>span{font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.plano-parcela b{display:flex;align-items:baseline;gap:4px;margin-top:2px;font-family:var(--font-display);font-weight:600;font-size:2.3rem;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.plano-parcela b i{font-style:normal}
+.plano-parcela b small{font-size:1rem;font-weight:500;letter-spacing:0;opacity:.7}
+.plano-parcela em{display:block;font-style:normal;font-size:var(--fs-xs);opacity:.75;margin-top:3px}
+.plano .btn{margin:14px 14px 16px;justify-content:center}
+.planos-foot{display:flex;align-items:center;gap:16px;margin-top:22px}
+.planos-dots{display:flex;flex-wrap:wrap;gap:6px}
+.planos-dots button{width:8px;height:8px;padding:0;border:0;border-radius:8px;background:rgba(169,184,203,.28);cursor:pointer;transition:width .35s cubic-bezier(.2,.7,.3,1),background .35s}
+.planos-dots button[aria-current]{width:26px;background:var(--primary-bright)}
+.planos-arrows{display:flex;gap:8px;margin-left:auto}
+.pl-arrow{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--glass-btn-border);background:var(--pill-bg);color:var(--text);cursor:pointer;transition:background .25s,opacity .25s}
+.pl-arrow:hover{background:rgba(224,225,221,.12)}
+.pl-arrow:disabled{opacity:.32;cursor:default}
+.pl-arrow .ic{width:18px;height:18px}
+.pl-arrow.prev .ic{transform:rotate(180deg)}
+.planos-note{font-size:var(--fs-xs);font-weight:300;color:var(--text-muted);margin-top:18px;line-height:1.6;text-align:center}
+/* dica de deslizar */
+.planos-track.nudge .plano{animation:nudge 1.3s cubic-bezier(.45,0,.25,1)}
+@keyframes nudge{0%,100%{translate:0 0}40%{translate:-44px 0}}
+
 @media (max-width:1080px){
   .fgrid-tf{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
   /* celular/tablet: informações centralizadas e, depois delas, o botão que leva ao formulário */
   .hero-tf .hero-grid{grid-template-areas:"copy" "extra" "sim";row-gap:26px}
+  .hero-tf{padding-top:calc(var(--hdr) + clamp(176px, 47vw, 340px))}
+  .hero-photo{inset:var(--hdr) 0 auto;height:clamp(240px, 64vw, 460px)}
+  .hero-photo img{object-position:62% 28%}
+  .hero-photo{-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%)}
+  .hero-photo::after{background:linear-gradient(180deg,rgba(8,18,29,.25) 0%,rgba(8,18,29,0) 30%,rgba(8,18,29,.6) 78%,rgba(8,18,29,.8) 100%)}
+  .plano{flex-basis:calc((100% - 18px) / 2)}
   .hero-tf .hero-copy,.hero-tf .hero-extra{text-align:center}
   .hero-tf .sub{margin-left:auto;margin-right:auto}
   .hero-tf .checks{width:fit-content;max-width:100%;margin:0 auto 26px;text-align:left}
@@ -669,6 +738,19 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
   .nav-acts .hdr-wa-m{display:inline-flex}
 }
 @media (max-width:640px){
+  .planos{margin-top:32px}
+  .planos-track{gap:12px;margin:0 -16px;padding:6px 16px 8px;scroll-padding-inline:16px}
+  .plano{flex-basis:84%;transform:scale(.95);opacity:.55}
+  .plano.is-on{transform:none;opacity:1}
+  .plano-top{padding:18px 18px 0}
+  .plano h3{font-size:1.55rem}
+  .plano-vals{padding:4px 18px 0}
+  .plano-parcela b{font-size:2.1rem}
+  .planos-foot{margin-top:18px;gap:12px}
+  .planos-dots{gap:5px}
+  .planos-dots button{width:7px;height:7px}
+  .planos-dots button[aria-current]{width:20px}
+  .pl-arrow{width:40px;height:40px}
   .hero-tf .hero-copy{padding-top:0}
   .hero-tf .sub{font-size:1rem}
   .hero-tf .hero-extra .btn{width:100%}
@@ -753,6 +835,9 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
      1 · TOPO: headline + simulação da troca em 2 etapas
      ============================================================ -->
 <section class="hero hero-tf theme-dark" aria-label="Simule a troca do seu carro">
+  <!-- Foto do topo: no celular fica no alto, como banner, e o texto entra sobre a parte que esmaece;
+       no computador cobre o fundo, escurecida do lado do texto -->
+  <div class="hero-photo" aria-hidden="true"><img src="assets/img/topo/familia-carro-novo.webp" alt="" width="1920" height="1080" decoding="async" fetchpriority="high"></div>
   <div class="wrap hero-grid">
 
     <div class="hero-copy">
@@ -977,6 +1062,173 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
       <a class="btn btn-primary" href="#simulador" data-goto-sim>Simular troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
     </div>
 
+  </div>
+</section>
+
+<!-- ============================================================
+     PLANOS POR MODELO: carrossel com crédito e parcela inicial
+     Os cartões são gerados no build (lista CARROS). O valor de cada carro é o da Tabela FIPE 0 km;
+     o crédito e a parcela são recalculados pelo script com CONFIG.plano e CONFIG.carrossel.
+     ============================================================ -->
+<section class="sec theme-dark planos-sec" id="planos" style="--gx:15%;--gy:0%;--gx2:100%;--gy2:100%">
+  <div class="wrap">
+    <div class="center" data-stagger="100">
+      <span class="label reveal">Planos por modelo</span>
+      <h2 class="h2 reveal">O carro que você quer, <em>com a parcela que cabe no bolso.</em></h2>
+      <p class="lead reveal">Arraste para o lado, escolha o modelo e veja o crédito e a parcela inicial do consórcio.</p>
+    </div>
+    <div class="planos reveal" aria-roledescription="carrossel" aria-label="Planos por modelo de carro">
+      <ul class="planos-track" id="planosTrack" tabindex="0" aria-label="Modelos: use as setas ou arraste para o lado">
+        <li class="plano" data-modelo="Tera" data-fipe="105496" data-codigo-fipe="005557-3">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Tera</h3><small>1.0 MPI</small></div>
+          <div class="plano-img"><img src="assets/img/carros/tera.webp" alt="Volkswagen Tera" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 105.496</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 105.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 619</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Polo" data-fipe="107089" data-codigo-fipe="005534-4">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Polo</h3><small>1.0 TSI</small></div>
+          <div class="plano-img"><img src="assets/img/carros/polo.webp" alt="Volkswagen Polo" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 107.089</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 105.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 619</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Virtus" data-fipe="117936" data-codigo-fipe="005542-5">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Virtus</h3><small>1.0 TSI</small></div>
+          <div class="plano-img"><img src="assets/img/carros/virtus.webp" alt="Volkswagen Virtus" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 117.936</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 115.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 678</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Saveiro" data-fipe="121046" data-codigo-fipe="005531-0">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Saveiro</h3><small>Trendline 1.6</small></div>
+          <div class="plano-img"><img src="assets/img/carros/saveiro.webp" alt="Volkswagen Saveiro" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 121.046</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 120.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 708</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="T-Cross" data-fipe="138566" data-codigo-fipe="005510-7">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>T-Cross</h3><small>200 TSI</small></div>
+          <div class="plano-img"><img src="assets/img/carros/t-cross.webp" alt="Volkswagen T-Cross" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 138.566</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 135.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 796</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Nivus" data-fipe="145811" data-codigo-fipe="005525-5">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Nivus</h3><small>Comfortline 200 TSI</small></div>
+          <div class="plano-img"><img src="assets/img/carros/nivus.webp" alt="Volkswagen Nivus" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 145.811</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 145.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 855</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Taos" data-fipe="194726" data-codigo-fipe="005527-1">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Taos</h3><small>Comfortline 250 TSI</small></div>
+          <div class="plano-img"><img src="assets/img/carros/taos.webp" alt="Volkswagen Taos" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 194.726</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 190.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 1.121</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Tiguan" data-fipe="291424" data-codigo-fipe="005547-6">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Tiguan</h3><small>Allspace R-Line</small></div>
+          <div class="plano-img"><img src="assets/img/carros/tiguan.webp" alt="Volkswagen Tiguan" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 291.424</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 290.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 1.711</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="ID.4" data-fipe="299933" data-codigo-fipe="005560-3">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>ID.4</h3><small>Pro · elétrico</small></div>
+          <div class="plano-img"><img src="assets/img/carros/id4.webp" alt="Volkswagen ID.4" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 299.933</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 295.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 1.740</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+        <li class="plano" data-modelo="Amarok" data-fipe="350746" data-codigo-fipe="005532-8">
+          <div class="plano-top"><span class="plano-k">Volkswagen</span><h3>Amarok</h3><small>Comfortline V6</small></div>
+          <div class="plano-img"><img src="assets/img/carros/amarok.webp" alt="Volkswagen Amarok" width="640" height="243" loading="lazy" decoding="async" draggable="false"></div>
+          <dl class="plano-vals">
+            <div><dt>Valor do carro<small>Tabela FIPE 0 km</small></dt><dd data-pv="fipe">R$ 350.746</dd></div>
+            <div class="cred"><dt>Crédito<small>&nbsp;</small></dt><dd data-pv="credito">R$ 350.000</dd></div>
+          </dl>
+          <div class="plano-parcela">
+            <span>Parcela inicial</span>
+            <b><i data-pv="parcela">R$ 2.065</i><small>/mês</small></b>
+            <em data-pv="nota">em 100 meses, com redutor de 50% até a contemplação</em>
+          </div>
+          <button type="button" class="btn btn-glass" data-plano>Simular este carro <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+        </li>
+      </ul>
+      <div class="planos-foot">
+        <div class="planos-dots" id="planosDots" role="group" aria-label="Escolher modelo"></div>
+        <div class="planos-arrows">
+          <button type="button" class="pl-arrow prev" data-pl="prev" aria-label="Modelo anterior"><svg class="ic"><use href="#i-arrow"/></svg></button>
+          <button type="button" class="pl-arrow" data-pl="next" aria-label="Próximo modelo"><svg class="ic"><use href="#i-arrow"/></svg></button>
+        </div>
+      </div>
+      <p class="planos-note" id="planosNote">Valores de referência da Tabela FIPE (carro 0 km, dezembro de 2026), com o crédito arredondado para baixo. Imagens ilustrativas.</p>
+    </div>
   </div>
 </section>
 
@@ -1215,7 +1467,11 @@ var CONFIG = {
   // Plano de consórcio usado na análise prévia e no comparativo
   //   taxaAdm e fundoReserva: totais do plano · prazo: meses · redutor: parcela reduzida até a contemplação (0.5 = meia parcela)
   //   Parcela inicial = (crédito × (1 + taxa + fundo) − valor do carro na troca) ÷ prazo × redutor
-  plano: { taxaAdm: 0.16, fundoReserva: 0.02, prazo: 100, redutor: 0.5 },
+  plano: { taxaAdm: 0.16, fundoReserva: 0.0198, prazo: 100, redutor: 0.5 },
+
+  // Carrossel "Planos por modelo": crédito = valor FIPE 0 km arredondado para baixo (múltiplos de R$ 5 mil);
+  // parcela inicial = crédito × (1 + taxa + fundo) ÷ prazo × redutor. Os modelos e valores FIPE ficam nos cartões do HTML.
+  carrossel: { arredondar: 5000, referencia: 'dezembro de 2026' },
 
   // Mensagem do botão "Quero receber minha proposta". O código identifica a simulação no CRM:
   // o robô do WhatsApp procura o código (padrão TF-XXXXXX) e responde com a proposta.
@@ -1243,6 +1499,8 @@ var CONFIG = {
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.dataLayer = window.dataLayer || [];
   function track(ev, data) { var o = { event: ev }; for (var k in data) o[k] = data[k]; window.dataLayer.push(o); }
+  var PCTV = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 2 });
+  function pctPlano(x) { return PCTV.format(x * 100) + '%'; }   // 16% e 1,98%
   function brlShort(v) { return 'R$ ' + COMPACT.format(v).replace(/\s?mi$/, ' mi').replace(/\s?mil$/, ' mil'); }
   function waLink(msg) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); }
   function norm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
@@ -1798,12 +2056,100 @@ var CONFIG = {
   var f = CP.financiamento;
   $('#cmpNote').textContent = 'Simulação ilustrativa, com o mesmo prazo nos dois caminhos. Financiamento: entrada de ' + Math.round(f.entrada * 100) + '%, juros de ' + pct(f.taxaMes) +
     ' ao mês (taxa média de mercado para veículos, Banco Central, outubro de 2026), IOF de cerca de ' + Math.round(f.iof * 100) + '% e ' + BRL0.format(f.tarifas) +
-    ' em tarifas, financiados nas parcelas. Consórcio: taxa de administração de ' + Math.round(PL.taxaAdm * 100) + '% e fundo de reserva de ' + Math.round(PL.fundoReserva * 100) +
-    '%, diluídos no prazo, sem juros; parcela com redutor de ' + Math.round(PL.redutor * 100) + '% até a contemplação (depois, a diferença é diluída nas parcelas restantes). ' +
+    ' em tarifas, financiados nas parcelas. Consórcio: taxa de administração de ' + pctPlano(PL.taxaAdm) + ' e fundo de reserva de ' + pctPlano(PL.fundoReserva) +
+    ', diluídos no prazo, sem juros; parcela com redutor de ' + Math.round(PL.redutor * 100) + '% até a contemplação (depois, a diferença é diluída nas parcelas restantes). ' +
     '*No consórcio não existe CET: o percentual é o custo total da taxa de administração e do fundo de reserva dividido pelos anos do plano. ' +
     'A parcela do consórcio é reajustada uma vez por ano, conforme o índice do contrato.';
   $('#cmpSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-cmp]'); if (b) { cmpSet(+b.getAttribute('data-cmp')); track('comparativo_valor', { valor: cmpValor }); } });
   cmpSet(cmpValor);
+
+  /* ---------------- Planos por modelo: carrossel ---------------- */
+  (function () {
+    var box = $('.planos'); if (!box) return;
+    var trackEl = $('#planosTrack'), cards = $$('.plano', trackEl), dotsEl = $('#planosDots');
+    var prev = $('[data-pl="prev"]', box), next = $('[data-pl="next"]', box);
+    var CR = CONFIG.carrossel, fator = (1 + PL.taxaAdm + PL.fundoReserva) / PL.prazo * PL.redutor, atual = -1;
+    var nota = 'em ' + PL.prazo + ' meses, com redutor de ' + Math.round(PL.redutor * 100) + '% até a contemplação';
+    cards.forEach(function (c, i) {
+      var fipe = +c.getAttribute('data-fipe'), cred = Math.floor(fipe / CR.arredondar) * CR.arredondar;
+      c.setAttribute('data-credito', cred);
+      $('[data-pv="fipe"]', c).textContent = BRL0.format(fipe);
+      $('[data-pv="credito"]', c).textContent = BRL0.format(cred);
+      $('[data-pv="parcela"]', c).textContent = BRL0.format(cred * fator);
+      $('[data-pv="nota"]', c).textContent = nota;
+      c.setAttribute('aria-label', c.getAttribute('data-modelo') + ', ' + (i + 1) + ' de ' + cards.length);
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Ver ' + c.getAttribute('data-modelo'));
+      d.addEventListener('click', function () { irPara(i); });
+      dotsEl.appendChild(d);
+    });
+    $('#planosNote').textContent = 'Valores de referência da Tabela FIPE (carro 0 km, ' + CR.referencia + '), com o crédito arredondado para baixo. Consórcio em ' + PL.prazo +
+      ' meses, com taxa de administração de ' + pctPlano(PL.taxaAdm) + ' e fundo de reserva de ' + pctPlano(PL.fundoReserva) + '; parcela inicial com redutor de ' + Math.round(PL.redutor * 100) +
+      '% até a contemplação (depois, a diferença é diluída nas parcelas restantes). Imagens ilustrativas.';
+    var dots = $$('button', dotsEl);
+    function passo() { return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : trackEl.clientWidth; }
+    function irPara(i) {
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      trackEl.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+    function marcar() {
+      var max = trackEl.scrollWidth - trackEl.clientWidth, i = Math.round(trackEl.scrollLeft / passo());
+      if (trackEl.scrollLeft >= max - 4) i = Math.max(i, cards.length - Math.max(1, Math.round(trackEl.clientWidth / passo())));
+      i = Math.max(0, Math.min(cards.length - 1, i));
+      prev.disabled = trackEl.scrollLeft <= 4; next.disabled = trackEl.scrollLeft >= max - 4;
+      if (i === atual) return;
+      atual = i;
+      cards.forEach(function (c, k) { c.classList.toggle('is-on', k === i); });
+      dots.forEach(function (d, k) { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    var raf = 0;
+    trackEl.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; marcar(); }); }, { passive: true });
+    window.addEventListener('resize', marcar);
+    prev.addEventListener('click', function () { irPara(atual - 1); });
+    next.addEventListener('click', function () { irPara(atual + 1); });
+    trackEl.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); irPara(atual + (e.key === 'ArrowRight' ? 1 : -1)); }
+    });
+    // arrastar com o mouse (no celular o próprio navegador desliza com o dedo)
+    var drag = null, moveu = false;
+    trackEl.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: trackEl.scrollLeft }; moveu = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moveu && Math.abs(dx) > 6) { moveu = true; trackEl.classList.add('drag'); }
+      if (moveu) trackEl.scrollLeft = drag.left - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (!drag) return;
+      drag = null;
+      if (moveu) { trackEl.classList.remove('drag'); irPara(Math.round(trackEl.scrollLeft / passo())); }
+    });
+    trackEl.addEventListener('click', function (e) { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+    // "Simular este carro": leva o crédito para a simulação
+    trackEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-plano]'); if (!b) return;
+      var c = b.closest('.plano'), cred = +c.getAttribute('data-credito');
+      setValor(Math.min(N.max, Math.max(N.min, cred)), true);
+      track('plano_simular', { modelo: c.getAttribute('data-modelo'), credito: cred });
+      gotoSim();
+      var campo = $('[data-q="valor"]', front);
+      campo.classList.remove('flash'); void campo.offsetWidth; campo.classList.add('flash');
+    });
+    // dica de que dá para deslizar: os cartões andam um pouco para o lado na primeira vez que aparecem
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        io.disconnect();
+        setTimeout(function () { if (trackEl.scrollLeft < 4) trackEl.classList.add('nudge'); }, 500);
+      }, { threshold: 0.6 });
+      io.observe(trackEl);
+      trackEl.addEventListener('animationend', function () { trackEl.classList.remove('nudge'); });
+    }
+    marcar();
+  })();
 
   /* ---------------- FAQ: uma pergunta aberta por vez ---------------- */
   var faq = $('#faqList');
