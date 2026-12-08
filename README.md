@@ -334,9 +334,9 @@ Página separada (`troca-facil/index.html`) para anúncios de consórcio de veí
 |---|-------|----------|
 | 0 | **Cabeçalho** | Logo (leva à LP principal da Vero Consórcios: `../index.html`, ou `lp-consorcios.html` no arquivo único), WhatsApp e botão "Simular agora", que leva direto ao formulário. |
 | 1 | **Topo** | Foto de banner no alto (família no carro novo), que esmaece no fundo escuro; o texto e a simulação começam sobre a parte que esmaece, sem cobrir os rostos. No celular, tudo centralizado: "Troca Fácil · Consórcio de Veículos", "Troque de carro sem juros e sem entrada.", a subheadline, os três itens com ícone (avaliação pela FIPE, estratégia de lance, carro novo ou seminovo) e o botão "Simular troca", que leva ao formulário logo abaixo. No computador, o formulário fica à direita. |
-| 1b | **Planos por modelo** | Carrossel de modelos Volkswagen (Tera, Polo, Virtus, Saveiro, T-Cross, Nivus, Taos, Tiguan, ID.4 e Amarok) com foto, valor na Tabela FIPE 0 km, crédito e a **parcela inicial em destaque**. Desliza com o dedo, com as setas, com o teclado ou arrastando com o mouse; os pontos mostram a posição. "Simular este carro" leva o crédito para a simulação. |
+| 1b | **Planos por modelo** | Carrossel de modelos Volkswagen (Tera, Polo, Virtus, Saveiro, T-Cross, Nivus, Taos, Tiguan, ID.4 e Amarok) com foto, **valor na Tabela FIPE 0 km** e a **parcela inicial por mês**, os dois em destaque. Ao chegar no cartão, o carro "vira": a foto de lado dá lugar à de frente (no computador, ao passar o mouse). Desliza com o dedo, com as setas, com o teclado ou arrastando com o mouse; os pontos mostram a posição. "Simular este carro" leva o crédito, que não aparece no cartão, para a simulação. |
 | 2 | **Como Funciona** | Linha do tempo que acompanha a rolagem: a linha se preenche, um carrinho desce por ela e cada etapa acende ao passar pelo meio da tela (Avaliação do Carro, Oferta de Lance, Validação da Contemplação, Faturamento do Bem). |
-| 3 | **Consórcio x Financiamento** | Dois cartões lado a lado (Financiamento x Consórcio, com o selo "Melhor escolha"), barras do valor final pago e a economia. Botões com os valores fixos de R$ 60, 100, 150 e 200 mil. |
+| 3 | **Consórcio x Financiamento** | O cliente escolhe o valor do carro no slider, digitando ou nos atalhos de R$ 60, 100, 150 e 200 mil. Dois cartões resumidos lado a lado (Financiamento x Consórcio, com o selo "Melhor escolha"), com o **valor final** em destaque em cada um e a economia no cartão do consórcio. Abaixo, "Com o consórcio, você economiza R$ X" e o botão "Simular minha troca". |
 | 4 | **Dúvidas** | Oito perguntas sobre troca com consórcio, em lista única. |
 | 5 | **Encerramento e rodapé** | Painel final com "Simular minha troca" e WhatsApp; rodapé com BACEN, ABAC, atendimento e redes. |
 
@@ -367,9 +367,9 @@ O código (`TF-` + 6 letras e números, sem caracteres parecidos como 0/O e 1/I)
 - **Troca:** (crédito × 1,1798 − valor do carro) ÷ 100 × 0,5. Ex.: carro novo de R$ 150 mil e carro atual de R$ 79.987 na FIPE: (176.970 − 79.987) ÷ 100 × 0,5 = **R$ 485**.
 - **Carta nova (compra):** crédito × 1,1798 ÷ 100 × 0,5. Ex.: R$ 100 mil: 117.980 ÷ 100 × 0,5 = **R$ 590**.
 
-**Planos por modelo (carrossel).** Cada cartão mostra o valor do carro na **Tabela FIPE 0 km** (versão de entrada de cada modelo, sem as versões para frotistas e PCD, consulta de dezembro de 2026), o **crédito** (esse valor arredondado para baixo em múltiplos de R$ 5 mil, `CONFIG.carrossel.arredondar`) e a **parcela inicial** (crédito × 1,1798 ÷ 100 × 0,5):
+**Planos por modelo (carrossel).** Cada cartão mostra o valor do carro na **Tabela FIPE 0 km** (versão de entrada de cada modelo, sem as versões para frotistas e PCD) e a **parcela inicial por mês**. O **crédito** não aparece: é o valor FIPE arredondado para baixo em múltiplos de R$ 5 mil (`CONFIG.carrossel.arredondar`), usado no cálculo da parcela (crédito × 1,1798 ÷ 100 × 0,5) e levado ao simulador em "Simular este carro". Valores de dezembro de 2026:
 
-| Modelo | FIPE 0 km | Crédito | Parcela inicial |
+| Modelo | FIPE 0 km | Crédito (oculto) | Parcela inicial |
 |---|---|---|---|
 | Tera 1.0 MPI | R$ 105.496 | R$ 105.000 | R$ 619 |
 | Polo 1.0 TSI | R$ 107.089 | R$ 105.000 | R$ 619 |
@@ -382,7 +382,9 @@ O código (`TF-` + 6 letras e números, sem caracteres parecidos como 0/O e 1/I)
 | ID.4 Pro (elétrico) | R$ 299.933 | R$ 295.000 | R$ 1.740 |
 | Amarok Comfortline V6 | R$ 350.746 | R$ 350.000 | R$ 2.065 |
 
-Para atualizar um valor, troque o `data-fipe` do cartão no `troca-facil/index.html` (o crédito e a parcela se recalculam sozinhos) e o mês em `CONFIG.carrossel.referencia`. As fotos dos carros ficam em `troca-facil/assets/img/carros/` (640 × 243, fundo preto) e a foto do topo em `troca-facil/assets/img/topo/familia-carro-novo.webp`.
+**Atualização mensal automática.** Quando o visitante chega perto do carrossel, a página consulta a Tabela FIPE de cada modelo (códigos em `data-fipe-marca`, `data-fipe-modelo` e `data-fipe-ano` de cada cartão) e troca o valor, a parcela e o mês da frase "Valores de referência da Tabela FIPE (carro 0 km, mês de ano). Imagens ilustrativas." pela referência mais recente. Se a consulta falhar, ficam os valores gravados no cartão (`data-fipe`). Para desligar, use `CONFIG.carrossel.atualizarFipe: false`. Se a FIPE deixar de listar um modelo 0 km, troque os códigos do cartão.
+
+**Fotos dos carros.** Ficam em `troca-facil/assets/img/carros/`, duas por modelo, com fundo transparente (640 × 272): `modelo-lado.webp` e `modelo-frente.webp`. A foto do topo fica em `troca-facil/assets/img/topo/familia-carro-novo.webp`.
 
 **Tabela FIPE.** A consulta é feita pelo navegador do visitante na API pública `parallelum.com.br/fipe/api/v1/carros` (marcas → modelos → anos → valor). Ela permite até 500 consultas por dia por visitante, e cada simulação usa 4. As respostas ficam guardadas durante a visita, para não repetir consultas.
 
@@ -396,14 +398,16 @@ Para atualizar um valor, troque o `data-fipe` do cartão no `troca-facil/index.h
 | Prazo | 100 meses | 100 meses |
 | Parcela inicial | parcela fixa | com redutor de 50% até a contemplação |
 
-| Carro | Financiamento: parcela / valor final | Consórcio: parcela / valor final | Economia |
+Exemplos com os atalhos (o slider calcula qualquer valor de R$ 30 mil a R$ 500 mil, `CONFIG.comparativo.min` e `max`):
+
+| Carro | Financiamento: parcela / valor final | Consórcio: parcela inicial / valor final | Economia |
 |---|---|---|---|
 | R$ 60 mil | R$ 1.163 / R$ 128.292 | R$ 354 / R$ 70.788 | R$ 57.504 |
 | R$ 100 mil | R$ 1.920 / R$ 211.983 | R$ 590 / R$ 117.980 | R$ 94.003 |
 | R$ 150 mil | R$ 2.866 / R$ 316.597 | R$ 885 / R$ 176.970 | R$ 139.627 |
 | R$ 200 mil | R$ 3.812 / R$ 421.210 | R$ 1.180 / R$ 235.960 | R$ 185.250 |
 
-O CET do financiamento fica em torno de 28% a.a. No consórcio não existe CET: o cartão mostra o custo da taxa de administração e do fundo de reserva dividido pelos anos do plano (2,2% a.a.), com essa explicação no rodapé do bloco.
+O CET do financiamento fica em torno de 28% a.a. No consórcio, a taxa aparece como 0,18% a.m. ((16% + 1,98%) ÷ 100 meses) e o CET como 2,2% a.a. (o mesmo custo dividido pelos anos do plano). Abaixo dos cartões fica uma frase única: "Simulação meramente ilustrativa, para comparar os dois caminhos no mesmo prazo, com taxas e juros pela média de mercado."
 
 **Envio para o CRM.** POST JSON para `CONFIG.leadEndpoint`, com `tipo` "troca_facil", `codigo_simulacao`, `mensagem_whatsapp`, `objetivo` ("Troca do carro" ou "Compra de carro"), `valor_novo_veiculo`, `veiculo_atual` (na troca: marca, modelo, ano, combustível, código FIPE, valor FIPE, mês de referência e quitado, ou o valor informado pelo cliente), `compra` (na compra: `comprar_em_meses`, `parcela_ideal`, `recurso_lance`, `valor_recurso_lance`), `analise` (`credito`, `taxa_adm`, `fundo_reserva`, `valor_total_plano`, `abatimento_carro`, `saldo`, `prazo_meses`, `parcela_cheia`, `redutor`, `parcela_inicial`), `nome`, `email`, `celular`, `preferencia_contato`, `melhor_horario`, `aceite_privacidade`, `origem` ("LP Troca Fácil"), `pagina`, `data` e `utm` (inclui `fbclid` dos anúncios do Instagram).
 
@@ -418,7 +422,7 @@ O CET do financiamento fica em torno de 28% a.a. No consórcio não existe CET: 
 - [ ] Imagem de compartilhamento (`og:image`) para quando o link for enviado no WhatsApp ou no Direct
 - [ ] Confirmar a taxa de administração (16%), o fundo de reserva (1,98%), o prazo (100 meses) e o redutor (50%) com a administradora parceira
 - [ ] Confirmar a autorização de uso das fotos dos carros e da foto do topo: vieram do site do Consórcio Volkswagen (Volkswagen/Embracon). Se a Vero não tiver essa autorização, troque pelos arquivos do kit da administradora ou por fotos próprias, com os mesmos nomes
-- [ ] Atualizar os valores FIPE do carrossel uma vez por mês
+- [ ] Uma vez por mês, conferir se o carrossel mostra o mês de referência novo da FIPE (a atualização é automática; se não mudar, atualize os `data-fipe` dos cartões)
 
 ## Observações
 - **Resultado só depois do cadastro.** O simulador mostra a estimativa apenas após o cadastro, para que o cliente deixe os dados antes de ver o valor.
