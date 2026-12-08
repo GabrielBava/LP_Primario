@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<!-- Modo claro/escuro: aplica a escolha salva antes da pintura (evita piscar) -->
-<script>try{if(localStorage.getItem('vero-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 
 <!-- ============================================================
      SEO / compartilhamento
@@ -25,7 +23,7 @@
      RASTREAMENTO — cole aqui o Meta Pixel (Instagram/Facebook) e o Google Tag Manager.
      Eventos enviados ao window.dataLayer:
        troca_iniciada · fipe_consultada · fipe_erro · troca_etapa1 · lead_troca
-       comparativo_valor · whatsapp_clique · tema_alterado
+       proposta_whatsapp · comparativo_valor · whatsapp_clique
      O lead também dispara fbq('track', 'Lead') e gtag('event', 'generate_lead') quando existirem.
      ============================================================ -->
 
@@ -46,8 +44,6 @@
    Fonte: assets/css/design-tokens.css
    A página alterna blocos no TEMA ESCURO e no TEMA CLARO do manual
    (classes .theme-dark / .theme-light), criando contraste entre seções.
-   MODO CLARO (botão sol/lua no topo): html[data-theme="light"] aplica os
-   tokens claros também aos blocos escuros (ajustes no fim do CSS).
    ============================================================ */
 :root{
   /* Paleta base */
@@ -92,7 +88,7 @@
   color-scheme:dark;
 }
 /* ---------- TEMA CLARO (e modo claro da página inteira) ---------- */
-.theme-light,html[data-theme="light"],html[data-theme="light"] .theme-dark{
+.theme-light{
   --bg-app:#CFD3D6; --bg-shell:#ECEDEA; --bg-sidebar:#E4E6E2; --bg-card:#FFFFFF; --bg-card-2:#F3F4F2; --card-top:#FFFFFF;
   --bg-active:rgba(65,90,119,.12); --border:rgba(65,90,119,.14); --border-soft:rgba(65,90,119,.10);
   --primary:#415A77; --primary-bright:#415A77; --primary-dark:#1B263B;
@@ -162,7 +158,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:500;letter-spacing:.02em;padding:5px 11px;border-radius:var(--radius-pill);background:var(--pill-bg);border:1px solid var(--tag-border);color:var(--icon-soft);white-space:nowrap}
 .tag .ic{width:13px;height:13px;stroke-width:2}
 .tag-ok{background:rgba(140,197,162,.12);border-color:rgba(140,197,162,.24);color:var(--success)}
-.theme-light .tag-ok,html[data-theme="light"] .tag-ok{background:rgba(47,125,85,.10);border-color:rgba(47,125,85,.2)}
+.theme-light .tag-ok{background:rgba(47,125,85,.10);border-color:rgba(47,125,85,.2)}
 
 /* ---------- Botões (pílula) ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font);font-weight:500;font-size:.92rem;line-height:1.2;padding:15px 28px;border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s}
@@ -191,9 +187,6 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
 /* Logotipo Vero Consórcios: versão negativa (texto Névoa) nos fundos escuros e versão original no modo claro */
 .logo{display:inline-flex;align-items:center;color:var(--text);flex:0 0 auto}
 .logo-img{display:block;height:44px;width:auto}
-.logo-pos{display:none}
-html[data-theme="light"] .logo-neg{display:none}
-html[data-theme="light"] .logo-pos{display:block}
 .ftr .logo-img{height:72px}
 /* Menu "Ecossistema": painel com o logo da Vero Planejamento (abre em nova guia) */
 /* WhatsApp no cabeçalho */
@@ -202,13 +195,6 @@ html[data-theme="light"] .logo-pos{display:block}
 .hdr-wa:hover{color:#fff}
 .hdr-wa-m{display:none;margin-left:auto;width:44px;height:44px;border-radius:var(--radius-pill);border:1px solid var(--glass-btn-border);background:var(--pill-bg);color:var(--text);align-items:center;justify-content:center}
 .hdr-wa-m svg{width:20px;height:20px;fill:currentColor}
-/* Modo claro/escuro: só o ícone */
-.theme-tg{order:5;margin-left:-16px;position:relative;width:40px;height:40px;flex:0 0 auto;border-radius:50%;border:1px solid var(--glass-btn-border);background:var(--pill-bg);color:var(--text);display:inline-grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s,transform .2s}
-.theme-tg:hover{background:var(--pill-active);border-color:var(--primary);transform:rotate(-12deg)}
-.theme-tg .ic{grid-area:1/1;width:18px;height:18px;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .3s}
-.theme-tg .i-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
-html[data-theme="light"] .theme-tg .i-sun{opacity:0;transform:rotate(90deg) scale(.4)}
-html[data-theme="light"] .theme-tg .i-moon{opacity:1;transform:none}
 
 /* ============================================================
    1 · TOPO + SIMULAÇÃO DA TROCA (escuro profundo)
@@ -313,24 +299,7 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 /* ============================================================
    2 · COMO FUNCIONA (trilha 1 → 4)
    ============================================================ */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:60px;position:relative}
 /* Trilha 1 → 2 → 3 → 4: preenche em sequência e o destaque percorre os passos */
-.rail{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-bottom:8px}
-.rail-track{position:absolute;left:calc((100% - 3 * var(--gap)) / 8);right:calc((100% - 3 * var(--gap)) / 8);top:50%;height:2px;margin-top:-1px;background:rgba(169,184,203,.14);border-radius:2px;overflow:hidden}
-.rail-fill{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#415A77,#A9B8CB);transition:transform .8s cubic-bezier(.4,.1,.2,1)}
-.node{justify-self:center;position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:.92rem;color:var(--text-muted);background:#0B1724;border:1px solid rgba(169,184,203,.25);transition:background .45s,color .45s,border-color .45s,box-shadow .45s,transform .45s}
-.node.on{background:#1B263B;color:var(--text);border-color:rgba(169,184,203,.55)}
-.node.cur{background:var(--mist);color:var(--ink);border-color:var(--mist);transform:scale(1.08);box-shadow:0 0 0 7px rgba(224,225,221,.08),0 0 28px rgba(169,184,203,.5)}
-.step{position:relative;padding:26px var(--pad) 24px;display:flex;flex-direction:column}
-.step-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
-.step-n{font-family:var(--font-display);font-weight:500;font-size:2.6rem;letter-spacing:-.03em;line-height:1;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3{font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:8px}
-.step p{font-size:var(--fs-md);font-weight:300;line-height:1.6;color:var(--text-muted-card)}
-.step ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
-.step .gi,.step .step-n{transition:background .45s,color .45s,border-color .45s,filter .45s}
-.step.active{border-color:rgba(169,184,203,.42);transform:translateY(-6px);box-shadow:var(--shadow-lg),0 0 0 1px rgba(169,184,203,.16),0 26px 50px -24px rgba(119,141,169,.65)}
-.step.active .gi{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
-.step.active .step-n{filter:brightness(1.25)}
 .sec-cta{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px}
 .sec-cta p{font-size:var(--fs-sm);font-weight:300;color:var(--text-muted)}
 .sec-cta.stack{flex-direction:column;gap:12px}
@@ -446,35 +415,6 @@ html:has(dialog[open]){overflow:hidden}
   .js .reveal{opacity:1;transform:none}
 }
 
-/* ============================================================
-   MODO CLARO — html[data-theme="light"]
-   Os blocos escuros recebem os tokens claros; aqui ficam só os
-   ajustes de superfícies com cor fixa. Os blocos alternam entre
-   off-white e névoa para manter o contraste entre seções.
-   ============================================================ */
-html[data-theme="light"] .sec.theme-dark{--sec-bg:#F7F8F6}
-html[data-theme="light"] .sec,html[data-theme="light"] .ftr{--sheet-shadow:0 -22px 44px -26px rgba(13,27,42,.22)}
-html[data-theme="light"] .hdr{background:rgba(247,248,246,.72);border-bottom-color:rgba(13,27,42,.08)}
-html[data-theme="light"] .hdr.scrolled{background:rgba(247,248,246,.94);box-shadow:0 12px 30px -20px rgba(13,27,42,.35)}
-html[data-theme="light"] .hdr-wa:hover{color:#415A77}
-html[data-theme="light"] .hero{background:#F7F8F6}
-html[data-theme="light"] .hero::before{background:radial-gradient(900px 640px at 76% 24%,rgba(119,141,169,.38),transparent 62%),radial-gradient(700px 520px at 0% 100%,rgba(169,184,203,.3),transparent 60%),radial-gradient(500px 300px at 30% 0%,rgba(119,141,169,.18),transparent 70%)}
-html[data-theme="light"] .hero::after{background-image:linear-gradient(rgba(13,27,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(13,27,42,.045) 1px,transparent 1px)}
-html[data-theme="light"] .sim::before{background:radial-gradient(closest-side,rgba(119,141,169,.3),transparent)}
-html[data-theme="light"] .sim-face{background:linear-gradient(160deg,#FFFFFF,#F7F8F6 60%) padding-box,linear-gradient(160deg,rgba(65,90,119,.4),rgba(65,90,119,.08) 42%,rgba(65,90,119,.24)) border-box;box-shadow:0 30px 60px -24px rgba(13,27,42,.35),0 0 0 1px rgba(255,255,255,.6)}
-html[data-theme="light"] .seg button[aria-checked="true"]{box-shadow:0 1px 2px rgba(13,27,42,.10),0 6px 14px -8px rgba(13,27,42,.30)}
-html[data-theme="light"] .rail-track{background:rgba(65,90,119,.15)}
-html[data-theme="light"] .node{background:#FFFFFF;border-color:rgba(65,90,119,.25)}
-html[data-theme="light"] .node.on{background:#E0E1DD;color:#0D1B2A;border-color:rgba(65,90,119,.4)}
-html[data-theme="light"] .node.cur{background:#0D1B2A;color:#FFFFFF;border-color:#0D1B2A;box-shadow:0 0 0 7px rgba(13,27,42,.06),0 0 26px rgba(65,90,119,.4)}
-html[data-theme="light"] .step.active{border-color:rgba(65,90,119,.4);box-shadow:var(--shadow-lg),0 0 0 1px rgba(65,90,119,.12),0 26px 50px -24px rgba(65,90,119,.5)}
-html[data-theme="light"] .selo{filter:brightness(0);opacity:.62}
-html[data-theme="light"] .final{border-color:rgba(65,90,119,.16);box-shadow:0 40px 80px -44px rgba(13,27,42,.4);
-  background:radial-gradient(640px 360px at 100% 0%,rgba(119,141,169,.3),transparent 70%),radial-gradient(420px 280px at 0% 100%,rgba(169,184,203,.22),transparent 70%),linear-gradient(160deg,#FFFFFF,#F4F5F3)}
-html[data-theme="light"] .final::after{background-image:linear-gradient(rgba(13,27,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(13,27,42,.04) 1px,transparent 1px)}
-html[data-theme="light"] .ftr{background:#E4E6E2}
-html[data-theme="light"] .mbar{background:rgba(247,248,246,.94)}
-html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 
 /* ============================================================
    RESPONSIVO
@@ -483,12 +423,9 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
   .hdr-wa-m{display:inline-flex}
   .nav{gap:10px}
   .logo{order:-2;margin-right:auto}
-  .theme-tg{order:-1;margin-left:0;width:44px;height:44px}
   .hdr-wa-m{margin-left:0}
 }
 @media (max-width:1080px){
-.steps{grid-template-columns:repeat(2,1fr)}
-  .rail{display:none}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
@@ -518,7 +455,6 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
   .money input{font-size:1.75rem}
   .f input{padding:0 12px;font-size:.9rem}
   .f-wide{grid-column:1/-1}
-.steps{grid-template-columns:minmax(0,1fr)}
   .qa summary{padding:17px 18px;font-size:.96rem}
   .qa .a{padding:0 18px 18px}
   .btn{white-space:normal;text-align:center}
@@ -533,7 +469,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 @media (max-width:400px){
   .nav{gap:6px}
   .hdr .logo-img{height:38px}
-  .theme-tg,.hdr-wa-m{width:40px;height:40px;flex:0 0 auto}
+.hdr-wa-m{width:40px;height:40px;flex:0 0 auto}
 }
 
 /* ============================================================
@@ -545,15 +481,15 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 
 /* ---------- Cabeçalho enxuto (sem menu: a página tem um único objetivo) ---------- */
 .nav-acts{margin-left:auto;display:flex;align-items:center;gap:12px}
-.nav-acts .theme-tg{order:0;margin-left:0}
 .nav-acts .hdr-wa-m{display:none;margin-left:0}
-.nav-acts .btn-sm{padding:10px 18px}
+.nav-acts .btn-sm{padding:10px 18px;white-space:nowrap}
 
 /* ---------- Topo ---------- */
 .hero-tf .hero-copy{padding-top:12px}
 .hero-tf h1{font-size:clamp(2.3rem,4.6vw,3.8rem)}
 .hero-tf .sub{max-width:540px}
 .hero-tf .checks{margin:28px 0 30px}
+.hero-tf .hero-extra .btn{min-width:220px}
 
 /* ---------- Simulador da troca ---------- */
 .sim-tf{max-width:480px}
@@ -576,7 +512,8 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
 .f2-pick fieldset{margin:2px 0 12px}
 .sim-tf .money input{font-size:1.9rem}
 .sim-tf input[type=range]{margin:14px 0 6px}
-.sim-tf .chips{margin:12px 0 2px}
+.sim-tf .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0 2px}
+.sim-tf .chips button{padding:8px 4px;white-space:nowrap;text-align:center}
 
 /* bloco "seu carro atual" (consulta na Tabela FIPE) */
 .car-box{margin:6px 0 16px;padding:16px 16px 14px;border-radius:var(--radius-lg);border:1px solid var(--border);background:rgba(224,225,221,.025)}
@@ -623,34 +560,83 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
 .hint-q[hidden]{display:none}
 .mode-box[hidden]{display:none}
 /* resumo depois do envio */
-.res-sum{list-style:none;margin:18px auto 4px;max-width:360px;display:grid;gap:8px;text-align:left}
-.res-sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:var(--radius);background:var(--pill-bg);border:1px solid var(--border-soft);font-size:var(--fs-sm);color:var(--text-muted)}
+/* ---------- Resultado: análise prévia com a parcela borrada ---------- */
+.analise{margin:16px 0 14px;padding:16px;border-radius:var(--radius-lg);border:1px solid var(--border);background:rgba(224,225,221,.03)}
+.analise-k{display:block;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px}
+.res-sum{list-style:none;display:grid;gap:6px;text-align:left}
+.res-sum li{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:var(--radius);background:var(--pill-bg);border:1px solid var(--border-soft);font-size:var(--fs-sm);color:var(--text-muted)}
 .res-sum li b{color:var(--text);font-weight:500;text-align:right}
+.parcela-lock{position:relative;margin-top:10px;padding:14px 16px;border-radius:var(--radius);background:var(--btn-bg);color:var(--btn-fg);overflow:hidden;text-align:left}
+.parcela-lock span{display:block;font-size:var(--fs-sm);font-weight:500;opacity:.8}
+.parcela-lock b{display:inline-block;font-family:var(--font-display);font-weight:600;font-size:2rem;letter-spacing:-.02em;line-height:1.15;margin-top:2px;
+  filter:blur(7px);opacity:.85;-webkit-user-select:none;user-select:none;pointer-events:none}
+.parcela-lock small{display:block;font-size:var(--fs-xs);opacity:.7;margin-top:2px}
+.lock-ic{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(13,27,42,.1);font-style:normal}
+.lock-ic .ic{width:20px;height:20px}
+.btn-wa .ic{width:20px;height:20px;fill:currentColor;stroke:none}
+.btn-wa{animation:waPulse 2.4s ease-in-out 1s infinite}
+@keyframes waPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,225,221,.45)}60%{box-shadow:0 0 0 12px rgba(224,225,221,0)}}
+.proposta-note{font-size:var(--fs-xs);color:var(--text-muted);text-align:center;line-height:1.5;margin-top:10px}
 
-/* ---------- Como funciona: 4 etapas ---------- */
-.steps.s4 .step p{min-height:0}
+/* ---------- Como funciona: linha do tempo que acompanha a rolagem ---------- */
+.flow{--p:0;position:relative;max-width:720px;margin:48px auto 0}
+.flow-line{position:absolute;left:27px;top:28px;bottom:28px;width:2px;border-radius:2px;background:rgba(65,90,119,.16)}
+.flow-fill{position:absolute;left:0;right:0;top:0;height:100%;border-radius:2px;transform-origin:top;transform:scaleY(var(--p));background:linear-gradient(180deg,#415A77,#1B263B)}
+.flow-car{position:absolute;left:50%;top:calc(var(--p) * 100%);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;
+  background:#0D1B2A;color:#E0E1DD;box-shadow:0 0 0 4px rgba(13,27,42,.08),0 8px 18px -6px rgba(13,27,42,.5);opacity:calc(var(--p) * 40);transition:opacity .2s}
+.flow-car .ic{width:16px;height:16px}
+.flow-list{list-style:none;display:grid;gap:22px}
+.flow-step{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;align-items:start}
+.flow-node{position:relative;z-index:1;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#FFFFFF;border:1px solid rgba(65,90,119,.22);color:#778DA9;
+  transition:background .45s,color .45s,border-color .45s,box-shadow .45s,transform .45s}
+.flow-node .ic{width:24px;height:24px}
+.flow-card{padding:20px 22px;border-radius:var(--radius-lg);background:var(--card-grad);border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  opacity:.38;transform:translateX(14px);transition:opacity .55s,transform .55s cubic-bezier(.2,.7,.3,1),box-shadow .45s,border-color .45s}
+.flow-n{display:block;font-size:var(--fs-xs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px}
+.flow-card h3{font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:6px}
+.flow-card p{font-size:var(--fs-md);font-weight:300;line-height:1.6;color:var(--text-muted-card)}
+.flow-tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.flow-step.on .flow-card{opacity:1;transform:none}
+.flow-step.on .flow-node{background:#E0E1DD;color:#0D1B2A;border-color:rgba(65,90,119,.4)}
+.flow-step.cur .flow-node{background:#0D1B2A;color:#FFFFFF;border-color:#0D1B2A;transform:scale(1.06);box-shadow:0 0 0 7px rgba(13,27,42,.07),0 12px 26px -10px rgba(13,27,42,.55)}
+.flow-step.cur .flow-card{border-color:rgba(65,90,119,.35);box-shadow:var(--shadow-lg)}
 
 /* ---------- Comparativo Consórcio x Financiamento ---------- */
-.cmp{max-width:900px;margin:44px auto 0}
-.cmp-val{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:22px}
-.cmp-val p{font-size:var(--fs-sm);color:var(--text-muted)}
-.cmp-val p b{color:var(--text);font-weight:600}
-.cmp-val .chips{justify-content:center;margin:0}
-.cmp-wrap{border:1px solid var(--border);border-radius:var(--radius-panel);overflow:hidden;background:var(--card-grad);box-shadow:var(--shadow-md)}
-.cmpt{width:100%;border-collapse:collapse;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
-.cmpt th,.cmpt td{padding:15px 20px;text-align:right;border-bottom:1px solid var(--border-soft)}
-.cmpt th:first-child,.cmpt td:first-child{text-align:left;color:var(--text-muted);font-weight:400}
-.cmpt thead th{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--text);vertical-align:bottom;padding-top:20px}
-.cmpt thead th small{display:block;font-family:var(--font);font-size:var(--fs-xs);font-weight:400;color:var(--text-muted);margin-top:2px}
-.cmpt tbody tr:last-child td{border-bottom:0}
-.cmpt td{color:var(--text-muted-card)}
-.cmpt .best{background:rgba(119,141,169,.10);color:var(--text);font-weight:500}
-.cmpt thead .best .tag{display:flex;width:max-content;margin:0 0 8px auto}
-.cmpt{table-layout:fixed}
-.cmpt th:first-child{width:30%}
-.cmpt td small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--text-muted);margin-top:1px}
-.cmpt tr.total td{font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--text)}
-.cmpt tr.total td.best{font-size:1.15rem}
+.cmp{max-width:880px;margin:44px auto 0}
+.seg4{grid-template-columns:repeat(4,minmax(0,1fr));max-width:520px;margin:0 auto}
+.seg4 button{white-space:nowrap}
+.cmp-cap{text-align:center;font-size:var(--fs-sm);color:var(--text-muted);margin:14px 0 22px}
+.cmp-cap b{color:var(--text);font-weight:600}
+.vs{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.vs-card{position:relative;border-radius:var(--radius-panel);padding:22px 22px 18px;background:var(--card-grad);border:1px solid var(--border);box-shadow:var(--shadow-md)}
+.vs-card header{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-bottom:14px;margin-bottom:4px;border-bottom:1px solid var(--border-soft)}
+.vs-k{font-family:var(--font-display);font-weight:600;font-size:1.25rem;letter-spacing:-.01em;color:var(--text)}
+.vs-card header small{font-size:var(--fs-xs);color:var(--text-muted)}
+/* selo "Melhor escolha" no topo do cartão: os dois cabeçalhos ficam com a mesma altura e as linhas alinham */
+.vs-card header .tag{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);margin:0;background:#1F3B3A;border-color:rgba(140,197,162,.45);box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+.vs-card.best{border-color:rgba(169,184,203,.6);background:linear-gradient(160deg,#26385A,#1B263B 60%);
+  box-shadow:0 0 0 1px rgba(169,184,203,.35),0 0 40px -6px rgba(119,141,169,.55),var(--shadow-lg)}
+.vs-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--border-soft)}
+.vs-row:last-child{border-bottom:0;padding-top:14px}
+.vs-row dt{font-size:var(--fs-sm);color:var(--text-muted)}
+.vs-row dd{text-align:right;font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.vs-row dd small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--text-muted);margin-top:1px}
+.vs-row:last-child dt{color:var(--text);font-weight:500}
+.vs-row:last-child dd{font-family:var(--font-display);font-weight:600;font-size:1.2rem}
+.vs-card:not(.best) dd{color:var(--text-muted-card)}
+.vs-badge{position:absolute;left:50%;top:38px;transform:translateX(-50%);z-index:2;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-display);font-weight:700;font-size:.78rem;letter-spacing:.04em;color:#0D1B2A;background:#E0E1DD;box-shadow:0 0 0 6px var(--sec-bg),0 8px 20px -6px rgba(0,0,0,.6)}
+.vs-bars{margin-top:18px;padding:18px 22px;border-radius:var(--radius-lg);background:rgba(224,225,221,.03);border:1px solid var(--border)}
+.vs-bars-k{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--text-muted);margin-bottom:12px}
+.vs-bar{display:grid;grid-template-columns:110px minmax(0,1fr) auto;grid-template-areas:"l b v";align-items:center;gap:12px;margin-top:10px}
+.vs-bar>span{grid-area:l;font-size:var(--fs-sm);color:var(--text-muted)}
+.vs-bar>b{grid-area:v;font-family:var(--font-display);font-weight:600;font-size:var(--fs-md);color:var(--text-muted-card);font-variant-numeric:tabular-nums}
+.vs-bar>i{grid-area:b;height:12px;border-radius:12px;background:rgba(224,225,221,.05);overflow:hidden}
+.vs-bar em{display:block;height:100%;width:0;border-radius:12px;background:rgba(224,225,221,.28);transition:width 1.1s cubic-bezier(.3,.8,.3,1)}
+.vs-bar.con>b{color:var(--text)}
+.vs-bar.con em{background:linear-gradient(90deg,#415A77,#A9B8CB)}
+.cmp.grown .vs-bar em{width:var(--w)}
+.cmp.grown .vs-bar.con em{transition-delay:.2s}
 .cmp-save{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--btn-bg);color:var(--btn-fg);box-shadow:0 22px 44px -24px var(--btn-glow)}
 .cmp-save span{font-size:var(--fs-sm);font-weight:500;opacity:.8}
 .cmp-save b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1}
@@ -665,42 +651,55 @@ fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button
 /* ---------- Rodapé enxuto ---------- */
 .fgrid-tf{grid-template-columns:1.3fr 1fr 1fr}
 
-/* ---------- Modo claro ---------- */
-html[data-theme="light"] .car-box{background:#F7F8F6}
-html[data-theme="light"] .fipe-bar{background:rgba(255,255,255,.2)}
-html[data-theme="light"] .fipe-bar i{background:linear-gradient(90deg,#A9B8CB,#E0E1DD)}
-html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1080px){
-  .steps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fgrid-tf{grid-template-columns:1fr 1fr}
 }
+@media (max-width:980px){
+  /* celular/tablet: informações centralizadas e, depois delas, o botão que leva ao formulário */
+  .hero-tf .hero-grid{grid-template-areas:"copy" "extra" "sim";row-gap:26px}
+  .hero-tf .hero-copy,.hero-tf .hero-extra{text-align:center}
+  .hero-tf .sub{margin-left:auto;margin-right:auto}
+  .hero-tf .checks{width:fit-content;max-width:100%;margin:0 auto 26px;text-align:left}
+}
 @media (max-width:760px){
+  .nav-acts{gap:8px}
   .nav-acts .hdr-wa{display:none}
   .nav-acts .hdr-wa-m{display:inline-flex}
-  .nav-acts .btn-sm{display:none}
 }
 @media (max-width:640px){
   .hero-tf .hero-copy{padding-top:0}
+  .hero-tf .sub{font-size:1rem}
+  .hero-tf .hero-extra .btn{width:100%}
   .sim-tf .sim-face{padding:20px 16px 16px}
+  .sim-tf .chips button{font-size:.74rem}
   .car-box{padding:14px 12px 12px}
-  .steps.s4{grid-template-columns:minmax(0,1fr)}
   .f2-pick{grid-template-columns:minmax(0,1fr)}
-  .cmpt th,.cmpt td{padding:12px 10px;font-size:var(--fs-sm)}
-  .cmpt thead th{font-size:.9rem}
-  .cmpt thead .best .tag{font-size:.62rem;padding:3px 8px;margin-bottom:6px}
-  .cmpt th:first-child{width:28%}
-  .cmp-val .chips{gap:5px}
-  .cmp-val .chips button{padding:7px 10px;font-size:.74rem}
-  .cmpt tr.total td{font-size:.92rem}
-  .cmpt tr.total td.best{font-size:1rem}
+  .flow-line{left:21px}
+  .flow-step{grid-template-columns:44px minmax(0,1fr);gap:12px}
+  .flow-node{width:44px;height:44px}
+  .flow-node .ic{width:20px;height:20px}
+  .flow-card{padding:16px 16px 14px}
+  .flow-card h3{font-size:1.08rem}
+  .seg4 button{font-size:.76rem;padding:10px 2px}
+  .vs{gap:22px}
+  .vs-card{padding:16px 12px 12px}
+  .vs-k{font-size:1.02rem}
+  .vs-card header .tag{font-size:.6rem;padding:3px 7px}
+  .vs-row{flex-direction:column;align-items:flex-start;gap:1px;padding:9px 0}
+  .vs-row dt{font-size:var(--fs-xs)}
+  .vs-row dd{text-align:left;font-size:var(--fs-sm)}
+  .vs-row:last-child dd{font-size:1.02rem}
+  .vs-badge{top:24px;width:30px;height:30px;font-size:.62rem;box-shadow:0 0 0 4px var(--sec-bg),0 8px 20px -6px rgba(0,0,0,.6)}
+  .vs-bars{padding:14px}
+  .vs-bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "b b";gap:6px 10px}
   .cmp-save{flex-direction:column;align-items:stretch;text-align:center}
   .cmp-save .btn{width:100%}
   .fgrid-tf{grid-template-columns:1fr}
 }
-@media (max-width:380px){
-  .cmpt th,.cmpt td{padding:11px 7px}
+@media (max-width:400px){
+  .nav-acts .btn-sm{padding:9px 13px;font-size:.74rem}
 }
 </style>
 </head>
@@ -727,8 +726,6 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8a.8.8 0 0 1 .8-.8H15z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.8 2.8 0 0 1 5.5 0V17"/></symbol>
   <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16.04 3C9.0 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.9-1.8a12.7 12.7 0 0 0 5.94 1.5h.01c7.03 0 12.74-5.7 12.74-12.73 0-3.4-1.32-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.39-1.48l-.39-.23-4.1 1.07 1.1-4-.25-.41a10.55 10.55 0 0 1-1.62-5.6c0-5.84 4.75-10.6 10.6-10.6 2.83 0 5.49 1.1 7.49 3.11a10.52 10.52 0 0 1 3.1 7.5c0 5.85-4.75 10.6-10.53 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58a9.58 9.58 0 0 1-1.77-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8z"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
 </svg>
@@ -738,14 +735,14 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
      ============================================================ -->
 <header class="hdr" id="hdr">
   <div class="wrap nav">
-    <a class="logo" href="#topo" aria-label="Vero Consórcios, voltar ao início">
-      <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="158" height="44" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="158" height="44" decoding="async">
+    <!-- O logo leva à LP principal da Vero Consórcios (no arquivo único: lp-consorcios.html) -->
+    <a class="logo" href="../index.html" data-lp-principal aria-label="Vero Consórcios, ir para a página principal">
+      <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="158" height="44" decoding="async">
     </a>
     <div class="nav-acts">
       <a class="hdr-wa" href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e quero trocar de carro." data-wa-origem="numero_topo" aria-label="WhatsApp (51) 98912-1113"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>(51) 98912-1113</a>
-      <a class="btn btn-primary btn-sm" href="#simulador" data-goto-sim>Simular troca</a>
       <a class="hdr-wa-m" href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e quero trocar de carro." data-wa-origem="numero_topo" aria-label="WhatsApp (51) 98912-1113"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
-      <button type="button" class="theme-tg" id="themeTg" aria-label="Ativar modo claro" title="Modo claro"><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sm" href="#simulador" data-goto-sim>Simular agora</a>
     </div>
   </div>
 </header>
@@ -777,7 +774,7 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
                 <li><span>2</span>Seus dados</li>
               </ol>
             </div>
-            <h2 class="sim-title">Simule a sua troca</h2>
+            <h2 class="sim-title" id="simTitulo">Simule a sua troca</h2>
             <p class="sim-desc">Leva menos de 1 minuto.</p>
 
             <fieldset data-q="objetivo">
@@ -854,12 +851,27 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
               </div>
             </div>
 
-            <!-- Novo carro: só o prazo -->
+            <!-- Compra (sem troca): quando pretende comprar, parcela ideal e recurso para lance -->
             <div class="mode-box" data-mode-box="novo" hidden>
-              <fieldset data-q="prazo">
-                <legend class="sim-label">Em quanto tempo quer pagar?</legend>
-                <div class="pick" role="radiogroup" aria-label="Prazo" id="tPrazos"></div>
+              <fieldset data-q="quando">
+                <legend class="sim-label">Em quanto tempo pensa em comprar?</legend>
+                <div class="pick" role="radiogroup" aria-label="Em quanto tempo pensa em comprar" id="tQuando"></div>
               </fieldset>
+              <div class="fld" data-q="parcela">
+                <label class="sim-label" for="tParcela">Qual a parcela ideal para você?</label>
+                <div class="money"><span>R$</span><input id="tParcela" type="text" inputmode="numeric" autocomplete="off" placeholder="0"><small>por mês</small></div>
+              </div>
+              <fieldset data-q="lance">
+                <legend class="sim-label">Você tem algum recurso para dar de lance?</legend>
+                <div class="seg" role="radiogroup" aria-label="Recurso para lance">
+                  <button type="button" role="radio" aria-checked="false" data-v="Sim">Sim</button>
+                  <button type="button" role="radio" aria-checked="false" data-v="Não">Não</button>
+                </div>
+              </fieldset>
+              <div class="fld" data-q="valorLance" id="lanceBox" hidden>
+                <label class="sim-label" for="tLance">Quanto você tem disponível para o lance?</label>
+                <div class="money"><span>R$</span><input id="tLance" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+              </div>
             </div>
 
             <p class="err" id="err1" role="alert"></p>
@@ -933,10 +945,21 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
               </div>
               <div class="done-msg">
                 <span class="done-ic"><svg class="ic"><use href="#i-check"/></svg></span>
-                <h2 class="sim-title" tabindex="-1" id="resTitle">Recebemos seus dados!</h2>
-                <p class="sim-desc" id="resTxt">Um especialista vai entrar em contato para montar o plano da sua troca.</p>
-                <ul class="res-sum" id="resSum"></ul>
+                <h2 class="sim-title" tabindex="-1" id="resTitle">Sua análise prévia está pronta!</h2>
+                <p class="sim-desc" id="resTxt">Receba agora no WhatsApp a proposta completa com o valor da sua parcela.</p>
               </div>
+              <div class="analise">
+                <span class="analise-k">Análise prévia</span>
+                <ul class="res-sum" id="resSum"></ul>
+                <div class="parcela-lock">
+                  <span>Parcela inicial estimada</span>
+                  <b id="resParcela" aria-hidden="true">R$ 0</b>
+                  <small>com redutor de 50% até a contemplação</small>
+                  <i class="lock-ic"><svg class="ic"><use href="#i-lock"/></svg></i>
+                </div>
+              </div>
+              <a class="btn btn-primary btn-block btn-wa" id="tProposta" href="#" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 32 32"><use href="#i-wa"/></svg>Quero receber minha proposta</a>
+              <p class="proposta-note" id="resNota">A proposta chega na hora pelo WhatsApp da Vero Consórcios.</p>
               <button type="button" class="backlink" id="tRestart">Fazer nova simulação</button>
             </div>
           </div>
@@ -951,7 +974,7 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
         <li><span class="gi"><svg class="ic"><use href="#i-check"/></svg></span>Estratégia de lance para antecipar a troca</li>
         <li><span class="gi"><svg class="ic"><use href="#i-check"/></svg></span>Carro novo ou seminovo, de qualquer marca</li>
       </ul>
-      <a class="btn btn-glass" href="#como-funciona">Como funciona <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-primary" href="#simulador" data-goto-sim>Simular troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
     </div>
 
   </div>
@@ -965,37 +988,49 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
     <div class="center" data-stagger="100">
       <span class="label reveal">Como Funciona</span>
       <h2 class="h2 reveal">Da avaliação do seu carro à <em>chave na mão</em>.</h2>
-      <p class="lead reveal">Quatro etapas, com um especialista ao seu lado do começo ao fim.</p>
+      <p class="lead reveal">Quatro etapas, com um especialista ao seu lado do começo ao fim. Role a tela e acompanhe.</p>
     </div>
-    <div class="steps s4" data-stagger="420" data-sequence>
-      <div class="rail" aria-hidden="true">
-        <div class="rail-track"><span class="rail-fill"></span></div>
-        <span class="node">1</span><span class="node">2</span><span class="node">3</span><span class="node">4</span>
-      </div>
-      <article class="step card lift reveal">
-        <div class="step-h"><span class="step-n">01</span><span class="gi"><svg class="ic"><use href="#i-search"/></svg></span></div>
-        <h3>Avaliação do Carro</h3>
-        <p>Avaliamos o seu carro atual pela Tabela FIPE e pelas condições do veículo para saber quanto ele vale na troca.</p>
-        <ul><li class="tag">Tabela FIPE</li><li class="tag">Vistoria</li></ul>
-      </article>
-      <article class="step card lift reveal">
-        <div class="step-h"><span class="step-n">02</span><span class="gi"><svg class="ic"><use href="#i-target"/></svg></span></div>
-        <h3>Oferta de Lance</h3>
-        <p>O valor do seu carro vira lance no grupo de consórcio, com a estratégia certa para antecipar a contemplação.</p>
-        <ul><li class="tag">Estratégia</li><li class="tag">Lance</li></ul>
-      </article>
-      <article class="step card lift reveal">
-        <div class="step-h"><span class="step-n">03</span><span class="gi"><svg class="ic"><use href="#i-trophy"/></svg></span></div>
-        <h3>Validação da Contemplação</h3>
-        <p>Acompanhamos a assembleia e a confirmação da contemplação pela administradora, com a análise de crédito.</p>
-        <ul><li class="tag">Assembleia</li><li class="tag">Aprovação</li></ul>
-      </article>
-      <article class="step card lift reveal">
-        <div class="step-h"><span class="step-n">04</span><span class="gi"><svg class="ic"><use href="#i-key"/></svg></span></div>
-        <h3>Faturamento do Bem</h3>
-        <p>Com a carta liberada, o novo carro é faturado no seu nome, com poder de compra à vista na negociação.</p>
-        <ul><li class="tag">Nota fiscal</li><li class="tag">Carro novo</li></ul>
-      </article>
+    <!-- Linha do tempo: a linha se preenche conforme a rolagem e cada etapa acende ao passar pelo meio da tela -->
+    <div class="flow" id="flow">
+      <div class="flow-line" aria-hidden="true"><i class="flow-fill"></i><span class="flow-car"><svg class="ic"><use href="#i-car"/></svg></span></div>
+      <ol class="flow-list">
+        <li class="flow-step">
+          <span class="flow-node"><svg class="ic"><use href="#i-search"/></svg></span>
+          <div class="flow-card">
+            <span class="flow-n">Etapa 1 de 4</span>
+            <h3>Avaliação do Carro</h3>
+            <p>Avaliamos o seu carro atual pela Tabela FIPE e pelas condições do veículo para saber quanto ele vale na troca.</p>
+            <ul class="flow-tags"><li class="tag">Tabela FIPE</li><li class="tag">Vistoria</li></ul>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-node"><svg class="ic"><use href="#i-target"/></svg></span>
+          <div class="flow-card">
+            <span class="flow-n">Etapa 2 de 4</span>
+            <h3>Oferta de Lance</h3>
+            <p>O valor do seu carro vira lance no grupo de consórcio, com a estratégia certa para antecipar a contemplação.</p>
+            <ul class="flow-tags"><li class="tag">Estratégia</li><li class="tag">Lance</li></ul>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-node"><svg class="ic"><use href="#i-trophy"/></svg></span>
+          <div class="flow-card">
+            <span class="flow-n">Etapa 3 de 4</span>
+            <h3>Validação da Contemplação</h3>
+            <p>Acompanhamos a assembleia e a confirmação da contemplação pela administradora, com a análise de crédito.</p>
+            <ul class="flow-tags"><li class="tag">Assembleia</li><li class="tag">Aprovação</li></ul>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-node"><svg class="ic"><use href="#i-key"/></svg></span>
+          <div class="flow-card">
+            <span class="flow-n">Etapa 4 de 4</span>
+            <h3>Faturamento do Bem</h3>
+            <p>Com a carta liberada, o novo carro é faturado no seu nome, com poder de compra à vista na negociação.</p>
+            <ul class="flow-tags"><li class="tag">Nota fiscal</li><li class="tag">Carro novo</li></ul>
+          </div>
+        </li>
+      </ol>
     </div>
     <div class="sec-cta stack reveal">
       <a class="btn btn-primary" href="#simulador" data-goto-sim>Simular minha troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
@@ -1014,18 +1049,24 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
       <h2 class="h2 reveal">Faça as contas antes de <em>trocar de carro</em>.</h2>
       <p class="lead reveal">O mesmo carro, no mesmo prazo: veja quanto você paga em cada caminho.</p>
     </div>
-    <div class="cmp reveal" data-rv="zoom">
-      <div class="cmp-val">
-        <p>Comparativo para um carro de <b id="cmpValor">R$ 100.000</b></p>
-        <div class="chips" id="cmpChips" aria-label="Valor do carro no comparativo"></div>
+    <div class="cmp reveal" data-rv="zoom" id="cmp">
+      <div class="seg seg4 cmp-seg" role="radiogroup" aria-label="Valor do carro" id="cmpSeg"></div>
+      <p class="cmp-cap">Carro de <b id="cmpValor">R$ 100.000</b> em <b id="cmpPrazo">100 meses</b></p>
+      <div class="vs">
+        <article class="vs-card">
+          <header><span class="vs-k">Financiamento</span><small>média de mercado</small></header>
+          <dl id="vsFin"></dl>
+        </article>
+        <span class="vs-badge" aria-hidden="true">VS</span>
+        <article class="vs-card best">
+          <header><span class="tag tag-ok"><svg class="ic"><use href="#i-check"/></svg>Melhor escolha</span><span class="vs-k">Consórcio</span><small>Vero Consórcios</small></header>
+          <dl id="vsCon"></dl>
+        </article>
       </div>
-      <div class="cmp-wrap">
-        <table class="cmpt" aria-label="Comparativo entre consórcio e financiamento">
-          <thead>
-            <tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Financiamento<small>média de mercado</small></th><th scope="col" class="best"><span class="tag tag-ok"><svg class="ic"><use href="#i-check"/></svg>Melhor</span>Consórcio<small>Vero Consórcios</small></th></tr>
-          </thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
+      <div class="vs-bars" aria-label="Valor final pago em cada caminho">
+        <span class="vs-bars-k">Valor final pago</span>
+        <div class="vs-bar"><span>Financiamento</span><b id="barFinV"></b><i><em id="barFin"></em></i></div>
+        <div class="vs-bar con"><span>Consórcio</span><b id="barConV"></b><i><em id="barCon"></em></i></div>
       </div>
       <div class="cmp-save">
         <div><span>Com o consórcio, você economiza</span><b id="cmpEco">R$ 0</b></div>
@@ -1062,7 +1103,7 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
       <details class="qa"><summary>Posso comprar carro novo ou seminovo?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
         <div class="a"><p>Sim. Com a carta de crédito liberada, você escolhe o carro, novo ou seminovo, de qualquer marca, e negocia com poder de compra à vista, conforme as regras do grupo.</p></div></details>
       <details class="qa"><summary>E se eu não quiser trocar, só comprar um carro?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-        <div class="a"><p>Também dá. Na simulação, escolha <b>Comprar um carro</b>, informe o valor e o prazo, e um especialista monta o plano com você.</p></div></details>
+        <div class="a"><p>Também dá. Na simulação, escolha <b>Comprar um carro</b>, informe o valor, em quanto tempo pensa em comprar e a parcela ideal, e receba a sua análise prévia na hora.</p></div></details>
     </div>
 
     <div class="final theme-dark reveal" data-rv="zoom">
@@ -1087,8 +1128,8 @@ html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
   <div class="wrap">
     <div class="fgrid fgrid-tf">
       <div>
-        <a class="logo" href="#topo" aria-label="Vero Consórcios, voltar ao início">
-          <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async">
+        <a class="logo" href="../index.html" data-lp-principal aria-label="Vero Consórcios, ir para a página principal">
+          <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async">
         </a>
         <div class="seals">
           <img class="selo" src="assets/img/selos/bacen.png" alt="BACEN, Banco Central do Brasil" width="45" height="56" style="--h:56px" loading="lazy" decoding="async">
@@ -1166,19 +1207,25 @@ var CONFIG = {
 
   // Valor do novo veículo (slider e sugestões)
   novo: { min: 30000, max: 500000, padrao: 100000, chips: [60000, 100000, 150000, 200000] },
-  // Prazos para quem vai comprar um carro (sem troca)
-  prazos: [48, 60, 72, 80],
+  // Compra (sem troca): em quanto tempo pensa em comprar
+  quando: [6, 12, 18, 24],
   // Marcas que aparecem primeiro na busca (nomes como estão na FIPE)
   marcasTop: ['GM - Chevrolet', 'VW - VolksWagen', 'Fiat', 'Toyota', 'Hyundai', 'Jeep', 'Honda', 'Renault', 'Ford', 'Nissan', 'BYD', 'Peugeot', 'Citroën', 'Caoa Chery', 'Mitsubishi'],
 
-  // Comparativo Consórcio x Financiamento (mesmo carro, mesmo prazo)
+  // Plano de consórcio usado na análise prévia e no comparativo
+  //   taxaAdm e fundoReserva: totais do plano · prazo: meses · redutor: parcela reduzida até a contemplação (0.5 = meia parcela)
+  //   Parcela inicial = (crédito × (1 + taxa + fundo) − valor do carro na troca) ÷ prazo × redutor
+  plano: { taxaAdm: 0.16, fundoReserva: 0.02, prazo: 100, redutor: 0.5 },
+
+  // Mensagem do botão "Quero receber minha proposta". O código identifica a simulação no CRM:
+  // o robô do WhatsApp procura o código (padrão TF-XXXXXX) e responde com a proposta.
+  mensagemProposta: 'Olá! Vim pela LP Troca Fácil e quero receber a minha proposta de consórcio. Código da simulação: {codigo}',
+
+  // Comparativo Consórcio x Financiamento (mesmo carro, mesmo prazo do plano)
   comparativo: {
-    prazo: 60,
-    chips: [60000, 100000, 150000, 200000],
+    valores: [60000, 100000, 150000, 200000], padrao: 100000,
     // Financiamento: taxa média de mercado para veículos de pessoa física (Banco Central, série 20749, outubro/2026)
-    financiamento: { entrada: 0.20, taxaMes: 0.0197, iof: 0.03, tarifas: 1200 },
-    // Consórcio: taxa de administração e fundo de reserva totais, diluídos no prazo, sem juros
-    consorcio: { taxaAdm: 0.15, fundoReserva: 0.02 }
+    financiamento: { entrada: 0.20, taxaMes: 0.0197, iof: 0.03, tarifas: 1200 }
   }
 };
 
@@ -1231,24 +1278,6 @@ var CONFIG = {
   function onScrollHdr() { hdr.classList.toggle('scrolled', window.scrollY > 20); }
   window.addEventListener('scroll', onScrollHdr, { passive: true }); onScrollHdr();
 
-  /* ---------------- Modo claro / escuro ---------------- */
-  var root = document.documentElement, themeTg = $('#themeTg'), metaTheme = $('meta[name="theme-color"]');
-  function applyTheme(t) {
-    var light = t === 'light';
-    root.setAttribute('data-theme', light ? 'light' : 'dark');
-    themeTg.setAttribute('aria-label', light ? 'Ativar modo escuro' : 'Ativar modo claro');
-    themeTg.title = light ? 'Modo escuro' : 'Modo claro';
-    if (metaTheme) metaTheme.setAttribute('content', light ? '#F7F8F6' : '#0D1B2A');
-  }
-  applyTheme(root.getAttribute('data-theme'));
-  themeTg.addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    if (document.startViewTransition && !reduceMotion) document.startViewTransition(function () { applyTheme(next); });
-    else applyTheme(next);
-    try { localStorage.setItem('vero-tema', next); } catch (e) { /* navegação privada: vale só nesta visita */ }
-    track('tema_alterado', { tema: next });
-  });
-
   /* ==================================================================
      SIMULAÇÃO DA TROCA — Etapa 1
      Troca: valor do novo veículo + carro atual (marca, modelo e ano na Tabela FIPE) + quitado
@@ -1260,7 +1289,7 @@ var CONFIG = {
   window.addEventListener('resize', syncH);
 
   var N = CONFIG.novo;
-  var st = { objetivo: 'troca', valor: N.padrao, prazo: '', quitado: '', manual: false, valorManual: 0, marca: null, modelo: null, ano: null, fipe: null };
+  var st = { objetivo: 'troca', valor: N.padrao, quando: '', parcelaIdeal: 0, lance: '', valorLance: 0, quitado: '', manual: false, valorManual: 0, marca: null, modelo: null, ano: null, fipe: null };
   var started = false;
   function markStarted() { if (!started) { started = true; track('troca_iniciada', { objetivo: st.objetivo }); } }
 
@@ -1271,6 +1300,7 @@ var CONFIG = {
       $$('[data-obj]', front).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
       $$('[data-mode-box]', front).forEach(function (x) { x.hidden = x.getAttribute('data-mode-box') !== st.objetivo; });
       $('#err1').textContent = '';
+      $('#simTitulo').textContent = st.objetivo === 'troca' ? 'Simule a sua troca' : 'Simule o seu carro novo';
       markStarted();
       if (st.objetivo === 'troca') carregarMarcas();
     });
@@ -1293,10 +1323,8 @@ var CONFIG = {
   function setValor(v, sync) {
     st.valor = v; renderValor(); markStarted();
     var box = $('[data-q="valor"]', front); box.classList.remove('invalid'); $('.err', box).textContent = '';
-    if (sync) cmpSet(clampV(v));
   }
   rangeEl.addEventListener('input', function () { setValor(fromPos(+rangeEl.value), false); });
-  rangeEl.addEventListener('change', function () { cmpSet(st.valor); });
   $('#tChips').addEventListener('click', function (e) { var b = e.target.closest('[data-chip]'); if (b) setValor(+b.getAttribute('data-chip'), true); });
   valTxt.addEventListener('input', function () {
     var d = valTxt.value.replace(/\D/g, '').slice(0, 7), n = d ? parseInt(d, 10) : 0;
@@ -1306,8 +1334,8 @@ var CONFIG = {
   valTxt.addEventListener('blur', function () { setValor(clampV(st.valor || N.padrao), true); });
   valTxt.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); valTxt.blur(); } });
 
-  /* prazo (só para quem vai comprar sem troca) */
-  $('#tPrazos').innerHTML = CONFIG.prazos.map(function (p) { return '<button type="button" role="radio" aria-checked="false" data-v="' + p + '">' + p + ' meses</button>'; }).join('');
+  /* compra (sem troca): em quanto tempo pensa em comprar */
+  $('#tQuando').innerHTML = CONFIG.quando.map(function (p) { return '<button type="button" role="radio" aria-checked="false" data-v="' + p + '">' + p + ' meses</button>'; }).join('');
 
   /* escolhas de um toque: prazo, quitado */
   function bindPicks(scope, store, onPick) {
@@ -1327,6 +1355,7 @@ var CONFIG = {
   bindPicks(front, st, function (key, v) {
     markStarted();
     if (key === 'quitado') $('#quitadoHint').hidden = v !== 'Não';
+    if (key === 'lance') { $('#lanceBox').hidden = v !== 'Sim'; if (v === 'Sim') setTimeout(function () { $('#tLance').focus({ preventScroll: true }); }, 50); }
   });
 
   /* ---------------- Tabela FIPE ---------------- */
@@ -1520,6 +1549,21 @@ var CONFIG = {
     st.valorManual = n; $('#fipeManual').classList.remove('invalid');
   });
 
+  /* campos de valor em reais (parcela ideal e recurso para lance) */
+  function campoReais(input, chave, box) {
+    input.addEventListener('input', function () {
+      var d = input.value.replace(/\D/g, '').slice(0, 7), n = d ? parseInt(d, 10) : 0;
+      input.value = d ? NUM.format(n) : '';
+      st[chave] = n; $(box, front).classList.remove('invalid');
+    });
+  }
+  campoReais($('#tParcela'), 'parcelaIdeal', '[data-q="parcela"]');
+  campoReais($('#tLance'), 'valorLance', '[data-q="valorLance"]');
+
+  /* o aviso some assim que todos os campos marcados forem corrigidos */
+  function revalida() { setTimeout(function () { if (!$$('.invalid', front).some(function (x) { return !x.closest('[hidden]'); })) $('#err1').textContent = ''; }, 0); }
+  front.addEventListener('input', revalida); front.addEventListener('change', revalida); front.addEventListener('click', revalida);
+
   /* validação da etapa 1 */
   function falta(sel, msg, foco) { var el = $(sel, front); if (el) el.classList.add('invalid'); return { msg: msg, foco: foco }; }
   $('#tNext').addEventListener('click', function () {
@@ -1531,14 +1575,19 @@ var CONFIG = {
       else if (!st.modelo) erros.push(falta('[data-q="modelo"]', 'Escolha o modelo do seu carro.', $('#tModelo')));
       else if (!st.fipe) erros.push(falta('[data-q="ano"]', 'Escolha o ano do seu carro para consultar a FIPE.', anoSel));
       if (!st.quitado) erros.push(falta('[data-q="quitado"]', 'Conte se o seu carro está quitado.', $('[data-q="quitado"] [data-v]', front)));
-    } else if (!st.prazo) erros.push(falta('[data-q="prazo"]', 'Escolha o prazo.', $('[data-q="prazo"] [data-v]', front)));
+    } else {
+      if (!st.quando) erros.push(falta('[data-q="quando"]', 'Escolha em quanto tempo pensa em comprar.', $('[data-q="quando"] [data-v]', front)));
+      if (!st.parcelaIdeal) erros.push(falta('[data-q="parcela"]', 'Informe a parcela ideal para você.', $('#tParcela')));
+      if (!st.lance) erros.push(falta('[data-q="lance"]', 'Conte se você tem recurso para dar de lance.', $('[data-q="lance"] [data-v]', front)));
+      else if (st.lance === 'Sim' && !st.valorLance) erros.push(falta('[data-q="valorLance"]', 'Informe quanto você tem para o lance.', $('#tLance')));
+    }
     if (erros.length) {
       $('#err1').textContent = erros.length === 1 ? erros[0].msg : 'Falta pouco: ' + erros[0].msg.charAt(0).toLowerCase() + erros[0].msg.slice(1);
       if (erros[0].foco) erros[0].foco.focus();
       return;
     }
     $('#err1').textContent = '';
-    track('troca_etapa1', { objetivo: st.objetivo, valor_novo: st.valor, valor_carro: Math.round(valorCarro()), prazo: st.prazo || null, quitado: st.quitado || null });
+    track('troca_etapa1', { objetivo: st.objetivo, valor_novo: st.valor, valor_carro: Math.round(valorCarro()), quando: st.quando || null, quitado: st.quitado || null });
     flip(true);
     setTimeout(function () { $('#fNome').focus({ preventScroll: true }); }, reduceMotion ? 0 : 650);
   });
@@ -1604,20 +1653,41 @@ var CONFIG = {
       .catch(function () { /* falha silenciosa: a confirmação aparece mesmo assim */ })
       .then(function () { clearTimeout(t); end(); });
   }
+  /* Análise prévia: parcela inicial = (crédito × (1 + taxa + fundo) − carro na troca) ÷ prazo × redutor */
+  var PL = CONFIG.plano;
+  function analise() {
+    var troca = st.objetivo === 'troca', total = st.valor * (1 + PL.taxaAdm + PL.fundoReserva);
+    var abate = troca ? valorCarro() : 0, saldo = Math.max(0, total - abate), cheia = saldo / PL.prazo;
+    return { credito: st.valor, total: Math.round(total), abate: Math.round(abate), saldo: Math.round(saldo), prazo: PL.prazo,
+             parcelaCheia: Math.round(cheia), parcela: Math.round(cheia * PL.redutor) };
+  }
+  // código curto que identifica a simulação no CRM e na mensagem do WhatsApp (ex.: TF-7K2M9Q)
+  function codigoSimulacao() {
+    var A = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', r = new Uint32Array(6), out = '';
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(r);
+    else for (var i = 0; i < 6; i++) r[i] = Math.floor(Math.random() * 4294967295);
+    for (var k = 0; k < 6; k++) out += A[r[k] % A.length];
+    return 'TF-' + out;
+  }
   var resultShown = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!validate()) return;
-    var troca = st.objetivo === 'troca';
+    var troca = st.objetivo === 'troca', a = analise(), codigo = codigoSimulacao();
+    var msg = CONFIG.mensagemProposta.replace('{codigo}', codigo);
     var lead = {
       tipo: 'troca_facil',
+      codigo_simulacao: codigo,
+      mensagem_whatsapp: msg,
       objetivo: troca ? 'Troca do carro' : 'Compra de carro',
       valor_novo_veiculo: st.valor,
-      prazo_meses: troca ? null : +st.prazo,
       veiculo_atual: !troca ? null : (st.manual
         ? { consulta: 'informado pelo cliente', valor: st.valorManual, quitado: st.quitado }
         : { consulta: 'Tabela FIPE', marca: st.fipe.marca, modelo: st.fipe.modelo, ano: st.fipe.ano, combustivel: st.fipe.combustivel,
             codigo_fipe: st.fipe.codigo, valor_fipe: st.fipe.valor, mes_referencia: st.fipe.mes, quitado: st.quitado }),
+      compra: troca ? null : { comprar_em_meses: +st.quando, parcela_ideal: st.parcelaIdeal, recurso_lance: st.lance, valor_recurso_lance: st.lance === 'Sim' ? st.valorLance : 0 },
+      analise: { credito: a.credito, taxa_adm: PL.taxaAdm, fundo_reserva: PL.fundoReserva, valor_total_plano: a.total, abatimento_carro: a.abate,
+                 saldo: a.saldo, prazo_meses: a.prazo, parcela_cheia: a.parcelaCheia, redutor: PL.redutor, parcela_inicial: a.parcela },
       nome: $('#fNome').value.trim(),
       email: $('#fEmail').value.trim(),
       celular: cel.value.replace(/\D/g, ''),
@@ -1634,19 +1704,26 @@ var CONFIG = {
     postLead(lead, function () {
       btn.disabled = false;
       if (resultShown) return; resultShown = true;
-      $('#resTitle').textContent = 'Recebemos seus dados, ' + lead.nome.split(' ')[0] + '!';
-      $('#resTxt').textContent = 'Um especialista vai entrar em contato ' + (lead.preferencia_contato === 'WhatsApp' ? 'pelo WhatsApp' : 'por ligação') +
-        ', ' + periodo(lead.melhor_horario) + ', para montar o plano ' + (troca ? 'da sua troca.' : 'do seu novo carro.');
-      var linhas = [['Novo veículo', BRL0.format(st.valor)]];
-      if (troca) {
-        linhas.push(['Seu carro', st.manual ? BRL0.format(st.valorManual) + ' (informado)' : BRL0.format(st.fipe.valor) + ' (FIPE)']);
-        linhas.push(['Quitado', st.quitado]);
-      } else linhas.push(['Prazo', st.prazo + ' meses']);
+      $('#resTitle').textContent = 'Sua análise prévia está pronta, ' + lead.nome.split(' ')[0] + '!';
+      $('#resTxt').textContent = 'Toque no botão e receba agora, no WhatsApp, a proposta completa com o valor da sua parcela.';
+      var linhas = [['Crédito desejado', BRL0.format(a.credito)]];
+      if (troca) linhas.push(['Seu carro como lance', BRL0.format(a.abate) + (st.manual ? ' (informado)' : ' (FIPE)')]);
+      linhas.push(['Prazo do plano', a.prazo + ' meses']);
+      if (!troca) {
+        linhas.push(['Pretende comprar em', 'até ' + st.quando + ' meses']);
+        linhas.push(['Parcela ideal', BRL0.format(st.parcelaIdeal) + '/mês']);
+        linhas.push(['Recurso para lance', st.lance === 'Sim' ? BRL0.format(st.valorLance) : 'Não']);
+      }
       $('#resSum').innerHTML = linhas.map(function (l) { return '<li><span>' + l[0] + '</span><b>' + esc(l[1]) + '</b></li>'; }).join('');
+      $('#resParcela').textContent = BRL0.format(a.parcela);
+      var wa = $('#tProposta'); wa.href = waLink(msg); wa.setAttribute('data-codigo', codigo);
+      $('#resNota').textContent = 'Envie a mensagem que vai aparecer no WhatsApp para receber a proposta na hora. Se preferir, um especialista fala com você ' +
+        (lead.preferencia_contato === 'WhatsApp' ? 'pelo WhatsApp' : 'por ligação') + ', ' + periodo(lead.melhor_horario) + '.';
       $('#leadPanel').hidden = true; $('#resultPanel').hidden = false;
       $('#resTitle').focus({ preventScroll: true });
     });
   });
+  $('#tProposta').addEventListener('click', function () { track('proposta_whatsapp', { objetivo: st.objetivo }); });
   $('#tRestart').addEventListener('click', function () {
     resultShown = false; form.reset(); S2.horario = ''; S2.contato = 'WhatsApp';
     $$('[data-v]', form).forEach(function (x) { x.setAttribute('aria-checked', x.getAttribute('data-v') === 'WhatsApp' ? 'true' : 'false'); });
@@ -1670,7 +1747,7 @@ var CONFIG = {
      CET calculado pelo custo efetivo das parcelas sobre o valor financiado.
      Consórcio: sem juros e sem entrada; taxa de administração e fundo de reserva diluídos no prazo.
      ================================================================== */
-  var CP = CONFIG.comparativo, cmpValor = 100000;
+  var CP = CONFIG.comparativo, cmpValor = CP.padrao;
   function pmt(pv, i, n) { return pv * i / (1 - Math.pow(1 + i, -n)); }
   function taxaEfetiva(pv, parcela, n) {   // taxa mensal que iguala as parcelas ao valor recebido
     var lo = 0, hi = 0.2;
@@ -1678,44 +1755,54 @@ var CONFIG = {
     return (lo + hi) / 2;
   }
   function calcular(V) {
-    var f = CP.financiamento, c = CP.consorcio, n = CP.prazo;
+    var f = CP.financiamento, n = PL.prazo, custo = PL.taxaAdm + PL.fundoReserva;
     var entrada = V * f.entrada, financiado = V - entrada;
     var parcelaF = pmt(financiado * (1 + f.iof) + f.tarifas, f.taxaMes, n);
-    var cetMes = taxaEfetiva(financiado, parcelaF, n);
-    var custo = c.taxaAdm + c.fundoReserva, totalC = V * (1 + custo);
+    var cetMes = taxaEfetiva(financiado, parcelaF, n), totalC = V * (1 + custo);
     return {
       fin: { entrada: entrada, taxaMes: f.taxaMes, cetAno: Math.pow(1 + cetMes, 12) - 1, parcela: parcelaF, total: entrada + parcelaF * n },
-      con: { entrada: 0, taxaMes: c.taxaAdm / n, custoAno: custo / (n / 12), parcela: totalC / n, total: totalC }
+      con: { entrada: 0, taxaMes: PL.taxaAdm / n, custoAno: custo / (n / 12), parcela: totalC / n * PL.redutor, total: totalC }
     };
   }
   function pct(x, f) { return (f || PCT2).format(x * 100) + '%'; }
-  $('#cmpChips').innerHTML = CP.chips.map(function (c) { return '<button type="button" data-cmp="' + c + '">' + brlShort(c) + '</button>'; }).join('');
+  function linhas(rows) { return rows.map(function (r) { return '<div class="vs-row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join(''); }
+  $('#cmpSeg').innerHTML = CP.valores.map(function (v) { return '<button type="button" role="radio" aria-checked="false" data-cmp="' + v + '">' + brlShort(v) + '</button>'; }).join('');
   function cmpSet(V) {
     cmpValor = V;
-    var r = calcular(V), n = CP.prazo;
+    var r = calcular(V), n = PL.prazo;
     $('#cmpValor').textContent = BRL0.format(V);
-    $$('[data-cmp]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-cmp') === V); });
-    var linhas = [
-      ['Valor do carro', BRL0.format(V), BRL0.format(V)],
-      ['Entrada', BRL0.format(r.fin.entrada) + ' (' + Math.round(CP.financiamento.entrada * 100) + '%)', 'R$ 0'],
-      ['Taxa', pct(r.fin.taxaMes) + ' a.m.<small>juros</small>', pct(r.con.taxaMes) + ' a.m.<small>administração</small>'],
-      ['CET', PCT1.format(r.fin.cetAno * 100) + '% a.a.', PCT1.format(r.con.custoAno * 100) + '% a.a.*'],
-      ['Prazo', n + ' meses', n + ' meses'],
-      ['Parcela inicial', BRL0.format(r.fin.parcela), BRL0.format(r.con.parcela)],
-      ['Valor final', BRL0.format(r.fin.total), BRL0.format(r.con.total)]
-    ];
-    $('#cmpBody').innerHTML = linhas.map(function (l, i) {
-      return '<tr' + (i === linhas.length - 1 ? ' class="total"' : '') + '><td>' + l[0] + '</td><td>' + l[1] + '</td><td class="best">' + l[2] + '</td></tr>';
-    }).join('');
+    $('#cmpPrazo').textContent = n + ' meses';
+    $$('[data-cmp]').forEach(function (b) { b.setAttribute('aria-checked', +b.getAttribute('data-cmp') === V ? 'true' : 'false'); });
+    $('#vsFin').innerHTML = linhas([
+      ['Entrada', BRL0.format(r.fin.entrada) + '<small>' + Math.round(CP.financiamento.entrada * 100) + '% do valor</small>'],
+      ['Taxa', pct(r.fin.taxaMes) + ' a.m.<small>de juros</small>'],
+      ['CET', PCT1.format(r.fin.cetAno * 100) + '% a.a.<small>juros, IOF e tarifas</small>'],
+      ['Prazo', n + ' meses'],
+      ['Parcela inicial', BRL0.format(r.fin.parcela) + '<small>parcela fixa</small>'],
+      ['Valor final', BRL0.format(r.fin.total)]
+    ]);
+    $('#vsCon').innerHTML = linhas([
+      ['Entrada', 'R$ 0<small>sem entrada</small>'],
+      ['Taxa', pct(r.con.taxaMes) + ' a.m.<small>adm. de ' + Math.round(PL.taxaAdm * 100) + '% no plano</small>'],
+      ['CET', PCT1.format(r.con.custoAno * 100) + '% a.a.*<small>taxa e fundo, sem juros</small>'],
+      ['Prazo', n + ' meses'],
+      ['Parcela inicial', BRL0.format(r.con.parcela) + '<small>com redutor de ' + Math.round(PL.redutor * 100) + '%</small>'],
+      ['Valor final', BRL0.format(r.con.total)]
+    ]);
+    $('#barFinV').textContent = BRL0.format(r.fin.total);
+    $('#barConV').textContent = BRL0.format(r.con.total);
+    $('#barFin').style.setProperty('--w', '100%');
+    $('#barCon').style.setProperty('--w', (r.con.total / r.fin.total * 100).toFixed(1) + '%');
     $('#cmpEco').textContent = BRL0.format(Math.max(0, r.fin.total - r.con.total));
   }
-  var f = CP.financiamento, c = CP.consorcio;
-  $('#cmpNote').textContent = 'Simulação ilustrativa. Financiamento: entrada de ' + Math.round(f.entrada * 100) + '%, juros de ' + pct(f.taxaMes) +
+  var f = CP.financiamento;
+  $('#cmpNote').textContent = 'Simulação ilustrativa, com o mesmo prazo nos dois caminhos. Financiamento: entrada de ' + Math.round(f.entrada * 100) + '%, juros de ' + pct(f.taxaMes) +
     ' ao mês (taxa média de mercado para veículos, Banco Central, outubro de 2026), IOF de cerca de ' + Math.round(f.iof * 100) + '% e ' + BRL0.format(f.tarifas) +
-    ' em tarifas, financiados nas parcelas. Consórcio: taxa de administração de ' + Math.round(c.taxaAdm * 100) + '% e fundo de reserva de ' + Math.round(c.fundoReserva * 100) +
-    '%, diluídos no prazo, sem juros. *No consórcio não existe CET: o percentual é o custo total da taxa de administração e do fundo de reserva dividido pelos anos do plano. ' +
-    'A parcela do consórcio é reajustada uma vez por ano, conforme o índice do contrato; o lance com o seu carro reduz o saldo ou o prazo.';
-  $('#cmpChips').addEventListener('click', function (e) { var b = e.target.closest('[data-cmp]'); if (b) { cmpSet(+b.getAttribute('data-cmp')); track('comparativo_valor', { valor: cmpValor }); } });
+    ' em tarifas, financiados nas parcelas. Consórcio: taxa de administração de ' + Math.round(PL.taxaAdm * 100) + '% e fundo de reserva de ' + Math.round(PL.fundoReserva * 100) +
+    '%, diluídos no prazo, sem juros; parcela com redutor de ' + Math.round(PL.redutor * 100) + '% até a contemplação (depois, a diferença é diluída nas parcelas restantes). ' +
+    '*No consórcio não existe CET: o percentual é o custo total da taxa de administração e do fundo de reserva dividido pelos anos do plano. ' +
+    'A parcela do consórcio é reajustada uma vez por ano, conforme o índice do contrato.';
+  $('#cmpSeg').addEventListener('click', function (e) { var b = e.target.closest('[data-cmp]'); if (b) { cmpSet(+b.getAttribute('data-cmp')); track('comparativo_valor', { valor: cmpValor }); } });
   cmpSet(cmpValor);
 
   /* ---------------- FAQ: uma pergunta aberta por vez ---------------- */
@@ -1743,6 +1830,7 @@ var CONFIG = {
   function show(el) {
     if (!el.classList.contains('reveal') || el.classList.contains('in')) return;
     el.classList.add('in');
+    if (el.id === 'cmp') setTimeout(function () { el.classList.add('grown'); }, reduceMotion ? 0 : 450);
     if (el.classList.contains('faq-tf') && !reduceMotion) { $$('.qa', el).forEach(function (q, i) { q.style.setProperty('--i', i); }); el.classList.add('anim'); }
     var d = parseFloat(el.style.getPropertyValue('--d')) || 0;
     setTimeout(function () { finish(el); }, reduceMotion ? 0 : d + 900);
@@ -1752,25 +1840,30 @@ var CONFIG = {
     var step = +g.getAttribute('data-stagger') || 100;
     $$(':scope > .reveal', g).forEach(function (el, i) { el.style.setProperty('--d', (i * step) + 'ms'); grouped.push(el); });
   });
-  function playGroup(g) { $$(':scope > .reveal', g).forEach(show); if (g.hasAttribute('data-sequence')) etapas(g); }
-  /* Como funciona: etapas 1 → 4 em sequência; depois o destaque percorre as etapas */
-  function etapas(g) {
-    var cards = $$('.step', g), nodes = $$('.node', g), fill = $('.rail-fill', g);
-    var step = +g.getAttribute('data-stagger') || 400, idx = -1, paused = false;
-    function activate(i) {
-      idx = i;
-      cards.forEach(function (c, k) { c.classList.toggle('active', k === i); });
-      nodes.forEach(function (n, k) { n.classList.toggle('on', k <= i); n.classList.toggle('cur', k === i); });
-      if (fill) fill.style.transform = 'scaleX(' + (i / (cards.length - 1)) + ')';
+  function playGroup(g) { $$(':scope > .reveal', g).forEach(show); }
+  /* Como funciona: a linha se preenche conforme a rolagem e cada etapa acende ao passar pela altura do polegar */
+  (function linhaDoTempo() {
+    var flow = $('#flow'); if (!flow) return;
+    var line = $('.flow-line', flow), steps = $$('.flow-step', flow), ticking = false;
+    if (reduceMotion) { flow.style.setProperty('--p', 1); steps.forEach(function (s) { s.classList.add('on'); }); return; }
+    function update() {
+      ticking = false;
+      var r = line.getBoundingClientRect(), alvo = window.innerHeight * 0.6;
+      var p = Math.min(1, Math.max(0, (alvo - r.top) / r.height));
+      flow.style.setProperty('--p', p.toFixed(4));
+      var cur = -1;
+      steps.forEach(function (s, i) {
+        var n = $('.flow-node', s).getBoundingClientRect(), on = n.top + n.height / 2 <= alvo + 1;
+        s.classList.toggle('on', on); if (on) cur = i;
+      });
+      steps.forEach(function (s, i) { s.classList.toggle('cur', i === cur); });
     }
-    if (reduceMotion) { nodes.forEach(function (n) { n.classList.add('on'); }); if (fill) fill.style.transform = 'scaleX(1)'; return; }
-    cards.forEach(function (c, i) { setTimeout(function () { activate(i); }, i * step + 250); });
-    setTimeout(function () { setInterval(function () { if (!paused) activate((idx + 1) % cards.length); }, 2600); }, cards.length * step);
-    cards.forEach(function (c, k) {
-      c.addEventListener('mouseenter', function () { paused = true; activate(k); });
-      c.addEventListener('mouseleave', function () { paused = false; });
-    });
-  }
+    function agendar() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', agendar, { passive: true });
+    window.addEventListener('resize', agendar);
+    update();
+  })();
+
   var reveals = $$('.reveal').filter(function (el) { return grouped.indexOf(el) === -1; });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (ents) {

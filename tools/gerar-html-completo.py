@@ -71,5 +71,6 @@ def minificar(*arquivos):
 gerar(RAIZ / 'index.html', RAIZ / 'dist' / 'lp-consorcios.html',
       trocas=[('href="planejamento/index.html"', 'href="lp-planejamento.html"')])
 gerar(RAIZ / 'planejamento' / 'index.html', RAIZ / 'dist' / 'lp-planejamento.html')
-gerar(RAIZ / 'troca-facil' / 'index.html', RAIZ / 'dist' / 'lp-troca-facil.html')
+gerar(RAIZ / 'troca-facil' / 'index.html', RAIZ / 'dist' / 'lp-troca-facil.html',
+      trocas=[('href="../index.html"', 'href="lp-consorcios.html"')])   # o logo leva à LP principal
 minificar(RAIZ / 'dist' / 'lp-consorcios.html', RAIZ / 'dist' / 'lp-planejamento.html', RAIZ / 'dist' / 'lp-troca-facil.html')
