@@ -4,6 +4,7 @@ publicar ou abrir as páginas sem a pasta assets/.
 
   index.html               -> dist/lp-consorcios.html   (Vero Consórcios)
   planejamento/index.html  -> dist/lp-planejamento.html (Vero Planejamento)
+  troca-facil/index.html   -> dist/lp-troca-facil.html  (Troca Fácil, consórcio de veículos para o Instagram)
 
 No arquivo único de consórcios, o menu Ecossistema passa a abrir dist/lp-planejamento.html.
 O vídeo de fundo da LP de planejamento (planejamento/assets/video/familia.mp4) é embutido
@@ -70,4 +71,5 @@ def minificar(*arquivos):
 gerar(RAIZ / 'index.html', RAIZ / 'dist' / 'lp-consorcios.html',
       trocas=[('href="planejamento/index.html"', 'href="lp-planejamento.html"')])
 gerar(RAIZ / 'planejamento' / 'index.html', RAIZ / 'dist' / 'lp-planejamento.html')
-minificar(RAIZ / 'dist' / 'lp-consorcios.html', RAIZ / 'dist' / 'lp-planejamento.html')
+gerar(RAIZ / 'troca-facil' / 'index.html', RAIZ / 'dist' / 'lp-troca-facil.html')
+minificar(RAIZ / 'dist' / 'lp-consorcios.html', RAIZ / 'dist' / 'lp-planejamento.html', RAIZ / 'dist' / 'lp-troca-facil.html')

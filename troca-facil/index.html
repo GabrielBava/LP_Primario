@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Modo claro/escuro: aplica a escolha salva antes da pintura (evita piscar) -->
+<script>try{if(localStorage.getItem('vero-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+
+<!-- ============================================================
+     SEO / compartilhamento
+     ============================================================ -->
+<title>Troca Fácil | Troque de carro sem juros e sem entrada · Vero Consórcios</title>
+<meta name="description" content="Use o seu carro atual como lance e troque de carro com consórcio: sem juros, sem entrada e com parcelas que cabem no bolso. Simule em menos de 1 minuto.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0D1B2A">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" type="image/png" href="assets/img/logo/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Troque de carro sem juros e sem entrada | Vero Consórcios">
+<meta property="og:description" content="Use o seu carro atual como lance e conquiste um carro mais novo com poder de compra à vista.">
+<!-- <meta property="og:image" content="https://seudominio.com.br/troca-facil/og.jpg"> -->
+
+<!-- ============================================================
+     RASTREAMENTO — cole aqui o Meta Pixel (Instagram/Facebook) e o Google Tag Manager.
+     Eventos enviados ao window.dataLayer:
+       troca_iniciada · fipe_consultada · fipe_erro · troca_etapa1 · lead_troca
+       comparativo_valor · whatsapp_clique · tema_alterado
+     O lead também dispara fbq('track', 'Lead') e gtag('event', 'generate_lead') quando existirem.
+     ============================================================ -->
+
+<!-- Tabela FIPE: conexão antecipada com a API de consulta -->
+<link rel="preconnect" href="https://parallelum.com.br" crossorigin>
+<!-- Tipografia da marca: Famels (comercial) com Manrope como substituta oficial + Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Famels: coloque os arquivos licenciados em assets/fonts/ (ver README) */
+@font-face{font-family:"Famels";src:local("Famels Regular"),url("assets/fonts/Famels-Regular.woff2") format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Famels";src:local("Famels Italic"),url("assets/fonts/Famels-Italic.woff2") format("woff2");font-weight:400 600;font-style:italic;font-display:swap}
+
+/* ============================================================
+   DESIGN TOKENS — identidade visual v1.0
+   Fonte: assets/css/design-tokens.css
+   A página alterna blocos no TEMA ESCURO e no TEMA CLARO do manual
+   (classes .theme-dark / .theme-light), criando contraste entre seções.
+   MODO CLARO (botão sol/lua no topo): html[data-theme="light"] aplica os
+   tokens claros também aos blocos escuros (ajustes no fim do CSS).
+   ============================================================ */
+:root{
+  /* Paleta base */
+  --ink:#0D1B2A; --navy:#1B263B; --slate:#415A77; --steel:#778DA9; --mist:#E0E1DD; --steel-lt:#A9B8CB;
+  /* Tipografia */
+  --font-display:"Famels","Manrope","Segoe UI",sans-serif;
+  --font:"Poppins","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-hero:2.6rem; --fs-h1:2rem; --fs-kpi:1.75rem; --fs-lg:1.05rem; --fs-md:.88rem; --fs-sm:.8rem; --fs-xs:.7rem;
+  /* Forma */
+  --radius-sm:8px; --radius:12px; --radius-lg:18px; --radius-panel:20px; --radius-shell:28px; --radius-pill:999px;
+  /* Espaçamento */
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --gap:18px; --pad:22px; --space-6:28px;
+  --glass-blur:16px;
+  --maxw:1200px; --nav:74px; --hdr:74px; --sheet:28px;
+}
+
+/* ---------- TEMA ESCURO (padrão) ---------- */
+:root,.theme-dark{
+  --bg-app:#08121D; --bg-shell:#0D1B2A; --bg-sidebar:#0B1724; --bg-card:#1B263B; --bg-card-2:#22304A; --card-top:#1F2B42;
+  --bg-active:rgba(119,141,169,.16); --border:rgba(119,141,169,.16); --border-soft:rgba(119,141,169,.10);
+  --primary:#778DA9; --primary-bright:#A9B8CB; --primary-dark:#415A77;
+  --text:#E0E1DD; --text-muted:#778DA9; --text-faint:#415A77; --icon-soft:#A9B8CB;
+  --success:#8CC5A2; --warning:#E3BE76; --danger:#E38A8A;
+  --track:rgba(224,225,221,.08); --pill-bg:rgba(224,225,221,.04); --pill-active:rgba(224,225,221,.10);
+  --glass-shell:rgba(13,27,42,.62); --glass-border:rgba(224,225,221,.08);
+  --glow-1:rgba(65,90,119,.55); --glow-2:rgba(119,141,169,.22);
+  --shadow-sm:0 1px 2px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.25);
+  --shadow-md:inset 0 1px 0 rgba(224,225,221,.05),0 2px 4px rgba(0,0,0,.30),0 12px 28px -8px rgba(0,0,0,.55);
+  --shadow-lg:inset 0 1px 0 rgba(224,225,221,.07),0 4px 8px rgba(0,0,0,.30),0 24px 48px -12px rgba(0,0,0,.65);
+  --shadow-float:0 30px 60px -18px rgba(0,0,0,.75),0 0 0 1px rgba(224,225,221,.06);
+  /* Derivados (só combinam valores do manual) */
+  --card-grad:linear-gradient(160deg,#1F2B42,#1B263B 55%);
+  --text-muted-card:#8296B1;            /* ajuste do manual p/ texto longo sobre cards (AA) */
+  --gi-bg:rgba(224,225,221,.04); --gi-border:rgba(224,225,221,.08);
+  --tag-border:rgba(224,225,221,.10);
+  --btn-bg:#E0E1DD; --btn-fg:#0D1B2A; --btn-hover:#ECEDEA; --btn-glow:rgba(224,225,221,.30);
+  --glass-btn-border:rgba(224,225,221,.16);
+  --em-grad:linear-gradient(100deg,#A9B8CB 0%,#8FA2BC 50%,#778DA9 100%);
+  --sec-bg:#0B1724; --glow-op:.6;
+  --sheet-shadow:0 -24px 48px -24px rgba(0,0,0,.6),inset 0 1px 0 rgba(224,225,221,.07);
+  --thumb-ring:rgba(224,225,221,.12); --on-primary:#0D1B2A;
+  color-scheme:dark;
+}
+/* ---------- TEMA CLARO (e modo claro da página inteira) ---------- */
+.theme-light,html[data-theme="light"],html[data-theme="light"] .theme-dark{
+  --bg-app:#CFD3D6; --bg-shell:#ECEDEA; --bg-sidebar:#E4E6E2; --bg-card:#FFFFFF; --bg-card-2:#F3F4F2; --card-top:#FFFFFF;
+  --bg-active:rgba(65,90,119,.12); --border:rgba(65,90,119,.14); --border-soft:rgba(65,90,119,.10);
+  --primary:#415A77; --primary-bright:#415A77; --primary-dark:#1B263B;
+  --text:#0D1B2A; --text-muted:#415A77; --text-faint:#778DA9; --icon-soft:#415A77;
+  --success:#2F7D55; --warning:#A86F12; --danger:#B84545;
+  --track:rgba(13,27,42,.08); --pill-bg:rgba(13,27,42,.04); --pill-active:rgba(255,255,255,.95);
+  --glass-shell:rgba(236,237,234,.70); --glass-border:rgba(255,255,255,.85);
+  --glow-1:rgba(119,141,169,.55); --glow-2:rgba(65,90,119,.25);
+  --shadow-sm:0 1px 2px rgba(13,27,42,.08);
+  --shadow-md:0 1px 2px rgba(13,27,42,.05),0 10px 24px -10px rgba(13,27,42,.20);
+  --shadow-lg:0 2px 4px rgba(13,27,42,.06),0 22px 44px -14px rgba(13,27,42,.30);
+  --shadow-float:0 30px 60px -20px rgba(13,27,42,.35),0 0 0 1px rgba(255,255,255,.9);
+  --card-grad:linear-gradient(160deg,#FFFFFF,#FFFFFF);
+  --text-muted-card:#415A77;
+  --gi-bg:#F3F4F2; --gi-border:rgba(65,90,119,.12);
+  --tag-border:rgba(65,90,119,.14);
+  --btn-bg:#0D1B2A; --btn-fg:#FFFFFF; --btn-hover:#1B263B; --btn-glow:rgba(13,27,42,.35);
+  --glass-btn-border:rgba(65,90,119,.24);
+  --em-grad:linear-gradient(100deg,#1B263B 0%,#415A77 55%,#778DA9 100%);
+  --sec-bg:#ECEDEA; --glow-op:.35;
+  --sheet-shadow:0 -24px 48px -24px rgba(0,0,0,.55);
+  --thumb-ring:rgba(13,27,42,.10); --on-primary:#FFFFFF;
+  color-scheme:light;
+}
+.theme-dark,.theme-light{color:var(--text)}
+
+/* Proteção de conteúdo: sem seleção de texto nem arrastar imagens (os campos continuam editáveis) */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+img,video,svg{-webkit-user-drag:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);font-weight:400;color:var(--text);background:var(--bg-app);line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+b,strong{font-weight:600}
+:focus-visible{outline:2px solid var(--primary-bright);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.ic{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
+
+/* ---------- Tipografia ---------- */
+.label{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500;letter-spacing:.01em;color:var(--icon-soft);padding:6px 14px 6px 11px;border-radius:var(--radius-pill);background:var(--pill-bg);border:1px solid var(--tag-border);margin-bottom:20px}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px var(--bg-active)}
+.h2{font-family:var(--font-display);font-weight:500;font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;letter-spacing:-.025em;color:var(--text)}
+.h2 em,.hero h1 em{font-style:normal;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-weight:300;font-size:var(--fs-lg);line-height:1.65;color:var(--text-muted);max-width:640px;margin-top:18px}
+.lead b{color:var(--text);font-weight:600}
+.center{text-align:center}
+.center .lead{margin-left:auto;margin-right:auto}
+.fine{font-size:var(--fs-xs);font-weight:300;color:var(--text-muted);margin-top:24px;text-align:center}
+
+/* ---------- Seções em "folhas" que se sobrepõem, alternando escuro/claro ---------- */
+.sec{position:relative;padding:112px 0 calc(112px + var(--sheet));margin-top:calc(var(--sheet) * -1);background:var(--sec-bg);border-radius:var(--radius-shell) var(--radius-shell) 0 0;box-shadow:var(--sheet-shadow);overflow:hidden}
+.sec.deep{--sec-bg:#08121D}
+.sec::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--glow-op);
+  background:radial-gradient(760px 440px at var(--gx,85%) var(--gy,0%),var(--glow-1),transparent 65%),radial-gradient(520px 380px at var(--gx2,0%) var(--gy2,100%),var(--glow-2),transparent 65%)}
+
+/* ---------- Superfícies ---------- */
+.card{background:var(--card-grad);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);transition:transform .2s,box-shadow .2s,border-color .2s,background .3s,color .3s}
+.card.lift:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.glass{background:var(--glass-shell);border:1px solid var(--glass-border);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:inset 0 1px 0 rgba(224,225,221,.06)}
+.gi{width:44px;height:44px;border-radius:var(--radius);background:var(--gi-bg);border:1px solid var(--gi-border);box-shadow:inset 0 1px 0 rgba(224,225,221,.06);display:grid;place-items:center;color:var(--icon-soft);flex:0 0 auto;transition:background .25s,color .25s,border-color .25s}
+.gi .ic{width:22px;height:22px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:500;letter-spacing:.02em;padding:5px 11px;border-radius:var(--radius-pill);background:var(--pill-bg);border:1px solid var(--tag-border);color:var(--icon-soft);white-space:nowrap}
+.tag .ic{width:13px;height:13px;stroke-width:2}
+.tag-ok{background:rgba(140,197,162,.12);border-color:rgba(140,197,162,.24);color:var(--success)}
+.theme-light .tag-ok,html[data-theme="light"] .tag-ok{background:rgba(47,125,85,.10);border-color:rgba(47,125,85,.2)}
+
+/* ---------- Botões (pílula) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font);font-weight:500;font-size:.92rem;line-height:1.2;padding:15px 28px;border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s}
+.btn .ic{width:16px;height:16px;transition:transform .2s}
+.btn:hover .ic-arrow{transform:translateX(3px)}
+/* Botão principal: névoa sólida no escuro, azul-noite no claro — um por tela */
+.btn-primary{background:var(--btn-bg);color:var(--btn-fg);box-shadow:var(--shadow-sm)}
+.btn-primary:hover{transform:translateY(-2px);background:var(--btn-hover);box-shadow:0 16px 32px -14px var(--btn-glow),var(--shadow-sm)}
+/* Ações secundárias: pílula de vidro */
+.btn-glass{background:var(--pill-bg);color:var(--text);border-color:var(--glass-btn-border);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur))}
+.btn-glass:hover{background:var(--pill-active);border-color:var(--primary)}
+.btn-block{width:100%}
+.btn-sm{padding:10px 18px;font-size:var(--fs-sm)}
+.btn[disabled]{opacity:.7;cursor:progress}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:500;font-size:var(--fs-md);color:var(--primary-bright);border:0;background:none;cursor:pointer;padding:0;transition:color .2s}
+.link .ic{width:16px;height:16px;transition:transform .2s}
+.link:hover{color:var(--text)}
+.link:hover .ic{transform:translateX(3px)}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--hdr);background:rgba(8,18,29,.55);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border-bottom:1px solid var(--glass-border);transition:background .3s,box-shadow .3s}
+.hdr.scrolled{background:rgba(8,18,29,.9);box-shadow:0 12px 30px -18px rgba(0,0,0,.8)}
+.nav{height:var(--nav);display:flex;align-items:center;gap:28px}
+/* Logotipo Vero Consórcios: versão negativa (texto Névoa) nos fundos escuros e versão original no modo claro */
+.logo{display:inline-flex;align-items:center;color:var(--text);flex:0 0 auto}
+.logo-img{display:block;height:44px;width:auto}
+.logo-pos{display:none}
+html[data-theme="light"] .logo-neg{display:none}
+html[data-theme="light"] .logo-pos{display:block}
+.ftr .logo-img{height:72px}
+/* Menu "Ecossistema": painel com o logo da Vero Planejamento (abre em nova guia) */
+/* WhatsApp no cabeçalho */
+.hdr-wa{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500;color:var(--text);white-space:nowrap;transition:color .2s}
+.hdr-wa svg{width:17px;height:17px;fill:currentColor;flex:0 0 auto}
+.hdr-wa:hover{color:#fff}
+.hdr-wa-m{display:none;margin-left:auto;width:44px;height:44px;border-radius:var(--radius-pill);border:1px solid var(--glass-btn-border);background:var(--pill-bg);color:var(--text);align-items:center;justify-content:center}
+.hdr-wa-m svg{width:20px;height:20px;fill:currentColor}
+/* Modo claro/escuro: só o ícone */
+.theme-tg{order:5;margin-left:-16px;position:relative;width:40px;height:40px;flex:0 0 auto;border-radius:50%;border:1px solid var(--glass-btn-border);background:var(--pill-bg);color:var(--text);display:inline-grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s,transform .2s}
+.theme-tg:hover{background:var(--pill-active);border-color:var(--primary);transform:rotate(-12deg)}
+.theme-tg .ic{grid-area:1/1;width:18px;height:18px;transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.theme-tg .i-moon{opacity:0;transform:rotate(-90deg) scale(.4)}
+html[data-theme="light"] .theme-tg .i-sun{opacity:0;transform:rotate(90deg) scale(.4)}
+html[data-theme="light"] .theme-tg .i-moon{opacity:1;transform:none}
+
+/* ============================================================
+   1 · TOPO + SIMULAÇÃO DA TROCA (escuro profundo)
+   ============================================================ */
+.hero{position:relative;overflow:hidden;background:#08121D;padding:calc(var(--hdr) + 64px) 0 calc(var(--sheet) + 36px)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(900px 640px at 76% 24%,rgba(65,90,119,.6),transparent 62%),radial-gradient(700px 520px at 0% 100%,rgba(119,141,169,.24),transparent 60%),radial-gradient(500px 300px at 30% 0%,rgba(65,90,119,.25),transparent 70%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(224,225,221,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(224,225,221,.035) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 75% 70% at 65% 35%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 75% 70% at 65% 35%,#000 15%,transparent 72%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"copy sim" "extra sim";grid-template-rows:auto 1fr;column-gap:64px;align-items:start}
+.hero-copy{grid-area:copy;padding-top:24px}
+.hero-sim{grid-area:sim;display:flex;justify-content:flex-end}
+.hero-extra{grid-area:extra}
+.kicker{font-size:var(--fs-sm);font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--icon-soft);margin-bottom:22px}
+.hero h1{font-family:var(--font-display);font-weight:500;font-size:clamp(2.4rem,4.8vw,4rem);line-height:1.04;letter-spacing:-.03em}
+.hero .sub{font-weight:300;font-size:1.1rem;line-height:1.6;color:var(--text-muted);margin-top:24px;max-width:520px}
+.checks{list-style:none;display:grid;gap:12px;margin:30px 0 32px}
+.checks li{display:flex;gap:12px;align-items:center;font-size:.95rem;color:var(--text)}
+.checks .gi{width:30px;height:30px;border-radius:var(--radius-sm)}
+.checks .gi .ic{width:16px;height:16px;stroke-width:2}
+
+/* ---------- Simulador: cartão que vira em 2 etapas ---------- */
+.sim{width:100%;max-width:468px;perspective:2200px;position:relative;isolation:isolate}
+.sim::before{content:"";position:absolute;inset:-60px -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(119,141,169,.38),transparent);filter:blur(24px)}
+.sim-inner{position:relative;transition:transform .85s cubic-bezier(.4,.15,.2,1),height .45s ease;transform-style:preserve-3d}
+.sim.flipped .sim-inner{transform:rotateY(180deg)}
+.sim-face{position:relative;border:1px solid transparent;border-radius:var(--radius-panel);
+  background:linear-gradient(160deg,#1F2B42,#1B263B 55%) padding-box,linear-gradient(160deg,rgba(169,184,203,.6),rgba(119,141,169,.08) 42%,rgba(119,141,169,.3)) border-box;
+  box-shadow:var(--shadow-float),inset 0 1px 0 rgba(224,225,221,.08);padding:26px 26px 22px;-webkit-backface-visibility:hidden;backface-visibility:hidden;display:flex;flex-direction:column}
+.sim-back{position:absolute;top:0;left:0;width:100%;transform:rotateY(180deg)}
+.sim:not(.flipped) .sim-back,.sim.flipped .sim-front{pointer-events:none}
+.sim-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.steps-ind{display:flex;align-items:center;gap:8px;list-style:none;font-size:var(--fs-xs);font-weight:500;color:var(--text-muted)}
+.steps-ind li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.steps-ind li span{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--pill-bg);border:1px solid var(--glass-border);font-size:var(--fs-xs);color:var(--text-muted)}
+.steps-ind li.on{color:var(--text)}
+.steps-ind li.on span{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.steps-ind li.done span{background:rgba(140,197,162,.16);border-color:rgba(140,197,162,.3);color:var(--success)}
+.steps-ind li.done span .ic{width:12px;height:12px;stroke-width:2.4}
+.steps-ind .bar{width:22px;height:1px;background:var(--border)}
+.sim-title{font-family:var(--font-display);font-weight:500;font-size:1.45rem;letter-spacing:-.015em;line-height:1.2}
+.sim-desc{font-size:var(--fs-sm);font-weight:300;color:var(--text-muted);margin:4px 0 20px}
+.sim-label{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--icon-soft);margin-bottom:10px}
+fieldset{border:0;min-width:0;margin-bottom:20px}
+.cat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cat button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:11px 6px 9px;border-radius:var(--radius);border:1px solid var(--border);background:var(--pill-bg);cursor:pointer;font-weight:400;font-size:.78rem;color:var(--text-muted);transition:.2s}
+.cat button .ic{width:21px;height:21px;color:var(--text-muted);transition:.2s}
+.cat button:hover{border-color:rgba(169,184,203,.35);color:var(--text)}
+.cat button[aria-checked="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg);font-weight:500;box-shadow:0 10px 24px -12px var(--btn-glow)}
+.cat button[aria-checked="true"] .ic{color:var(--btn-fg)}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:var(--radius-pill);background:var(--pill-bg);border:1px solid var(--glass-border)}
+.seg button{border:0;background:none;padding:10px 8px;border-radius:var(--radius-pill);font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);cursor:pointer;transition:.2s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-checked="true"]{background:var(--pill-active);color:var(--text);font-weight:500;box-shadow:inset 0 1px 0 rgba(224,225,221,.08)}
+.money{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--border);padding-bottom:6px;transition:border-color .2s}
+.money:focus-within{border-color:var(--primary-bright)}
+.money span{font-family:var(--font-display);font-weight:500;color:var(--text-muted);font-size:1.1rem}
+.money input{border:0;outline:0;background:transparent;font-family:var(--font-display);font-weight:600;font-size:2.1rem;letter-spacing:-.02em;color:var(--text);width:100%;padding:0;min-width:0}
+.money small{font-size:var(--fs-sm);font-weight:300;color:var(--text-muted);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;margin:18px 0 8px;cursor:pointer;outline:none;
+  background:linear-gradient(90deg,var(--slate),var(--steel-lt)) no-repeat,var(--track);background-size:30% 100%}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--btn-bg);border:0;box-shadow:0 0 0 6px var(--thumb-ring),0 4px 10px rgba(0,0,0,.35);transition:box-shadow .2s}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--btn-bg);border:0;box-shadow:0 0 0 6px var(--thumb-ring),0 4px 10px rgba(0,0,0,.35)}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 9px var(--thumb-ring),0 4px 10px rgba(0,0,0,.35)}
+.scale{display:flex;justify-content:space-between;font-size:var(--fs-xs);font-weight:300;color:var(--text-muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.chips button{border:1px solid var(--border);background:var(--pill-bg);color:var(--text-muted);font-size:var(--fs-sm);font-weight:400;padding:7px 13px;border-radius:var(--radius-pill);cursor:pointer;transition:.2s}
+.chips button:hover{color:var(--text);border-color:rgba(169,184,203,.35)}
+.chips button.on{background:var(--pill-active);border-color:var(--primary-bright);color:var(--text);font-weight:500}
+.err{font-size:var(--fs-xs);color:var(--danger);font-weight:500;margin-top:6px;line-height:1.4}
+.err:empty{display:none}
+#simNext{margin-top:24px}
+
+/* Etapa 2 · dados */
+.f{margin-bottom:12px}
+.f label{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--icon-soft);margin-bottom:6px}
+.f input{width:100%;height:48px;border:1px solid var(--border);border-radius:var(--radius);padding:0 14px;font-family:var(--font);font-size:.92rem;font-weight:400;color:var(--text);background:var(--bg-card-2);transition:border-color .2s,box-shadow .2s}
+.f input::placeholder{color:var(--text-muted);font-weight:300}
+.f input:focus{outline:none;border-color:var(--primary-bright);box-shadow:0 0 0 4px rgba(169,184,203,.14)}
+.f.invalid input{border-color:var(--danger);box-shadow:0 0 0 4px rgba(227,138,138,.12)}
+.f .hint{font-size:var(--fs-xs);color:var(--success);font-weight:500;margin-top:5px}
+.f .hint:empty{display:none}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.cbx{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-xs);font-weight:300;color:var(--icon-soft);line-height:1.5;margin:10px 0;cursor:pointer}
+.cbx input{appearance:none;-webkit-appearance:none;width:18px;height:18px;flex:0 0 auto;border:1px solid var(--primary);border-radius:6px;margin-top:1px;cursor:pointer;display:grid;place-items:center;background:transparent;transition:.15s}
+.cbx input:checked{background:var(--primary);border-color:var(--primary)}
+.cbx input:checked::after{content:"";width:4px;height:9px;border:solid var(--on-primary);border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.cbx.invalid input{border-color:var(--danger)}
+.cbx .inl{color:var(--text);font-weight:500;border:0;background:none;cursor:pointer;padding:0;font-size:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--primary)}
+.backlink{display:block;margin:12px auto 0;border:0;background:none;font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);cursor:pointer;padding:6px}
+.backlink:hover{color:var(--text)}
+
+/* Etapa 3 · retorno (sem valores) */
+.done-msg{text-align:center;padding:14px 4px 4px}
+.done-ic{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:rgba(140,197,162,.14);border:1px solid rgba(140,197,162,.3);color:var(--success)}
+.done-ic .ic{width:30px;height:30px;stroke-width:2.2}
+.done-msg .sim-desc{margin:8px auto 0;max-width:340px;font-size:var(--fs-md);line-height:1.6}
+
+/* Selos BACEN e ABAC: cor única (Névoa), no padrão dos logos das administradoras */
+.selo{height:var(--h);width:auto;flex:0 0 auto;opacity:.92}
+/* ============================================================
+   2 · COMO FUNCIONA (trilha 1 → 4)
+   ============================================================ */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:60px;position:relative}
+/* Trilha 1 → 2 → 3 → 4: preenche em sequência e o destaque percorre os passos */
+.rail{grid-column:1/-1;position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-bottom:8px}
+.rail-track{position:absolute;left:calc((100% - 3 * var(--gap)) / 8);right:calc((100% - 3 * var(--gap)) / 8);top:50%;height:2px;margin-top:-1px;background:rgba(169,184,203,.14);border-radius:2px;overflow:hidden}
+.rail-fill{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#415A77,#A9B8CB);transition:transform .8s cubic-bezier(.4,.1,.2,1)}
+.node{justify-self:center;position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-weight:600;font-size:.92rem;color:var(--text-muted);background:#0B1724;border:1px solid rgba(169,184,203,.25);transition:background .45s,color .45s,border-color .45s,box-shadow .45s,transform .45s}
+.node.on{background:#1B263B;color:var(--text);border-color:rgba(169,184,203,.55)}
+.node.cur{background:var(--mist);color:var(--ink);border-color:var(--mist);transform:scale(1.08);box-shadow:0 0 0 7px rgba(224,225,221,.08),0 0 28px rgba(169,184,203,.5)}
+.step{position:relative;padding:26px var(--pad) 24px;display:flex;flex-direction:column}
+.step-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.step-n{font-family:var(--font-display);font-weight:500;font-size:2.6rem;letter-spacing:-.03em;line-height:1;background:var(--em-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-family:var(--font-display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin-bottom:8px}
+.step p{font-size:var(--fs-md);font-weight:300;line-height:1.6;color:var(--text-muted-card)}
+.step ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:18px}
+.step .gi,.step .step-n{transition:background .45s,color .45s,border-color .45s,filter .45s}
+.step.active{border-color:rgba(169,184,203,.42);transform:translateY(-6px);box-shadow:var(--shadow-lg),0 0 0 1px rgba(169,184,203,.16),0 26px 50px -24px rgba(119,141,169,.65)}
+.step.active .gi{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+.step.active .step-n{filter:brightness(1.25)}
+.sec-cta{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px}
+.sec-cta p{font-size:var(--fs-sm);font-weight:300;color:var(--text-muted)}
+.sec-cta.stack{flex-direction:column;gap:12px}
+
+/* ============================================================
+   4 · FAQ (claro) — lista única
+   ============================================================ */
+.faq{max-width:920px;margin:44px auto 0}
+.qa{background:var(--card-grad);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
+.qa[open]{border-color:rgba(65,90,119,.32);box-shadow:var(--shadow-md)}
+.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;font-family:var(--font-display);font-weight:600;font-size:1.02rem;letter-spacing:-.005em;color:var(--text)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .pm{width:30px;height:30px;border-radius:50%;background:var(--gi-bg);border:1px solid var(--gi-border);display:grid;place-items:center;flex:0 0 auto;transition:transform .3s,background .2s,color .2s;color:var(--icon-soft)}
+.qa summary .pm .ic{width:15px;height:15px;stroke-width:2}
+.qa[open] summary .pm{transform:rotate(45deg);background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.qa .a{padding:0 22px 20px;color:var(--text-muted-card);font-size:.92rem;font-weight:300;line-height:1.7}
+.qa .a b{color:var(--text);font-weight:500}
+.qa .a p+p,.qa .a p+ul,.qa .a ul+p{margin-top:10px}
+.qa .a ul{padding-left:18px}
+.qa[open] .a{animation:fadeDown .3s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+/* CTA final — painel escuro dentro do bloco claro */
+.final{position:relative;overflow:hidden;border-radius:var(--radius-shell);padding:64px 56px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;margin-top:104px;border:1px solid rgba(119,141,169,.2);
+  background:radial-gradient(620px 340px at 92% 0%,rgba(65,90,119,.65),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(119,141,169,.22),transparent 70%),linear-gradient(160deg,#1B263B,#0B1724);
+  box-shadow:0 40px 80px -36px rgba(13,27,42,.75)}
+.final::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(224,225,221,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(224,225,221,.03) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 80% at 85% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse 60% 80% at 85% 20%,#000,transparent 70%)}
+.final>*{position:relative;z-index:1}
+.final h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.12;letter-spacing:-.025em}
+.final p{font-weight:300;color:var(--text-muted);margin-top:12px;font-size:var(--fs-lg);line-height:1.6}
+.final .acts{display:flex;flex-direction:column;gap:12px}
+
+/* ============================================================
+   9 · RODAPÉ (escuro profundo)
+   ============================================================ */
+.ftr{position:relative;background:#08121D;padding:80px 0 28px;margin-top:calc(var(--sheet) * -1);border-radius:var(--radius-shell) var(--radius-shell) 0 0;box-shadow:var(--sheet-shadow)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1.1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid var(--border-soft)}
+.ftr p{font-size:var(--fs-sm);font-weight:300;color:var(--text-muted);margin-top:16px;max-width:320px;line-height:1.6}
+.ftr h3{font-family:var(--font-display);font-size:var(--fs-lg);font-weight:600;letter-spacing:-.01em;margin-bottom:18px}
+.ftr ul{list-style:none;display:grid;gap:12px}
+.ftr li a,.ftr li button,.ftr li span{font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);transition:color .2s;display:inline-flex;align-items:center;gap:10px;border:0;background:none;cursor:pointer;text-align:left;padding:0}
+.ftr li a:hover,.ftr li button:hover{color:var(--text)}
+.ftr li .ic{width:18px;height:18px;color:var(--icon-soft)}
+.seals{display:flex;align-items:center;gap:26px;flex-wrap:wrap;margin-top:26px}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.socials a{width:44px;height:44px;border-radius:var(--radius);background:var(--pill-bg);border:1px solid var(--glass-border);display:grid;place-items:center;color:var(--icon-soft);transition:.2s}
+.socials a:hover{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg);transform:translateY(-2px)}
+.socials a .ic{width:20px;height:20px}
+.handle{font-size:var(--fs-sm);font-weight:300;margin-top:14px;display:inline-block;color:var(--text-muted);transition:color .2s}
+.handle:hover{color:var(--text)}
+.legal{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-top:24px}
+.legal p{max-width:780px;margin:0;font-size:var(--fs-xs);line-height:1.6}
+.legal nav{display:flex;gap:18px}
+.legal button{border:0;background:none;color:var(--text-muted);cursor:pointer;font-size:var(--fs-xs);font-weight:400}
+.legal button:hover{color:var(--text)}
+
+/* ---------- WhatsApp flutuante + barra fixa (mobile) ---------- */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:70;width:58px;height:58px;border-radius:50%;background:linear-gradient(160deg,#22304A,#0D1B2A);border:1px solid rgba(224,225,221,.22);color:#E0E1DD;display:grid;place-items:center;box-shadow:0 18px 40px -12px rgba(8,18,29,.7),0 0 0 4px rgba(224,225,221,.06);transition:transform .2s,bottom .3s,opacity .2s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:28px;height:28px;fill:currentColor}
+.wa-float .tt{position:absolute;right:70px;background:#1B263B;border:1px solid rgba(119,141,169,.2);color:#E0E1DD;font-size:var(--fs-sm);font-weight:500;padding:8px 12px;border-radius:var(--radius-pill);white-space:nowrap;box-shadow:var(--shadow-md);opacity:0;transform:translateX(6px);transition:.2s;pointer-events:none}
+.wa-float:hover .tt{opacity:1;transform:none}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:75;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s;border-width:1px 0 0;background:rgba(8,18,29,.88)}
+.mbar.show{transform:none}
+.mbar p{font-size:var(--fs-xs);font-weight:300;line-height:1.35;color:var(--text-muted);flex:1}
+.mbar p b{display:block;color:var(--text);font-size:var(--fs-sm);font-weight:500}
+
+/* ---------- Modal de privacidade ---------- */
+dialog{border:1px solid var(--border);border-radius:var(--radius-panel);padding:0;max-width:640px;width:calc(100% - 32px);background:var(--card-grad);color:var(--text);box-shadow:var(--shadow-float);margin:auto}
+dialog::backdrop{background:rgba(8,18,29,.7);backdrop-filter:blur(4px)}
+.dlg-h{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--border-soft)}
+.dlg-h b{font-family:var(--font-display);font-weight:600;font-size:var(--fs-lg)}
+.dlg-h button{width:38px;height:38px;border-radius:50%;border:1px solid var(--glass-border);background:var(--pill-bg);cursor:pointer;display:grid;place-items:center;color:var(--icon-soft)}
+.dlg-h button .ic{width:16px;height:16px}
+.dlg-b{padding:20px 24px 26px;max-height:60vh;overflow:auto;font-size:var(--fs-md);font-weight:300;color:var(--text-muted-card);line-height:1.6}
+.dlg-b h4{font-family:var(--font-display);color:var(--text);font-weight:600;margin:16px 0 6px;font-size:.95rem}
+.dlg-b h4:first-child{margin-top:0}
+.dlg-b ul{padding-left:18px}
+dialog[open]{animation:dlgIn .38s cubic-bezier(.2,.8,.3,1)}
+dialog[open]::backdrop{animation:fadeIn .3s ease}
+@keyframes dlgIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+html:has(dialog[open]){overflow:hidden}
+
+/* ---------- Movimento ---------- */
+/* Entrada em sequência: cada item de um grupo [data-stagger] chega com um pequeno atraso (--d) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s cubic-bezier(.2,.7,.3,1) var(--d,0ms),transform .85s cubic-bezier(.2,.7,.3,1) var(--d,0ms)}
+.js .reveal[data-rv="left"]{transform:translateX(-36px)}
+.js .reveal[data-rv="right"]{transform:translateX(36px)}
+.js .reveal[data-rv="zoom"]{transform:translateY(18px) scale(.94)}
+.js .reveal.in{opacity:1;transform:none}
+/* Banner: simulador, lista e indicadores entram em sequência */
+.hero-sim{animation:simIn 1s cubic-bezier(.2,.7,.3,1) .25s both}
+@keyframes simIn{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+.hero .checks li,.hero-extra>.btn{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+.hero .checks li:nth-child(1){animation-delay:.35s}
+.hero .checks li:nth-child(2){animation-delay:.47s}
+.hero .checks li:nth-child(3){animation-delay:.59s}
+.hero-extra>.btn{animation-delay:.71s}
+/* FAQ: perguntas entram em cascata ao abrir cada aba */
+@keyframes qaIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero .reveal-now{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+.hero .reveal-now:nth-child(2){animation-delay:.08s}
+.hero .reveal-now:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.pulse-once{animation:ring 1.2s ease}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(169,184,203,.6),var(--shadow-float)}100%{box-shadow:0 0 0 22px rgba(169,184,203,0),var(--shadow-float)}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;transform:none}
+}
+
+/* ============================================================
+   MODO CLARO — html[data-theme="light"]
+   Os blocos escuros recebem os tokens claros; aqui ficam só os
+   ajustes de superfícies com cor fixa. Os blocos alternam entre
+   off-white e névoa para manter o contraste entre seções.
+   ============================================================ */
+html[data-theme="light"] .sec.theme-dark{--sec-bg:#F7F8F6}
+html[data-theme="light"] .sec,html[data-theme="light"] .ftr{--sheet-shadow:0 -22px 44px -26px rgba(13,27,42,.22)}
+html[data-theme="light"] .hdr{background:rgba(247,248,246,.72);border-bottom-color:rgba(13,27,42,.08)}
+html[data-theme="light"] .hdr.scrolled{background:rgba(247,248,246,.94);box-shadow:0 12px 30px -20px rgba(13,27,42,.35)}
+html[data-theme="light"] .hdr-wa:hover{color:#415A77}
+html[data-theme="light"] .hero{background:#F7F8F6}
+html[data-theme="light"] .hero::before{background:radial-gradient(900px 640px at 76% 24%,rgba(119,141,169,.38),transparent 62%),radial-gradient(700px 520px at 0% 100%,rgba(169,184,203,.3),transparent 60%),radial-gradient(500px 300px at 30% 0%,rgba(119,141,169,.18),transparent 70%)}
+html[data-theme="light"] .hero::after{background-image:linear-gradient(rgba(13,27,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(13,27,42,.045) 1px,transparent 1px)}
+html[data-theme="light"] .sim::before{background:radial-gradient(closest-side,rgba(119,141,169,.3),transparent)}
+html[data-theme="light"] .sim-face{background:linear-gradient(160deg,#FFFFFF,#F7F8F6 60%) padding-box,linear-gradient(160deg,rgba(65,90,119,.4),rgba(65,90,119,.08) 42%,rgba(65,90,119,.24)) border-box;box-shadow:0 30px 60px -24px rgba(13,27,42,.35),0 0 0 1px rgba(255,255,255,.6)}
+html[data-theme="light"] .seg button[aria-checked="true"]{box-shadow:0 1px 2px rgba(13,27,42,.10),0 6px 14px -8px rgba(13,27,42,.30)}
+html[data-theme="light"] .rail-track{background:rgba(65,90,119,.15)}
+html[data-theme="light"] .node{background:#FFFFFF;border-color:rgba(65,90,119,.25)}
+html[data-theme="light"] .node.on{background:#E0E1DD;color:#0D1B2A;border-color:rgba(65,90,119,.4)}
+html[data-theme="light"] .node.cur{background:#0D1B2A;color:#FFFFFF;border-color:#0D1B2A;box-shadow:0 0 0 7px rgba(13,27,42,.06),0 0 26px rgba(65,90,119,.4)}
+html[data-theme="light"] .step.active{border-color:rgba(65,90,119,.4);box-shadow:var(--shadow-lg),0 0 0 1px rgba(65,90,119,.12),0 26px 50px -24px rgba(65,90,119,.5)}
+html[data-theme="light"] .selo{filter:brightness(0);opacity:.62}
+html[data-theme="light"] .final{border-color:rgba(65,90,119,.16);box-shadow:0 40px 80px -44px rgba(13,27,42,.4);
+  background:radial-gradient(640px 360px at 100% 0%,rgba(119,141,169,.3),transparent 70%),radial-gradient(420px 280px at 0% 100%,rgba(169,184,203,.22),transparent 70%),linear-gradient(160deg,#FFFFFF,#F4F5F3)}
+html[data-theme="light"] .final::after{background-image:linear-gradient(rgba(13,27,42,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(13,27,42,.04) 1px,transparent 1px)}
+html[data-theme="light"] .ftr{background:#E4E6E2}
+html[data-theme="light"] .mbar{background:rgba(247,248,246,.94)}
+html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
+
+/* ============================================================
+   RESPONSIVO
+   ============================================================ */
+@media (max-width:1100px){
+  .hdr-wa-m{display:inline-flex}
+  .nav{gap:10px}
+  .logo{order:-2;margin-right:auto}
+  .theme-tg{order:-1;margin-left:0;width:44px;height:44px}
+  .hdr-wa-m{margin-left:0}
+}
+@media (max-width:1080px){
+.steps{grid-template-columns:repeat(2,1fr)}
+  .rail{display:none}
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:980px){
+  :root{--nav:62px;--hdr:62px;--sheet:22px}
+  .hero{padding:calc(var(--hdr) + 36px) 0 calc(var(--sheet) + 28px)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "sim" "extra";row-gap:32px}
+  .hero-copy{padding-top:0}
+  .hero-sim{justify-content:center}
+  .sim{max-width:520px}
+  .sec{border-radius:22px 22px 0 0}
+  .ftr{border-radius:22px 22px 0 0}
+  .final{grid-template-columns:minmax(0,1fr);padding:44px 32px}
+  .mbar{display:flex}
+  .wa-float.lift{bottom:88px}
+  .wa-float.away{opacity:0;transform:scale(.6);pointer-events:none}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .sec{padding:80px 0 calc(80px + var(--sheet))}
+  .hero h1{font-size:2.3rem}
+  .kicker{font-size:.7rem;letter-spacing:.1em}
+  .hero .sub{font-size:1rem}
+  .sim-face{padding:22px 18px 18px}
+  .steps-ind{gap:6px}
+  .steps-ind .bar{width:12px}
+  .sim-back .sim-top .tag{display:none}
+  .money input{font-size:1.75rem}
+  .f input{padding:0 12px;font-size:.9rem}
+  .f-wide{grid-column:1/-1}
+.steps{grid-template-columns:minmax(0,1fr)}
+  .qa summary{padding:17px 18px;font-size:.96rem}
+  .qa .a{padding:0 18px 18px}
+  .btn{white-space:normal;text-align:center}
+  .sec-cta .btn{width:100%}
+  .fgrid{grid-template-columns:1fr;gap:34px}
+  .final{padding:36px 22px;margin-top:80px}
+  .wa-float{width:52px;height:52px;right:16px;bottom:16px}
+  dialog{width:calc(100% - 20px)}
+  .wa-float .tt{display:none}
+  .mbar .btn{padding:11px 18px}
+}
+@media (max-width:400px){
+  .nav{gap:6px}
+  .hdr .logo-img{height:38px}
+  .theme-tg,.hdr-wa-m{width:40px;height:40px;flex:0 0 auto}
+}
+
+/* ============================================================
+   TROCA FÁCIL — componentes próprios desta LP
+   (tokens, botões, cartões, cabeçalho, simulador, FAQ e rodapé vêm da
+   mesma base da LP de consórcios). Pensada primeiro para o celular:
+   o tráfego vem dos anúncios do Instagram.
+   ============================================================ */
+
+/* ---------- Cabeçalho enxuto (sem menu: a página tem um único objetivo) ---------- */
+.nav-acts{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-acts .theme-tg{order:0;margin-left:0}
+.nav-acts .hdr-wa-m{display:none;margin-left:0}
+.nav-acts .btn-sm{padding:10px 18px}
+
+/* ---------- Topo ---------- */
+.hero-tf .hero-copy{padding-top:12px}
+.hero-tf h1{font-size:clamp(2.3rem,4.6vw,3.8rem)}
+.hero-tf .sub{max-width:540px}
+.hero-tf .checks{margin:28px 0 30px}
+
+/* ---------- Simulador da troca ---------- */
+.sim-tf{max-width:480px}
+.sim-tf .sim-face{padding:24px 24px 20px}
+.sim-tf fieldset{margin-bottom:16px}
+.sim-tf .sim-desc{margin-bottom:16px}
+.cat2{grid-template-columns:repeat(2,1fr)}
+.cat2 button{padding:13px 8px 11px;font-size:var(--fs-sm)}
+.cat2 button .ic{width:22px;height:22px}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pick2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick button{border:1px solid var(--border);background:var(--pill-bg);color:var(--text-muted);font-size:var(--fs-sm);font-weight:400;padding:10px 6px;border-radius:var(--radius);cursor:pointer;transition:.2s;line-height:1.2;text-align:center}
+.pick button:hover{color:var(--text);border-color:rgba(169,184,203,.35)}
+.pick button[aria-checked="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg);font-weight:500;box-shadow:0 10px 24px -14px var(--btn-glow)}
+fieldset.invalid .pick button,fieldset.invalid .seg,fieldset.invalid .cat button,.combo.invalid input,.fld.invalid select,.fld.invalid .money{border-color:var(--danger)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+.seg-ic button,.seg3 button{padding:10px 6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button .ic{width:15px;height:15px}
+.seg svg.wa{fill:currentColor;stroke:none}
+.f2-pick fieldset{margin:2px 0 12px}
+.sim-tf .money input{font-size:1.9rem}
+.sim-tf input[type=range]{margin:14px 0 6px}
+.sim-tf .chips{margin:12px 0 2px}
+
+/* bloco "seu carro atual" (consulta na Tabela FIPE) */
+.car-box{margin:6px 0 16px;padding:16px 16px 14px;border-radius:var(--radius-lg);border:1px solid var(--border);background:rgba(224,225,221,.025)}
+.car-box-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.car-box-h b{font-family:var(--font-display);font-weight:600;font-size:1rem;display:flex;align-items:center;gap:8px}
+.car-box-h b .ic{width:18px;height:18px;color:var(--icon-soft)}
+.car-box-h span{font-size:var(--fs-xs);font-weight:500;color:var(--text-muted);border:1px solid var(--tag-border);border-radius:var(--radius-pill);padding:3px 9px;white-space:nowrap}
+.fld{margin-bottom:10px}
+.fld-l{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--icon-soft);margin-bottom:6px}
+.fld select,.combo input,.fld .money-in{width:100%;height:46px;border:1px solid var(--border);border-radius:var(--radius);padding:0 40px 0 14px;font-family:var(--font);font-size:.92rem;color:var(--text);background:var(--bg-card-2);transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--icon-soft) 50%),linear-gradient(135deg,var(--icon-soft) 50%,transparent 50%);background-position:calc(100% - 19px) 20px,calc(100% - 14px) 20px;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.fld select:disabled,.combo input:disabled{opacity:.45;cursor:not-allowed}
+.fld select:focus,.combo input:focus{outline:none;border-color:var(--primary-bright);box-shadow:0 0 0 4px rgba(169,184,203,.14)}
+.combo input::placeholder{color:var(--text-muted);font-weight:300}
+.combo-box{position:relative}
+.combo-box>.ic{position:absolute;right:14px;top:14px;width:18px;height:18px;color:var(--icon-soft);pointer-events:none}
+.combo-list{list-style:none;margin-top:6px;max-height:228px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card-2);padding:4px}
+.combo-list[hidden]{display:none}
+.combo-list li{padding:10px 12px;border-radius:8px;font-size:var(--fs-sm);color:var(--text);cursor:pointer;line-height:1.3}
+.combo-list li[aria-selected="true"],.combo-list li:hover{background:var(--pill-active)}
+.combo-list li.grp{cursor:default;padding:8px 12px 4px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.04em;color:var(--text-muted);background:none}
+.combo-list li.info{cursor:default;color:var(--text-muted);font-size:var(--fs-xs);background:none}
+.fipe-load{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);color:var(--text-muted);padding:6px 2px 8px}
+.fipe-load[hidden]{display:none}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--icon-soft);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* resultado da consulta */
+.fipe-card{margin:4px 0 12px;padding:14px 16px;border-radius:var(--radius);background:var(--btn-bg);color:var(--btn-fg);box-shadow:0 18px 36px -22px var(--btn-glow);animation:fipeIn .45s cubic-bezier(.2,.7,.3,1)}
+.fipe-card[hidden]{display:none}
+@keyframes fipeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fipe-k{display:flex;justify-content:space-between;gap:10px;font-size:var(--fs-xs);font-weight:500;opacity:.75}
+.fipe-v{display:block;font-family:var(--font-display);font-weight:600;font-size:1.9rem;letter-spacing:-.02em;line-height:1.1;margin-top:4px}
+.fipe-m{display:block;font-size:var(--fs-xs);opacity:.75;margin-top:2px;line-height:1.4}
+.fipe-bar{position:relative;height:6px;border-radius:6px;background:rgba(13,27,42,.14);margin-top:12px;overflow:hidden}
+.fipe-bar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;background:linear-gradient(90deg,#415A77,#1B263B);transition:width .8s cubic-bezier(.3,.8,.3,1)}
+.fipe-pct{display:block;font-size:var(--fs-sm);font-weight:500;margin-top:8px}
+.fipe-note{display:block;font-size:var(--fs-xs);opacity:.7;margin-top:2px}
+.manual-link{display:inline-block;border:0;background:none;padding:2px 0;margin:2px 0 4px;font-size:var(--fs-xs);font-weight:500;color:var(--icon-soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.manual-link:hover{color:var(--text)}
+.fld .money{border-bottom:0;padding:0 14px;height:46px;align-items:center;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-card-2)}
+.fld .money input{font-size:1.2rem}
+.fld .money:focus-within{border-color:var(--primary-bright)}
+.hint-q{font-size:var(--fs-xs);color:var(--text-muted);margin-top:8px;line-height:1.45}
+.hint-q[hidden]{display:none}
+.mode-box[hidden]{display:none}
+/* resumo depois do envio */
+.res-sum{list-style:none;margin:18px auto 4px;max-width:360px;display:grid;gap:8px;text-align:left}
+.res-sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:var(--radius);background:var(--pill-bg);border:1px solid var(--border-soft);font-size:var(--fs-sm);color:var(--text-muted)}
+.res-sum li b{color:var(--text);font-weight:500;text-align:right}
+
+/* ---------- Como funciona: 4 etapas ---------- */
+.steps.s4 .step p{min-height:0}
+
+/* ---------- Comparativo Consórcio x Financiamento ---------- */
+.cmp{max-width:900px;margin:44px auto 0}
+.cmp-val{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:22px}
+.cmp-val p{font-size:var(--fs-sm);color:var(--text-muted)}
+.cmp-val p b{color:var(--text);font-weight:600}
+.cmp-val .chips{justify-content:center;margin:0}
+.cmp-wrap{border:1px solid var(--border);border-radius:var(--radius-panel);overflow:hidden;background:var(--card-grad);box-shadow:var(--shadow-md)}
+.cmpt{width:100%;border-collapse:collapse;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+.cmpt th,.cmpt td{padding:15px 20px;text-align:right;border-bottom:1px solid var(--border-soft)}
+.cmpt th:first-child,.cmpt td:first-child{text-align:left;color:var(--text-muted);font-weight:400}
+.cmpt thead th{font-family:var(--font-display);font-weight:600;font-size:1rem;color:var(--text);vertical-align:bottom;padding-top:20px}
+.cmpt thead th small{display:block;font-family:var(--font);font-size:var(--fs-xs);font-weight:400;color:var(--text-muted);margin-top:2px}
+.cmpt tbody tr:last-child td{border-bottom:0}
+.cmpt td{color:var(--text-muted-card)}
+.cmpt .best{background:rgba(119,141,169,.10);color:var(--text);font-weight:500}
+.cmpt thead .best .tag{display:flex;width:max-content;margin:0 0 8px auto}
+.cmpt{table-layout:fixed}
+.cmpt th:first-child{width:30%}
+.cmpt td small{display:block;font-size:var(--fs-xs);font-weight:400;color:var(--text-muted);margin-top:1px}
+.cmpt tr.total td{font-family:var(--font-display);font-weight:600;font-size:1.05rem;color:var(--text)}
+.cmpt tr.total td.best{font-size:1.15rem}
+.cmp-save{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:16px;padding:18px 22px;border-radius:var(--radius-lg);background:var(--btn-bg);color:var(--btn-fg);box-shadow:0 22px 44px -24px var(--btn-glow)}
+.cmp-save span{font-size:var(--fs-sm);font-weight:500;opacity:.8}
+.cmp-save b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.02em;line-height:1.1}
+.cmp-save .btn{background:var(--btn-fg);color:var(--btn-bg)}
+.cmp-save .btn:hover{background:var(--btn-fg);opacity:.9}
+.cmp-note{font-size:var(--fs-xs);font-weight:300;color:var(--text-muted);margin-top:16px;line-height:1.6;text-align:center}
+
+/* ---------- FAQ em lista única ---------- */
+.faq-tf{max-width:820px;margin:40px auto 0}
+.faq-tf.anim .qa{animation:qaIn .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+
+/* ---------- Rodapé enxuto ---------- */
+.fgrid-tf{grid-template-columns:1.3fr 1fr 1fr}
+
+/* ---------- Modo claro ---------- */
+html[data-theme="light"] .car-box{background:#F7F8F6}
+html[data-theme="light"] .fipe-bar{background:rgba(255,255,255,.2)}
+html[data-theme="light"] .fipe-bar i{background:linear-gradient(90deg,#A9B8CB,#E0E1DD)}
+html[data-theme="light"] .cmpt .best{background:rgba(65,90,119,.07)}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:1080px){
+  .steps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fgrid-tf{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .nav-acts .hdr-wa{display:none}
+  .nav-acts .hdr-wa-m{display:inline-flex}
+  .nav-acts .btn-sm{display:none}
+}
+@media (max-width:640px){
+  .hero-tf .hero-copy{padding-top:0}
+  .sim-tf .sim-face{padding:20px 16px 16px}
+  .car-box{padding:14px 12px 12px}
+  .steps.s4{grid-template-columns:minmax(0,1fr)}
+  .f2-pick{grid-template-columns:minmax(0,1fr)}
+  .cmpt th,.cmpt td{padding:12px 10px;font-size:var(--fs-sm)}
+  .cmpt thead th{font-size:.9rem}
+  .cmpt thead .best .tag{font-size:.62rem;padding:3px 8px;margin-bottom:6px}
+  .cmpt th:first-child{width:28%}
+  .cmp-val .chips{gap:5px}
+  .cmp-val .chips button{padding:7px 10px;font-size:.74rem}
+  .cmpt tr.total td{font-size:.92rem}
+  .cmpt tr.total td.best{font-size:1rem}
+  .cmp-save{flex-direction:column;align-items:stretch;text-align:center}
+  .cmp-save .btn{width:100%}
+  .fgrid-tf{grid-template-columns:1fr}
+}
+@media (max-width:380px){
+  .cmpt th,.cmpt td{padding:11px 7px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     ÍCONES — traço de 1,7px, base Lucide (manual: Iconografia)
+     ============================================================ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M3 16.5v-4l2.2-5.3A2 2 0 0 1 7 6h10a2 2 0 0 1 1.8 1.2l2.2 5.3v4"/><path d="M3 12.5h18"/><path d="M3 16.5h18"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3"/><path d="m16 7 3 3"/><path d="m18.5 4.5 2 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a2 2 0 0 1 2 1.7c.13.96.37 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.5 10.9a16 16 0 0 0 4.6 4.6l1.3-1.3a2 2 0 0 1 2.1-.45c.9.33 1.84.57 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5a7 7 0 0 0-14 0C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8a.8.8 0 0 1 .8-.8H15z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.8 2.8 0 0 1 5.5 0V17"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16.04 3C9.0 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.9-1.8a12.7 12.7 0 0 0 5.94 1.5h.01c7.03 0 12.74-5.7 12.74-12.73 0-3.4-1.32-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.39-1.48l-.39-.23-4.1 1.07 1.1-4-.25-.41a10.55 10.55 0 0 1-1.62-5.6c0-5.84 4.75-10.6 10.6-10.6 2.83 0 5.49 1.1 7.49 3.11a10.52 10.52 0 0 1 3.1 7.5c0 5.85-4.75 10.6-10.53 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58a9.58 9.58 0 0 1-1.77-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h14l-4-4"/><path d="M20 16H6l4 4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></symbol>
+</svg>
+
+<!-- ============================================================
+     HEADER — enxuto, sem menu (a página tem um único objetivo)
+     ============================================================ -->
+<header class="hdr" id="hdr">
+  <div class="wrap nav">
+    <a class="logo" href="#topo" aria-label="Vero Consórcios, voltar ao início">
+      <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="158" height="44" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="158" height="44" decoding="async">
+    </a>
+    <div class="nav-acts">
+      <a class="hdr-wa" href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e quero trocar de carro." data-wa-origem="numero_topo" aria-label="WhatsApp (51) 98912-1113"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>(51) 98912-1113</a>
+      <a class="btn btn-primary btn-sm" href="#simulador" data-goto-sim>Simular troca</a>
+      <a class="hdr-wa-m" href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e quero trocar de carro." data-wa-origem="numero_topo" aria-label="WhatsApp (51) 98912-1113"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
+      <button type="button" class="theme-tg" id="themeTg" aria-label="Ativar modo claro" title="Modo claro"><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ============================================================
+     1 · TOPO: headline + simulação da troca em 2 etapas
+     ============================================================ -->
+<section class="hero hero-tf theme-dark" aria-label="Simule a troca do seu carro">
+  <div class="wrap hero-grid">
+
+    <div class="hero-copy">
+      <p class="kicker reveal-now">Troca Fácil · Consórcio de Veículos</p>
+      <h1 class="reveal-now">Troque de carro <em>sem juros</em> e <em>sem entrada.</em></h1>
+      <p class="sub reveal-now">Use o seu veículo atual como lance, planeje a troca com parcelas que cabem no bolso e conquiste um carro mais novo com poder de compra à vista.</p>
+    </div>
+
+    <div class="hero-sim">
+      <div class="sim sim-tf" id="simulador">
+        <div class="sim-inner">
+
+          <!-- ===================== ETAPA 1 · SIMULAÇÃO ===================== -->
+          <div class="sim-face sim-front" id="simFront">
+            <div class="sim-top">
+              <ol class="steps-ind" aria-label="Etapas da simulação">
+                <li class="on"><span>1</span>Simulação</li>
+                <li class="bar" aria-hidden="true"></li>
+                <li><span>2</span>Seus dados</li>
+              </ol>
+            </div>
+            <h2 class="sim-title">Simule a sua troca</h2>
+            <p class="sim-desc">Leva menos de 1 minuto.</p>
+
+            <fieldset data-q="objetivo">
+              <legend class="sim-label">O que você quer fazer?</legend>
+              <div class="cat cat2" role="radiogroup" aria-label="Objetivo">
+                <button type="button" role="radio" aria-checked="true" data-obj="troca"><svg class="ic"><use href="#i-swap"/></svg>Trocar meu carro</button>
+                <button type="button" role="radio" aria-checked="false" data-obj="novo"><svg class="ic"><use href="#i-car"/></svg>Comprar um carro</button>
+              </div>
+            </fieldset>
+
+            <div class="fld" data-q="valor">
+              <label class="sim-label" for="tValor" id="tValorLbl">Valor do novo veículo</label>
+              <div class="money money-hero"><span>R$</span><input id="tValor" type="text" inputmode="numeric" autocomplete="off"></div>
+              <input type="range" id="tRange" min="0" max="1000" step="1" value="0" aria-labelledby="tValorLbl">
+              <div class="scale"><span id="tMin">R$ 30 mil</span><span id="tMax">R$ 500 mil</span></div>
+              <div class="chips" id="tChips" aria-label="Valores sugeridos"></div>
+              <p class="err"></p>
+            </div>
+
+            <!-- Troca: carro atual pela Tabela FIPE -->
+            <div class="mode-box" data-mode-box="troca">
+              <div class="car-box">
+                <div class="car-box-h"><b><svg class="ic"><use href="#i-car"/></svg>Seu carro atual</b><span>Tabela FIPE</span></div>
+
+                <div id="fipeBusca">
+                  <div class="fld combo" data-q="marca">
+                    <label class="fld-l" for="tMarca">Marca</label>
+                    <div class="combo-box">
+                      <input id="tMarca" type="text" role="combobox" aria-expanded="false" aria-controls="tMarcaList" aria-autocomplete="list" autocomplete="off" placeholder="Busque a marca" disabled>
+                      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                      <ul class="combo-list" id="tMarcaList" role="listbox" aria-label="Marcas" hidden></ul>
+                    </div>
+                  </div>
+                  <div class="fld combo" data-q="modelo">
+                    <label class="fld-l" for="tModelo">Modelo</label>
+                    <div class="combo-box">
+                      <input id="tModelo" type="text" role="combobox" aria-expanded="false" aria-controls="tModeloList" aria-autocomplete="list" autocomplete="off" placeholder="Escolha a marca primeiro" disabled>
+                      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                      <ul class="combo-list" id="tModeloList" role="listbox" aria-label="Modelos" hidden></ul>
+                    </div>
+                  </div>
+                  <div class="fld" data-q="ano">
+                    <label class="fld-l" for="tAno">Ano e modelo</label>
+                    <select id="tAno" disabled><option value="">Escolha o modelo primeiro</option></select>
+                  </div>
+                  <p class="fipe-load" id="fipeLoad" role="status" hidden><span class="spin" aria-hidden="true"></span><span id="fipeLoadTxt">Consultando a Tabela FIPE…</span></p>
+                </div>
+
+                <div class="fld" id="fipeManual" data-q="manual" hidden>
+                  <label class="fld-l" for="tManual">Valor aproximado do seu carro</label>
+                  <div class="money"><span>R$</span><input id="tManual" type="text" inputmode="numeric" autocomplete="off" placeholder="0"></div>
+                  <p class="hint-q" id="fipeErro" hidden>Não conseguimos consultar a Tabela FIPE agora. Informe o valor aproximado e o especialista confirma na avaliação.</p>
+                </div>
+
+                <div class="fipe-card" id="fipeCard" hidden aria-live="polite">
+                  <span class="fipe-k"><span>Valor na Tabela FIPE</span><span id="fipeRef"></span></span>
+                  <b class="fipe-v" id="fipeValor"></b>
+                  <span class="fipe-m" id="fipeModelo"></span>
+                  <span class="fipe-bar" aria-hidden="true"><i id="fipeBar"></i></span>
+                  <span class="fipe-pct" id="fipePct"></span>
+                  <span class="fipe-note">Um especialista avalia como usar esse valor no lance.</span>
+                </div>
+
+                <button type="button" class="manual-link" id="manualTg">Não encontrou o seu carro? Informe o valor</button>
+
+                <fieldset data-q="quitado" style="margin:10px 0 0">
+                  <legend class="sim-label">Seu carro está quitado?</legend>
+                  <div class="seg" role="radiogroup" aria-label="Carro quitado">
+                    <button type="button" role="radio" aria-checked="false" data-v="Sim">Sim</button>
+                    <button type="button" role="radio" aria-checked="false" data-v="Não">Não</button>
+                  </div>
+                  <p class="hint-q" id="quitadoHint" hidden>Sem problema: o especialista calcula o saldo do financiamento e quanto sobra para o lance.</p>
+                </fieldset>
+              </div>
+            </div>
+
+            <!-- Novo carro: só o prazo -->
+            <div class="mode-box" data-mode-box="novo" hidden>
+              <fieldset data-q="prazo">
+                <legend class="sim-label">Em quanto tempo quer pagar?</legend>
+                <div class="pick" role="radiogroup" aria-label="Prazo" id="tPrazos"></div>
+              </fieldset>
+            </div>
+
+            <p class="err" id="err1" role="alert"></p>
+            <button type="button" class="btn btn-primary btn-block" id="tNext" style="margin-top:6px">Continuar <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+          </div>
+
+          <!-- ===================== ETAPA 2 · DADOS  /  RETORNO ===================== -->
+          <div class="sim-face sim-back" id="simBack" inert>
+            <div id="leadPanel">
+              <div class="sim-top">
+                <ol class="steps-ind" aria-label="Etapas da simulação">
+                  <li class="done"><span><svg class="ic"><use href="#i-check"/></svg></span>Simulação</li>
+                  <li class="bar" aria-hidden="true"></li>
+                  <li class="on"><span>2</span>Seus dados</li>
+                </ol>
+                <span class="tag"><svg class="ic"><use href="#i-lock"/></svg>Dados protegidos</span>
+              </div>
+              <h2 class="sim-title">Falta pouco: receba o seu plano</h2>
+              <p class="sim-desc">Um especialista monta a estratégia da sua troca.</p>
+              <form id="leadForm" novalidate>
+                <div class="f" data-f="nome">
+                  <label for="fNome">Nome completo</label>
+                  <input id="fNome" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" required>
+                  <p class="err"></p>
+                </div>
+                <div class="f" data-f="email">
+                  <label for="fEmail">E-mail</label>
+                  <input id="fEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" required>
+                  <p class="err"></p>
+                </div>
+                <div class="f" data-f="celular">
+                  <label for="fCel">Celular / WhatsApp</label>
+                  <input id="fCel" name="celular" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="(00) 00000-0000" maxlength="15" required>
+                  <p class="err"></p>
+                </div>
+                <div class="f2 f2-pick">
+                  <fieldset data-f="contato">
+                    <legend class="sim-label">Preferência de contato</legend>
+                    <div class="seg seg-ic" role="radiogroup" aria-label="Preferência de contato">
+                      <button type="button" role="radio" aria-checked="false" data-v="Ligação"><svg class="ic"><use href="#i-phone"/></svg>Ligação</button>
+                      <button type="button" role="radio" aria-checked="true" data-v="WhatsApp"><svg class="ic wa" viewBox="0 0 32 32"><use href="#i-wa"/></svg>WhatsApp</button>
+                    </div>
+                  </fieldset>
+                  <fieldset data-f="horario">
+                    <legend class="sim-label">Melhor horário</legend>
+                    <div class="seg seg3" role="radiogroup" aria-label="Melhor horário para contato">
+                      <button type="button" role="radio" aria-checked="false" data-v="Manhã">Manhã</button>
+                      <button type="button" role="radio" aria-checked="false" data-v="Tarde">Tarde</button>
+                      <button type="button" role="radio" aria-checked="false" data-v="Noite">Noite</button>
+                    </div>
+                    <p class="err"></p>
+                  </fieldset>
+                </div>
+                <label class="cbx" data-f="aceite">
+                  <input type="checkbox" id="fAceite" name="aceite" required>
+                  <span>Li e aceito a <button type="button" class="inl" data-open-privacy>Política de Privacidade</button> e autorizo o contato da Vero Consórcios por WhatsApp, ligação ou e-mail.</span>
+                </label>
+                <p class="err" id="cbxErr" role="alert"></p>
+                <button type="submit" class="btn btn-primary btn-block" id="leadSubmit" style="margin-top:8px">Quero meu plano de troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></button>
+              </form>
+              <button type="button" class="backlink" id="tBack">← Voltar e ajustar a simulação</button>
+            </div>
+
+            <div id="resultPanel" hidden>
+              <div class="sim-top">
+                <ol class="steps-ind" aria-label="Etapas da simulação">
+                  <li class="done"><span><svg class="ic"><use href="#i-check"/></svg></span>Simulação</li>
+                  <li class="bar" aria-hidden="true"></li>
+                  <li class="done"><span><svg class="ic"><use href="#i-check"/></svg></span>Seus dados</li>
+                </ol>
+              </div>
+              <div class="done-msg">
+                <span class="done-ic"><svg class="ic"><use href="#i-check"/></svg></span>
+                <h2 class="sim-title" tabindex="-1" id="resTitle">Recebemos seus dados!</h2>
+                <p class="sim-desc" id="resTxt">Um especialista vai entrar em contato para montar o plano da sua troca.</p>
+                <ul class="res-sum" id="resSum"></ul>
+              </div>
+              <button type="button" class="backlink" id="tRestart">Fazer nova simulação</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-extra">
+      <ul class="checks">
+        <li><span class="gi"><svg class="ic"><use href="#i-check"/></svg></span>Avaliação do seu carro pela Tabela FIPE</li>
+        <li><span class="gi"><svg class="ic"><use href="#i-check"/></svg></span>Estratégia de lance para antecipar a troca</li>
+        <li><span class="gi"><svg class="ic"><use href="#i-check"/></svg></span>Carro novo ou seminovo, de qualquer marca</li>
+      </ul>
+      <a class="btn btn-glass" href="#como-funciona">Como funciona <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============================================================
+     2 · COMO FUNCIONA
+     ============================================================ -->
+<section class="sec theme-light" id="como-funciona" style="--gx:10%;--gy:0%;--gx2:100%;--gy2:100%">
+  <div class="wrap">
+    <div class="center" data-stagger="100">
+      <span class="label reveal">Como Funciona</span>
+      <h2 class="h2 reveal">Da avaliação do seu carro à <em>chave na mão</em>.</h2>
+      <p class="lead reveal">Quatro etapas, com um especialista ao seu lado do começo ao fim.</p>
+    </div>
+    <div class="steps s4" data-stagger="420" data-sequence>
+      <div class="rail" aria-hidden="true">
+        <div class="rail-track"><span class="rail-fill"></span></div>
+        <span class="node">1</span><span class="node">2</span><span class="node">3</span><span class="node">4</span>
+      </div>
+      <article class="step card lift reveal">
+        <div class="step-h"><span class="step-n">01</span><span class="gi"><svg class="ic"><use href="#i-search"/></svg></span></div>
+        <h3>Avaliação do Carro</h3>
+        <p>Avaliamos o seu carro atual pela Tabela FIPE e pelas condições do veículo para saber quanto ele vale na troca.</p>
+        <ul><li class="tag">Tabela FIPE</li><li class="tag">Vistoria</li></ul>
+      </article>
+      <article class="step card lift reveal">
+        <div class="step-h"><span class="step-n">02</span><span class="gi"><svg class="ic"><use href="#i-target"/></svg></span></div>
+        <h3>Oferta de Lance</h3>
+        <p>O valor do seu carro vira lance no grupo de consórcio, com a estratégia certa para antecipar a contemplação.</p>
+        <ul><li class="tag">Estratégia</li><li class="tag">Lance</li></ul>
+      </article>
+      <article class="step card lift reveal">
+        <div class="step-h"><span class="step-n">03</span><span class="gi"><svg class="ic"><use href="#i-trophy"/></svg></span></div>
+        <h3>Validação da Contemplação</h3>
+        <p>Acompanhamos a assembleia e a confirmação da contemplação pela administradora, com a análise de crédito.</p>
+        <ul><li class="tag">Assembleia</li><li class="tag">Aprovação</li></ul>
+      </article>
+      <article class="step card lift reveal">
+        <div class="step-h"><span class="step-n">04</span><span class="gi"><svg class="ic"><use href="#i-key"/></svg></span></div>
+        <h3>Faturamento do Bem</h3>
+        <p>Com a carta liberada, o novo carro é faturado no seu nome, com poder de compra à vista na negociação.</p>
+        <ul><li class="tag">Nota fiscal</li><li class="tag">Carro novo</li></ul>
+      </article>
+    </div>
+    <div class="sec-cta stack reveal">
+      <a class="btn btn-primary" href="#simulador" data-goto-sim>Simular minha troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
+      <p>Simulação gratuita e sem compromisso.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     3 · COMPARATIVO CONSÓRCIO x FINANCIAMENTO
+     ============================================================ -->
+<section class="sec theme-dark deep" id="comparativo" style="--gx:85%;--gy:0%;--gx2:0%;--gy2:100%">
+  <div class="wrap">
+    <div class="center" data-stagger="100">
+      <span class="label reveal">Consórcio x Financiamento</span>
+      <h2 class="h2 reveal">Faça as contas antes de <em>trocar de carro</em>.</h2>
+      <p class="lead reveal">O mesmo carro, no mesmo prazo: veja quanto você paga em cada caminho.</p>
+    </div>
+    <div class="cmp reveal" data-rv="zoom">
+      <div class="cmp-val">
+        <p>Comparativo para um carro de <b id="cmpValor">R$ 100.000</b></p>
+        <div class="chips" id="cmpChips" aria-label="Valor do carro no comparativo"></div>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmpt" aria-label="Comparativo entre consórcio e financiamento">
+          <thead>
+            <tr><th scope="col"><span class="sr-only">Item</span></th><th scope="col">Financiamento<small>média de mercado</small></th><th scope="col" class="best"><span class="tag tag-ok"><svg class="ic"><use href="#i-check"/></svg>Melhor</span>Consórcio<small>Vero Consórcios</small></th></tr>
+          </thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+      <div class="cmp-save">
+        <div><span>Com o consórcio, você economiza</span><b id="cmpEco">R$ 0</b></div>
+        <a class="btn" href="#simulador" data-goto-sim>Simular minha troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
+      </div>
+      <p class="cmp-note" id="cmpNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     4 · FAQ  ·  encerramento
+     ============================================================ -->
+<section class="sec theme-light" id="duvidas" style="--gx:50%;--gy:0%;--gx2:100%;--gy2:100%">
+  <div class="wrap">
+    <div class="center" data-stagger="100">
+      <span class="label reveal">Tire Suas Dúvidas</span>
+      <h2 class="h2 reveal">Perguntas Frequentes</h2>
+      <p class="lead reveal">Tudo sobre trocar de carro com consórcio.</p>
+    </div>
+    <div class="faq-tf reveal" id="faqList">
+      <details class="qa" open><summary>Como o meu carro vira lance?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Primeiro avaliamos o seu carro pela Tabela FIPE e pelas condições do veículo. Na hora da contemplação, o valor do carro é ofertado como <b>lance</b> no grupo de consórcio: ele é vendido ou negociado na troca e o dinheiro entra no lance. Um especialista orienta o melhor caminho para o seu caso.</p></div></details>
+      <details class="qa"><summary>Preciso dar entrada?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Não. No consórcio não existe entrada: você começa a pagar a primeira parcela e já concorre às assembleias. O seu carro atual pode antecipar a contemplação como lance.</p></div></details>
+      <details class="qa"><summary>Meu carro ainda não está quitado. Posso trocar?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Pode. O especialista calcula o saldo do financiamento atual e mostra quanto sobra do valor do carro para o lance, ou outra estratégia para a sua troca.</p></div></details>
+      <details class="qa"><summary>O valor da Tabela FIPE é o que vou receber pelo meu carro?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>A Tabela FIPE é a referência de mercado. O valor final depende da avaliação do veículo (estado de conservação, quilometragem e histórico).</p></div></details>
+      <details class="qa"><summary>Em quanto tempo recebo o carro novo?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Não existe data garantida: a contemplação acontece nas assembleias, por sorteio ou lance. Com o seu carro como lance e uma estratégia bem montada, as chances de uma contemplação rápida aumentam bastante.</p></div></details>
+      <details class="qa"><summary>Tem juros?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Não. No consórcio você paga a <b>taxa de administração</b> e o fundo de reserva, diluídos nas parcelas. Por isso o valor final costuma ficar bem abaixo do financiamento (veja o comparativo acima).</p></div></details>
+      <details class="qa"><summary>Posso comprar carro novo ou seminovo?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Sim. Com a carta de crédito liberada, você escolhe o carro, novo ou seminovo, de qualquer marca, e negocia com poder de compra à vista, conforme as regras do grupo.</p></div></details>
+      <details class="qa"><summary>E se eu não quiser trocar, só comprar um carro?<span class="pm"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="a"><p>Também dá. Na simulação, escolha <b>Comprar um carro</b>, informe o valor e o prazo, e um especialista monta o plano com você.</p></div></details>
+    </div>
+
+    <div class="final theme-dark reveal" data-rv="zoom">
+      <div>
+        <h2>Seu próximo carro começa com a avaliação do atual.</h2>
+        <p>Simule em menos de 1 minuto e receba um plano de troca feito para você.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-primary" href="#simulador" data-goto-sim>Simular minha troca <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-glass" href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e quero falar com um especialista sobre trocar de carro." data-wa-origem="cta_final"><svg class="ic" style="fill:currentColor;stroke:none;width:18px;height:18px"><use href="#i-wa"/></svg>Falar com um especialista</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================================================
+     RODAPÉ
+     ============================================================ -->
+<footer class="ftr theme-dark">
+  <div class="wrap">
+    <div class="fgrid fgrid-tf">
+      <div>
+        <a class="logo" href="#topo" aria-label="Vero Consórcios, voltar ao início">
+          <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async">
+        </a>
+        <div class="seals">
+          <img class="selo" src="assets/img/selos/bacen.png" alt="BACEN, Banco Central do Brasil" width="45" height="56" style="--h:56px" loading="lazy" decoding="async">
+          <img class="selo" src="assets/img/selos/abac.png" alt="ABAC, Associação Brasileira de Administradoras de Consórcios" width="63" height="46" style="--h:46px" loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div>
+        <h3>Atendimento</h3>
+        <ul>
+          <li><a href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e gostaria de mais informações." data-wa-origem="numero_rodape"><svg class="ic"><use href="#i-phone"/></svg>WhatsApp (51) 98912-1113</a></li>
+          <li><a href="mailto:contato@veroconsorciosbr.com.br"><svg class="ic"><use href="#i-mail"/></svg>contato@veroconsorciosbr.com.br</a></li>
+          <li><span><svg class="ic"><use href="#i-clock"/></svg>Seg. a sex., 8h às 18h</span></li>
+          <li><span><svg class="ic"><use href="#i-pin"/></svg>Porto Alegre/RS</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Redes Sociais</h3>
+        <div class="socials">
+          <a href="https://www.instagram.com/veroconsorcios/" aria-label="Instagram @veroconsorcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-instagram"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61595209915390" aria-label="Facebook Vero Consórcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-facebook"/></svg></a>
+          <a href="https://www.linkedin.com/company/veroconsorcios" aria-label="LinkedIn Vero Consórcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+        </div>
+        <a class="handle" href="https://www.instagram.com/veroconsorcios/" target="_blank" rel="noopener">@veroconsorcios</a>
+      </div>
+    </div>
+    <div class="legal">
+      <p>© <span id="year">2026</span> Vero Consórcios. Consórcio regulamentado pelo Banco Central do Brasil (Lei 11.795/2008). Valores da Tabela FIPE consultados em tempo real, apenas como referência. As simulações são estimativas e não constituem proposta, promessa de contemplação ou garantia de aceite do lance; valores e condições estão sujeitos às regras de cada grupo e à análise da administradora.</p>
+      <nav aria-label="Links legais"><button type="button" data-open-privacy>Política de Privacidade</button><button type="button" data-open-privacy>Termos de Uso</button></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp flutuante -->
+<a class="wa-float" id="waFloat" href="#" data-wa="Olá! Vim pela página Troca Fácil da Vero Consórcios e quero falar com um especialista." data-wa-origem="botao_flutuante" aria-label="Falar no WhatsApp" target="_blank" rel="noopener">
+  <span class="tt">Fale com um especialista</span>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>
+</a>
+
+<!-- Barra fixa (celular) -->
+<div class="mbar glass" id="mbar" aria-hidden="true">
+  <p><b>Troque de carro sem juros</b>Simule em menos de 1 minuto</p>
+  <a class="btn btn-primary btn-sm" href="#simulador" data-goto-sim tabindex="-1">Simular troca</a>
+</div>
+
+<!-- Política de privacidade (texto-base — revisar com o jurídico) -->
+<dialog id="privacy" aria-labelledby="privTitle">
+  <div class="dlg-h"><b id="privTitle">Política de Privacidade e Termos de Uso</b><button type="button" data-close aria-label="Fechar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="dlg-b">
+    <h4>1. Quais dados coletamos</h4>
+    <p>Nome, e-mail, celular, preferência de contato e melhor horário, além dos dados da simulação: objetivo, valor do novo veículo, prazo e, na troca, marca, modelo, ano, valor de referência na Tabela FIPE e se o carro está quitado.</p>
+    <h4>2. Para que usamos</h4>
+    <ul><li>Entrar em contato e apresentar o plano da sua troca;</li><li>Verificar condições junto às administradoras parceiras;</li><li>Enviar comunicações sobre a sua simulação, mediante o seu consentimento.</li></ul>
+    <h4>3. Tabela FIPE</h4>
+    <p>A consulta de marca, modelo, ano e valor é feita na Tabela FIPE por um serviço público de consulta. O valor é só uma referência; o valor final do seu carro depende da avaliação.</p>
+    <h4>4. Compartilhamento</h4>
+    <p>Os dados podem ser compartilhados apenas com administradoras de consórcio parceiras, para fins de cotação e contratação. Não vendemos dados pessoais.</p>
+    <h4>5. Seus direitos (LGPD)</h4>
+    <p>Você pode solicitar acesso, correção, portabilidade ou exclusão dos seus dados e revogar o consentimento a qualquer momento pelo e-mail contato@veroconsorciosbr.com.br.</p>
+    <h4>6. Termos de uso</h4>
+    <p>As simulações e comparativos são estimativas e não constituem proposta comercial, garantia de contemplação ou de aceite do lance. As condições finais dependem do grupo escolhido e da análise da administradora.</p>
+  </div>
+</dialog>
+
+<script>
+/* ==================================================================
+   CONFIGURAÇÕES — edite aqui
+   ================================================================== */
+var CONFIG = {
+  // WhatsApp com DDI + DDD + número, só dígitos
+  whatsapp: '5551989121113',
+  // URL do CRM / webhook (Zapier, Make, RD Station, n8n...). Recebe POST JSON. Vazio = só eventos do dataLayer.
+  leadEndpoint: '',
+  // API pública da Tabela FIPE (consulta feita pelo navegador do visitante; limite de 500 consultas por dia por visitante)
+  fipeApi: 'https://parallelum.com.br/fipe/api/v1/carros',
+
+  // Valor do novo veículo (slider e sugestões)
+  novo: { min: 30000, max: 500000, padrao: 100000, chips: [60000, 100000, 150000, 200000] },
+  // Prazos para quem vai comprar um carro (sem troca)
+  prazos: [48, 60, 72, 80],
+  // Marcas que aparecem primeiro na busca (nomes como estão na FIPE)
+  marcasTop: ['GM - Chevrolet', 'VW - VolksWagen', 'Fiat', 'Toyota', 'Hyundai', 'Jeep', 'Honda', 'Renault', 'Ford', 'Nissan', 'BYD', 'Peugeot', 'Citroën', 'Caoa Chery', 'Mitsubishi'],
+
+  // Comparativo Consórcio x Financiamento (mesmo carro, mesmo prazo)
+  comparativo: {
+    prazo: 60,
+    chips: [60000, 100000, 150000, 200000],
+    // Financiamento: taxa média de mercado para veículos de pessoa física (Banco Central, série 20749, outubro/2026)
+    financiamento: { entrada: 0.20, taxaMes: 0.0197, iof: 0.03, tarifas: 1200 },
+    // Consórcio: taxa de administração e fundo de reserva totais, diluídos no prazo, sem juros
+    consorcio: { taxaAdm: 0.15, fundoReserva: 0.02 }
+  }
+};
+
+(function () {
+  'use strict';
+  document.documentElement.classList.add('js');
+
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var BRL0 = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  var NUM = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
+  var PCT2 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var PCT1 = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  var COMPACT = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.dataLayer = window.dataLayer || [];
+  function track(ev, data) { var o = { event: ev }; for (var k in data) o[k] = data[k]; window.dataLayer.push(o); }
+  function brlShort(v) { return 'R$ ' + COMPACT.format(v).replace(/\s?mi$/, ' mi').replace(/\s?mil$/, ' mil'); }
+  function waLink(msg) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); }
+  function norm(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
+
+  /* ---------------- Proteção de conteúdo ----------------
+     Dificulta copiar textos, salvar imagens e abrir o código pelo teclado ou pelo botão direito.
+     Os campos dos formulários continuam funcionando normalmente. */
+  (function protecao() {
+    function campo(t) { return t && t.closest && t.closest('input, textarea, select, [contenteditable="true"]'); }
+    document.addEventListener('contextmenu', function (e) { if (!campo(e.target)) e.preventDefault(); });
+    ['copy', 'cut'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (!campo(e.target)) e.preventDefault(); }); });
+    document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('img, video, svg, a')) e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      var k = e.code || '', mod = e.ctrlKey || e.metaKey;
+      var bloqueia = e.key === 'F12' ||
+        (mod && (k === 'KeyU' || k === 'KeyS' || k === 'KeyP')) ||
+        (mod && (e.shiftKey || e.altKey) && (k === 'KeyI' || k === 'KeyJ' || k === 'KeyC' || k === 'KeyK')) ||
+        (mod && (k === 'KeyC' || k === 'KeyX' || k === 'KeyA') && !campo(e.target));
+      if (bloqueia) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
+
+  /* ---------------- WhatsApp: cada botão com a sua mensagem e a origem do clique ---------------- */
+  $$('[data-wa]').forEach(function (a) {
+    a.href = waLink(a.getAttribute('data-wa'));
+    a.target = '_blank'; a.rel = 'noopener';
+    a.addEventListener('click', function () { track('whatsapp_clique', { origem: a.getAttribute('data-wa-origem') || 'site' }); });
+  });
+
+  /* ---------------- Header ---------------- */
+  var hdr = $('#hdr');
+  function onScrollHdr() { hdr.classList.toggle('scrolled', window.scrollY > 20); }
+  window.addEventListener('scroll', onScrollHdr, { passive: true }); onScrollHdr();
+
+  /* ---------------- Modo claro / escuro ---------------- */
+  var root = document.documentElement, themeTg = $('#themeTg'), metaTheme = $('meta[name="theme-color"]');
+  function applyTheme(t) {
+    var light = t === 'light';
+    root.setAttribute('data-theme', light ? 'light' : 'dark');
+    themeTg.setAttribute('aria-label', light ? 'Ativar modo escuro' : 'Ativar modo claro');
+    themeTg.title = light ? 'Modo escuro' : 'Modo claro';
+    if (metaTheme) metaTheme.setAttribute('content', light ? '#F7F8F6' : '#0D1B2A');
+  }
+  applyTheme(root.getAttribute('data-theme'));
+  themeTg.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    if (document.startViewTransition && !reduceMotion) document.startViewTransition(function () { applyTheme(next); });
+    else applyTheme(next);
+    try { localStorage.setItem('vero-tema', next); } catch (e) { /* navegação privada: vale só nesta visita */ }
+    track('tema_alterado', { tema: next });
+  });
+
+  /* ==================================================================
+     SIMULAÇÃO DA TROCA — Etapa 1
+     Troca: valor do novo veículo + carro atual (marca, modelo e ano na Tabela FIPE) + quitado
+     Novo carro: valor do novo veículo + prazo
+     ================================================================== */
+  var sim = $('#simulador'), front = $('#simFront'), back = $('#simBack'), inner = $('.sim-inner', sim);
+  function syncH() { inner.style.height = (sim.classList.contains('flipped') ? back : front).offsetHeight + 'px'; }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(syncH); ro.observe(front); ro.observe(back); }
+  window.addEventListener('resize', syncH);
+
+  var N = CONFIG.novo;
+  var st = { objetivo: 'troca', valor: N.padrao, prazo: '', quitado: '', manual: false, valorManual: 0, marca: null, modelo: null, ano: null, fipe: null };
+  var started = false;
+  function markStarted() { if (!started) { started = true; track('troca_iniciada', { objetivo: st.objetivo }); } }
+
+  /* objetivo */
+  $$('[data-obj]', front).forEach(function (b) {
+    b.addEventListener('click', function () {
+      st.objetivo = b.getAttribute('data-obj');
+      $$('[data-obj]', front).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+      $$('[data-mode-box]', front).forEach(function (x) { x.hidden = x.getAttribute('data-mode-box') !== st.objetivo; });
+      $('#err1').textContent = '';
+      markStarted();
+      if (st.objetivo === 'troca') carregarMarcas();
+    });
+  });
+
+  /* valor do novo veículo: slider não linear, digitação e sugestões */
+  var rangeEl = $('#tRange'), valTxt = $('#tValor');
+  function clampV(v) { return Math.min(N.max, Math.max(N.min, v)); }
+  function toPos(v) { return Math.round(Math.sqrt((clampV(v) - N.min) / (N.max - N.min)) * 1000); }
+  function fromPos(p) { return clampV(Math.round((N.min + (N.max - N.min) * Math.pow(p / 1000, 2)) / 1000) * 1000); }
+  $('#tMin').textContent = brlShort(N.min); $('#tMax').textContent = brlShort(N.max);
+  $('#tChips').innerHTML = N.chips.map(function (c) { return '<button type="button" data-chip="' + c + '">' + brlShort(c) + '</button>'; }).join('');
+  function renderValor() {
+    if (document.activeElement !== valTxt) valTxt.value = NUM.format(st.valor);
+    var pos = toPos(st.valor); rangeEl.value = pos; rangeEl.style.backgroundSize = (pos / 10) + '% 100%';
+    rangeEl.setAttribute('aria-valuetext', BRL0.format(st.valor));
+    $$('[data-chip]', front).forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-chip') === st.valor); });
+    renderPct();
+  }
+  function setValor(v, sync) {
+    st.valor = v; renderValor(); markStarted();
+    var box = $('[data-q="valor"]', front); box.classList.remove('invalid'); $('.err', box).textContent = '';
+    if (sync) cmpSet(clampV(v));
+  }
+  rangeEl.addEventListener('input', function () { setValor(fromPos(+rangeEl.value), false); });
+  rangeEl.addEventListener('change', function () { cmpSet(st.valor); });
+  $('#tChips').addEventListener('click', function (e) { var b = e.target.closest('[data-chip]'); if (b) setValor(+b.getAttribute('data-chip'), true); });
+  valTxt.addEventListener('input', function () {
+    var d = valTxt.value.replace(/\D/g, '').slice(0, 7), n = d ? parseInt(d, 10) : 0;
+    valTxt.value = d ? NUM.format(n) : '';
+    st.valor = Math.min(N.max, n); renderValor(); markStarted();
+  });
+  valTxt.addEventListener('blur', function () { setValor(clampV(st.valor || N.padrao), true); });
+  valTxt.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); valTxt.blur(); } });
+
+  /* prazo (só para quem vai comprar sem troca) */
+  $('#tPrazos').innerHTML = CONFIG.prazos.map(function (p) { return '<button type="button" role="radio" aria-checked="false" data-v="' + p + '">' + p + ' meses</button>'; }).join('');
+
+  /* escolhas de um toque: prazo, quitado */
+  function bindPicks(scope, store, onPick) {
+    $$('[role="radiogroup"]', scope).forEach(function (g) {
+      var fs = g.closest('[data-q],[data-f]'); if (!fs) return;
+      var key = fs.getAttribute('data-q') || fs.getAttribute('data-f');
+      if (key === 'objetivo') return;
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-v]'); if (!b) return;
+        store[key] = b.getAttribute('data-v');
+        $$('[data-v]', g).forEach(function (x) { x.setAttribute('aria-checked', x === b ? 'true' : 'false'); });
+        fs.classList.remove('invalid'); var p = $('.err', fs); if (p) p.textContent = '';
+        if (onPick) onPick(key, store[key]);
+      });
+    });
+  }
+  bindPicks(front, st, function (key, v) {
+    markStarted();
+    if (key === 'quitado') $('#quitadoHint').hidden = v !== 'Não';
+  });
+
+  /* ---------------- Tabela FIPE ---------------- */
+  var cache = {};
+  function api(path) {
+    if (cache[path]) return Promise.resolve(cache[path]);
+    try { var s = sessionStorage.getItem('fipe:' + path); if (s) { cache[path] = JSON.parse(s); return Promise.resolve(cache[path]); } } catch (e) { /* sem sessionStorage */ }
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 10000);
+    return fetch(CONFIG.fipeApi + path, ctrl ? { signal: ctrl.signal } : {}).then(function (r) {
+      clearTimeout(t);
+      if (!r.ok) throw new Error('FIPE ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      cache[path] = j;
+      try { sessionStorage.setItem('fipe:' + path, JSON.stringify(j)); } catch (e) { /* cota cheia: segue sem cache */ }
+      return j;
+    });
+  }
+  var load = $('#fipeLoad');
+  function carregando(txt) { load.hidden = !txt; if (txt) $('#fipeLoadTxt').textContent = txt; }
+  function falhaFipe(err) {
+    carregando(false);
+    track('fipe_erro', { motivo: String(err && err.message || err) });
+    modoManual(true, true);
+  }
+  // nomes mais amigáveis para as marcas que a FIPE escreve com sigla
+  var ALIAS = { 'GM - Chevrolet': 'Chevrolet (GM)', 'VW - VolksWagen': 'Volkswagen (VW)' };
+
+  /* Campo de busca com lista (marca e modelo): digite para filtrar, toque para escolher */
+  function Combo(input, list, opts) {
+    var items = [], open = false, ativo = -1, visiveis = [], escolhido = null;
+    function fechar() { open = false; list.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+    function render() {
+      var q = norm(input.value).trim(), termos = q.split(/\s+/).filter(Boolean), html = [], limite = 80;
+      if (escolhido && input.value === escolhido.label) termos = [];
+      visiveis = items.filter(function (it) { return termos.every(function (t) { return it.busca.indexOf(t) > -1; }); });
+      var top = !termos.length && opts.top ? visiveis.filter(function (it) { return it.top; }) : [];
+      var idx = 0;
+      function li(it) { var id = list.id + '-' + (idx++); it._id = id; return '<li role="option" id="' + id + '" data-i="' + items.indexOf(it) + '" aria-selected="false">' + esc(it.label) + '</li>'; }
+      if (top.length) {
+        html.push('<li class="grp" role="presentation">Mais buscadas</li>');
+        top.forEach(function (it) { html.push(li(it)); });
+        html.push('<li class="grp" role="presentation">Todas</li>');
+      }
+      visiveis.slice(0, limite).forEach(function (it) { html.push(li(it)); });
+      if (!visiveis.length) html.push('<li class="info" role="presentation">Nada encontrado. Tente outro nome.</li>');
+      else if (visiveis.length > limite) html.push('<li class="info" role="presentation">Mostrando ' + limite + ' de ' + visiveis.length + '. Continue digitando para filtrar.</li>');
+      list.innerHTML = html.join('');
+      ativo = -1;
+    }
+    function abrir() { if (input.disabled) return; render(); open = true; list.hidden = false; input.setAttribute('aria-expanded', 'true'); }
+    function marcar(i) {
+      var opts2 = $$('[role="option"]', list); if (!opts2.length) return;
+      ativo = (i + opts2.length) % opts2.length;
+      opts2.forEach(function (o, k) { o.setAttribute('aria-selected', k === ativo ? 'true' : 'false'); });
+      input.setAttribute('aria-activedescendant', opts2[ativo].id);
+      opts2[ativo].scrollIntoView({ block: 'nearest' });
+    }
+    function escolher(it) {
+      escolhido = it; input.value = it.label; fechar();
+      input.closest('.fld').classList.remove('invalid');
+      opts.onSelect(it);
+    }
+    input.addEventListener('focus', abrir);
+    input.addEventListener('input', function () {
+      if (escolhido && input.value !== escolhido.label) { escolhido = null; opts.onClear(); }
+      if (!open) abrir(); else render();
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); if (!open) abrir(); marcar(ativo + 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); marcar(ativo - 1); }
+      else if (e.key === 'Enter') {
+        if (!open) return; e.preventDefault();
+        var o = $$('[role="option"]', list)[ativo < 0 ? 0 : ativo];
+        if (o && (ativo >= 0 || visiveis.length === 1 || $$('[role="option"]', list).length === 1)) escolher(items[+o.getAttribute('data-i')]);
+      } else if (e.key === 'Escape') { fechar(); }
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(function () {
+        if (list.contains(document.activeElement)) return;
+        fechar();
+        if (!escolhido && input.value.trim()) {
+          var exato = items.filter(function (it) { return norm(it.label) === norm(input.value).trim(); })[0];
+          if (exato) escolher(exato);
+        }
+      }, 120);
+    });
+    // escolha pelo toque/clique sem perder o foco do campo
+    list.addEventListener('pointerdown', function (e) { e.preventDefault(); });
+    list.addEventListener('click', function (e) { var o = e.target.closest('[role="option"]'); if (o) escolher(items[+o.getAttribute('data-i')]); });
+    return {
+      setItems: function (arr, placeholder) { items = arr; escolhido = null; input.value = ''; input.disabled = false; input.placeholder = placeholder; },
+      reset: function (placeholder) { items = []; escolhido = null; input.value = ''; input.disabled = true; input.placeholder = placeholder; fechar(); },
+      focus: function () { input.focus(); }
+    };
+  }
+
+  var anoSel = $('#tAno');
+  var comboMarca = Combo($('#tMarca'), $('#tMarcaList'), {
+    top: true,
+    onSelect: function (it) { st.marca = { codigo: it.id, nome: it.nome }; carregarModelos(it.id); },
+    onClear: function () { st.marca = null; limparModelo(); }
+  });
+  var comboModelo = Combo($('#tModelo'), $('#tModeloList'), {
+    onSelect: function (it) { st.modelo = { codigo: it.id, nome: it.nome }; carregarAnos(); },
+    onClear: function () { st.modelo = null; limparAno(); }
+  });
+  function limparFipe() { st.fipe = null; $('#fipeCard').hidden = true; }
+  function limparAno() { st.ano = null; anoSel.innerHTML = '<option value="">Escolha o modelo primeiro</option>'; anoSel.disabled = true; limparFipe(); }
+  function limparModelo() { st.modelo = null; comboModelo.reset('Escolha a marca primeiro'); limparAno(); }
+
+  var marcasOk = false;
+  function carregarMarcas() {
+    if (marcasOk || st.manual) return;
+    carregando('Carregando as marcas da Tabela FIPE…');
+    api('/marcas').then(function (lista) {
+      carregando(false); marcasOk = true;
+      comboMarca.setItems(lista.map(function (m) {
+        var label = ALIAS[m.nome] || m.nome;
+        return { id: m.codigo, nome: m.nome, label: label, busca: norm(label + ' ' + m.nome), top: CONFIG.marcasTop.indexOf(m.nome) > -1 };
+      }), 'Busque a marca');
+    }).catch(falhaFipe);
+  }
+  function carregarModelos(marca) {
+    limparModelo();
+    carregando('Carregando os modelos…');
+    api('/marcas/' + marca + '/modelos').then(function (j) {
+      if (!st.marca || st.marca.codigo !== marca) return;
+      carregando(false);
+      comboModelo.setItems(j.modelos.map(function (m) { return { id: m.codigo, nome: m.nome, label: m.nome.replace(/\s{2,}/g, ' '), busca: norm(m.nome) }; }), 'Busque o modelo (ex.: Onix 1.0)');
+      comboModelo.focus();
+    }).catch(falhaFipe);
+  }
+  function rotuloAno(a) { return /^32000/.test(a.nome) ? 'Zero KM ' + a.nome.replace(/^32000\s*/, '') : a.nome; }
+  function carregarAnos() {
+    limparAno();
+    var m = st.marca.codigo, mo = st.modelo.codigo;
+    carregando('Carregando os anos…');
+    api('/marcas/' + m + '/modelos/' + mo + '/anos').then(function (anos) {
+      if (!st.modelo || st.modelo.codigo !== mo) return;
+      carregando(false);
+      anoSel.innerHTML = '<option value="">Escolha o ano</option>' + anos.map(function (a) { return '<option value="' + esc(a.codigo) + '">' + esc(rotuloAno(a)) + '</option>'; }).join('');
+      anoSel.disabled = false;
+      if (anos.length === 1) { anoSel.value = anos[0].codigo; consultarValor(); }
+    }).catch(falhaFipe);
+  }
+  anoSel.addEventListener('change', function () { anoSel.closest('.fld').classList.remove('invalid'); consultarValor(); });
+  function valorBR(t) { return +String(t).replace(/[^\d,]/g, '').replace(',', '.'); }
+  function consultarValor() {
+    limparFipe();
+    if (!anoSel.value) { st.ano = null; return; }
+    var m = st.marca.codigo, mo = st.modelo.codigo, a = anoSel.value;
+    st.ano = { codigo: a, nome: anoSel.options[anoSel.selectedIndex].text };
+    carregando('Consultando o valor na Tabela FIPE…');
+    api('/marcas/' + m + '/modelos/' + mo + '/anos/' + a).then(function (r) {
+      if (!st.ano || st.ano.codigo !== a) return;
+      carregando(false);
+      st.fipe = { valor: valorBR(r.Valor), valorTexto: r.Valor, codigo: r.CodigoFipe, mes: r.MesReferencia, modelo: r.Modelo, marca: r.Marca, ano: r.AnoModelo === 32000 ? 'Zero KM' : String(r.AnoModelo), combustivel: r.Combustivel };
+      $('#fipeValor').textContent = BRL0.format(st.fipe.valor);
+      $('#fipeRef').textContent = 'Ref. ' + r.MesReferencia;
+      $('#fipeModelo').textContent = (ALIAS[r.Marca] || r.Marca) + ' · ' + r.Modelo.replace(/\s{2,}/g, ' ') + ' · ' + st.fipe.ano + ' ' + r.Combustivel + ' · Código FIPE ' + r.CodigoFipe;
+      $('#fipeCard').hidden = false;
+      renderPct();
+      $('[data-q="marca"]', front).classList.remove('invalid');
+      track('fipe_consultada', { marca: r.Marca, ano: st.fipe.ano, valor_fipe: Math.round(st.fipe.valor) });
+    }).catch(falhaFipe);
+  }
+  function valorCarro() { return st.manual ? st.valorManual : (st.fipe ? st.fipe.valor : 0); }
+  function renderPct() {
+    var v = st.fipe ? st.fipe.valor : 0; if (!v || !st.valor) return;
+    var pct = v / st.valor * 100;
+    $('#fipeBar').style.width = Math.min(100, pct) + '%';
+    $('#fipePct').textContent = pct >= 100 ? 'Seu carro vale o mesmo ou mais que o novo veículo.' : 'Seu carro equivale a ' + Math.round(pct) + '% do valor do novo veículo.';
+  }
+
+  /* valor informado à mão (carro não encontrado ou FIPE fora do ar) */
+  var manualTxt = $('#tManual');
+  function modoManual(on, porErro) {
+    st.manual = on;
+    $('#fipeBusca').hidden = on; $('#fipeManual').hidden = !on; $('#fipeErro').hidden = !porErro;
+    $('#manualTg').textContent = on ? 'Buscar meu carro na Tabela FIPE' : 'Não encontrou o seu carro? Informe o valor';
+    $('#manualTg').hidden = on && porErro;
+    if (on) { limparFipe(); setTimeout(function () { manualTxt.focus({ preventScroll: true }); }, 50); }
+    else carregarMarcas();
+  }
+  $('#manualTg').addEventListener('click', function () { modoManual(!st.manual, false); });
+  manualTxt.addEventListener('input', function () {
+    var d = manualTxt.value.replace(/\D/g, '').slice(0, 7), n = d ? parseInt(d, 10) : 0;
+    manualTxt.value = d ? NUM.format(n) : '';
+    st.valorManual = n; $('#fipeManual').classList.remove('invalid');
+  });
+
+  /* validação da etapa 1 */
+  function falta(sel, msg, foco) { var el = $(sel, front); if (el) el.classList.add('invalid'); return { msg: msg, foco: foco }; }
+  $('#tNext').addEventListener('click', function () {
+    var erros = [];
+    if (!st.valor || st.valor < N.min) erros.push(falta('[data-q="valor"]', 'Informe o valor do novo veículo (a partir de ' + brlShort(N.min) + ').', valTxt));
+    if (st.objetivo === 'troca') {
+      if (st.manual) { if (!st.valorManual) erros.push(falta('#fipeManual', 'Informe o valor aproximado do seu carro.', manualTxt)); }
+      else if (!st.marca) erros.push(falta('[data-q="marca"]', 'Escolha a marca do seu carro.', $('#tMarca')));
+      else if (!st.modelo) erros.push(falta('[data-q="modelo"]', 'Escolha o modelo do seu carro.', $('#tModelo')));
+      else if (!st.fipe) erros.push(falta('[data-q="ano"]', 'Escolha o ano do seu carro para consultar a FIPE.', anoSel));
+      if (!st.quitado) erros.push(falta('[data-q="quitado"]', 'Conte se o seu carro está quitado.', $('[data-q="quitado"] [data-v]', front)));
+    } else if (!st.prazo) erros.push(falta('[data-q="prazo"]', 'Escolha o prazo.', $('[data-q="prazo"] [data-v]', front)));
+    if (erros.length) {
+      $('#err1').textContent = erros.length === 1 ? erros[0].msg : 'Falta pouco: ' + erros[0].msg.charAt(0).toLowerCase() + erros[0].msg.slice(1);
+      if (erros[0].foco) erros[0].foco.focus();
+      return;
+    }
+    $('#err1').textContent = '';
+    track('troca_etapa1', { objetivo: st.objetivo, valor_novo: st.valor, valor_carro: Math.round(valorCarro()), prazo: st.prazo || null, quitado: st.quitado || null });
+    flip(true);
+    setTimeout(function () { $('#fNome').focus({ preventScroll: true }); }, reduceMotion ? 0 : 650);
+  });
+
+  function flip(toBack) {
+    sim.classList.toggle('flipped', toBack);
+    syncH();
+    if (toBack) { front.setAttribute('inert', ''); back.removeAttribute('inert'); }
+    else { back.setAttribute('inert', ''); front.removeAttribute('inert'); }
+    if (window.innerWidth < 980) {
+      var top = sim.getBoundingClientRect().top + window.scrollY - (hdr.offsetHeight + 12);
+      window.scrollTo({ top: top, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  }
+  $('#tBack').addEventListener('click', function () { flip(false); });
+
+  /* ==================================================================
+     Etapa 2 · dados de contato
+     ================================================================== */
+  var form = $('#leadForm'), cel = $('#fCel'), S2 = { contato: 'WhatsApp', horario: '' };
+  function maskPhone(v) {
+    var d = v.replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 2) return d.length ? '(' + d : '';
+    if (d.length <= 6) return '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length <= 10) return '(' + d.slice(0, 2) + ') ' + d.slice(2, 6) + '-' + d.slice(6);
+    return '(' + d.slice(0, 2) + ') ' + d.slice(2, 7) + '-' + d.slice(7);
+  }
+  function validPhone(p) { var d = p.replace(/\D/g, ''); return d.length === 11 ? d[2] === '9' : d.length === 10; }
+  function periodo(h) { return { 'Manhã': 'pela manhã', 'Tarde': 'à tarde', 'Noite': 'à noite' }[h] || 'no horário escolhido'; }
+  function utms() {
+    var out = {}, q = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'].forEach(function (k) { if (q.get(k)) out[k] = q.get(k); });
+    return out;
+  }
+  cel.addEventListener('input', function () { cel.value = maskPhone(cel.value); });
+  bindPicks(form, S2);
+  function setErr(name, msg) {
+    var box = form.querySelector('[data-f="' + name + '"]'); if (!box) return;
+    box.classList.toggle('invalid', !!msg);
+    var p = box.querySelector('.err'); if (p) p.textContent = msg || '';
+  }
+  $$('input', form).forEach(function (i) {
+    i.addEventListener('input', function () { var b = i.closest('[data-f]'); if (b) { b.classList.remove('invalid'); var p = b.querySelector('.err'); if (p) p.textContent = ''; } });
+  });
+  $('#fAceite').addEventListener('change', function () { $('[data-f="aceite"]', form).classList.remove('invalid'); $('#cbxErr').textContent = ''; });
+  function validate() {
+    var ok = true, first = null, nome = $('#fNome').value.trim(), email = $('#fEmail').value.trim();
+    function bad(n, m, el) { setErr(n, m); ok = false; if (!first) first = el; }
+    if (nome.split(/\s+/).filter(Boolean).length < 2 || nome.length < 5) bad('nome', 'Nome incompleto: informe nome e sobrenome.', $('#fNome')); else setErr('nome');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad('email', 'E-mail inválido: confira o endereço digitado.', $('#fEmail')); else setErr('email');
+    if (!validPhone(cel.value)) bad('celular', 'Celular inválido: informe DDD e número.', cel); else setErr('celular');
+    if (!S2.horario) bad('horario', 'Escolha o melhor horário.', $('[data-f="horario"] [data-v]', form)); else setErr('horario');
+    if (!$('#fAceite').checked) { $('[data-f="aceite"]', form).classList.add('invalid'); $('#cbxErr').textContent = 'Para continuar, aceite a Política de Privacidade.'; ok = false; if (!first) first = $('#fAceite'); }
+    if (first) first.focus();
+    return ok;
+  }
+  // Envia o lead ao CRM (POST JSON) sem deixar o cliente esperando se o CRM demorar
+  function postLead(lead, done) {
+    if (!CONFIG.leadEndpoint || !window.fetch) { done(); return; }
+    var fired = false, end = function () { if (!fired) { fired = true; done(); } };
+    var t = setTimeout(end, 4000);
+    fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true })
+      .catch(function () { /* falha silenciosa: a confirmação aparece mesmo assim */ })
+      .then(function () { clearTimeout(t); end(); });
+  }
+  var resultShown = false;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var troca = st.objetivo === 'troca';
+    var lead = {
+      tipo: 'troca_facil',
+      objetivo: troca ? 'Troca do carro' : 'Compra de carro',
+      valor_novo_veiculo: st.valor,
+      prazo_meses: troca ? null : +st.prazo,
+      veiculo_atual: !troca ? null : (st.manual
+        ? { consulta: 'informado pelo cliente', valor: st.valorManual, quitado: st.quitado }
+        : { consulta: 'Tabela FIPE', marca: st.fipe.marca, modelo: st.fipe.modelo, ano: st.fipe.ano, combustivel: st.fipe.combustivel,
+            codigo_fipe: st.fipe.codigo, valor_fipe: st.fipe.valor, mes_referencia: st.fipe.mes, quitado: st.quitado }),
+      nome: $('#fNome').value.trim(),
+      email: $('#fEmail').value.trim(),
+      celular: cel.value.replace(/\D/g, ''),
+      preferencia_contato: S2.contato, melhor_horario: S2.horario,
+      aceite_privacidade: true,
+      origem: 'LP Troca Fácil', pagina: location.href, data: new Date().toISOString(),
+      utm: utms()
+    };
+    var btn = $('#leadSubmit'); btn.disabled = true;
+    // Conversão (sem dados pessoais) para GTM / Google Ads / Meta
+    track('lead_troca', { objetivo: troca ? 'troca' : 'novo', valor_novo: lead.valor_novo_veiculo, valor_carro: Math.round(valorCarro()) });
+    if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'BRL', value: lead.valor_novo_veiculo });
+    if (window.fbq) window.fbq('track', 'Lead', { currency: 'BRL', value: lead.valor_novo_veiculo });
+    postLead(lead, function () {
+      btn.disabled = false;
+      if (resultShown) return; resultShown = true;
+      $('#resTitle').textContent = 'Recebemos seus dados, ' + lead.nome.split(' ')[0] + '!';
+      $('#resTxt').textContent = 'Um especialista vai entrar em contato ' + (lead.preferencia_contato === 'WhatsApp' ? 'pelo WhatsApp' : 'por ligação') +
+        ', ' + periodo(lead.melhor_horario) + ', para montar o plano ' + (troca ? 'da sua troca.' : 'do seu novo carro.');
+      var linhas = [['Novo veículo', BRL0.format(st.valor)]];
+      if (troca) {
+        linhas.push(['Seu carro', st.manual ? BRL0.format(st.valorManual) + ' (informado)' : BRL0.format(st.fipe.valor) + ' (FIPE)']);
+        linhas.push(['Quitado', st.quitado]);
+      } else linhas.push(['Prazo', st.prazo + ' meses']);
+      $('#resSum').innerHTML = linhas.map(function (l) { return '<li><span>' + l[0] + '</span><b>' + esc(l[1]) + '</b></li>'; }).join('');
+      $('#leadPanel').hidden = true; $('#resultPanel').hidden = false;
+      $('#resTitle').focus({ preventScroll: true });
+    });
+  });
+  $('#tRestart').addEventListener('click', function () {
+    resultShown = false; form.reset(); S2.horario = ''; S2.contato = 'WhatsApp';
+    $$('[data-v]', form).forEach(function (x) { x.setAttribute('aria-checked', x.getAttribute('data-v') === 'WhatsApp' ? 'true' : 'false'); });
+    $('#leadPanel').hidden = false; $('#resultPanel').hidden = true;
+    flip(false);
+  });
+
+  /* ---------------- CTAs que levam à simulação ---------------- */
+  function gotoSim() {
+    if (sim.classList.contains('flipped') && !resultShown) flip(false);
+    var top = sim.getBoundingClientRect().top + window.scrollY - (hdr.offsetHeight + 16);
+    window.scrollTo({ top: Math.max(0, top), behavior: reduceMotion ? 'auto' : 'smooth' });
+    var face = sim.classList.contains('flipped') ? back : front;
+    face.classList.remove('pulse-once'); void face.offsetWidth; face.classList.add('pulse-once');
+  }
+  $$('[data-goto-sim]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); gotoSim(); }); });
+
+  /* ==================================================================
+     COMPARATIVO CONSÓRCIO x FINANCIAMENTO
+     Financiamento: entrada + parcelas pela Tabela Price, com IOF e tarifas financiados;
+     CET calculado pelo custo efetivo das parcelas sobre o valor financiado.
+     Consórcio: sem juros e sem entrada; taxa de administração e fundo de reserva diluídos no prazo.
+     ================================================================== */
+  var CP = CONFIG.comparativo, cmpValor = 100000;
+  function pmt(pv, i, n) { return pv * i / (1 - Math.pow(1 + i, -n)); }
+  function taxaEfetiva(pv, parcela, n) {   // taxa mensal que iguala as parcelas ao valor recebido
+    var lo = 0, hi = 0.2;
+    for (var k = 0; k < 80; k++) { var m = (lo + hi) / 2, v = parcela * (1 - Math.pow(1 + m, -n)) / m; if (v > pv) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function calcular(V) {
+    var f = CP.financiamento, c = CP.consorcio, n = CP.prazo;
+    var entrada = V * f.entrada, financiado = V - entrada;
+    var parcelaF = pmt(financiado * (1 + f.iof) + f.tarifas, f.taxaMes, n);
+    var cetMes = taxaEfetiva(financiado, parcelaF, n);
+    var custo = c.taxaAdm + c.fundoReserva, totalC = V * (1 + custo);
+    return {
+      fin: { entrada: entrada, taxaMes: f.taxaMes, cetAno: Math.pow(1 + cetMes, 12) - 1, parcela: parcelaF, total: entrada + parcelaF * n },
+      con: { entrada: 0, taxaMes: c.taxaAdm / n, custoAno: custo / (n / 12), parcela: totalC / n, total: totalC }
+    };
+  }
+  function pct(x, f) { return (f || PCT2).format(x * 100) + '%'; }
+  $('#cmpChips').innerHTML = CP.chips.map(function (c) { return '<button type="button" data-cmp="' + c + '">' + brlShort(c) + '</button>'; }).join('');
+  function cmpSet(V) {
+    cmpValor = V;
+    var r = calcular(V), n = CP.prazo;
+    $('#cmpValor').textContent = BRL0.format(V);
+    $$('[data-cmp]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-cmp') === V); });
+    var linhas = [
+      ['Valor do carro', BRL0.format(V), BRL0.format(V)],
+      ['Entrada', BRL0.format(r.fin.entrada) + ' (' + Math.round(CP.financiamento.entrada * 100) + '%)', 'R$ 0'],
+      ['Taxa', pct(r.fin.taxaMes) + ' a.m.<small>juros</small>', pct(r.con.taxaMes) + ' a.m.<small>administração</small>'],
+      ['CET', PCT1.format(r.fin.cetAno * 100) + '% a.a.', PCT1.format(r.con.custoAno * 100) + '% a.a.*'],
+      ['Prazo', n + ' meses', n + ' meses'],
+      ['Parcela inicial', BRL0.format(r.fin.parcela), BRL0.format(r.con.parcela)],
+      ['Valor final', BRL0.format(r.fin.total), BRL0.format(r.con.total)]
+    ];
+    $('#cmpBody').innerHTML = linhas.map(function (l, i) {
+      return '<tr' + (i === linhas.length - 1 ? ' class="total"' : '') + '><td>' + l[0] + '</td><td>' + l[1] + '</td><td class="best">' + l[2] + '</td></tr>';
+    }).join('');
+    $('#cmpEco').textContent = BRL0.format(Math.max(0, r.fin.total - r.con.total));
+  }
+  var f = CP.financiamento, c = CP.consorcio;
+  $('#cmpNote').textContent = 'Simulação ilustrativa. Financiamento: entrada de ' + Math.round(f.entrada * 100) + '%, juros de ' + pct(f.taxaMes) +
+    ' ao mês (taxa média de mercado para veículos, Banco Central, outubro de 2026), IOF de cerca de ' + Math.round(f.iof * 100) + '% e ' + BRL0.format(f.tarifas) +
+    ' em tarifas, financiados nas parcelas. Consórcio: taxa de administração de ' + Math.round(c.taxaAdm * 100) + '% e fundo de reserva de ' + Math.round(c.fundoReserva * 100) +
+    '%, diluídos no prazo, sem juros. *No consórcio não existe CET: o percentual é o custo total da taxa de administração e do fundo de reserva dividido pelos anos do plano. ' +
+    'A parcela do consórcio é reajustada uma vez por ano, conforme o índice do contrato; o lance com o seu carro reduz o saldo ou o prazo.';
+  $('#cmpChips').addEventListener('click', function (e) { var b = e.target.closest('[data-cmp]'); if (b) { cmpSet(+b.getAttribute('data-cmp')); track('comparativo_valor', { valor: cmpValor }); } });
+  cmpSet(cmpValor);
+
+  /* ---------------- FAQ: uma pergunta aberta por vez ---------------- */
+  var faq = $('#faqList');
+  $$('details', faq).forEach(function (d) {
+    d.addEventListener('toggle', function () { if (d.open) $$('details', faq).forEach(function (o) { if (o !== d) o.open = false; }); });
+  });
+  (function () {   // FAQ em dados estruturados (schema.org/FAQPage)
+    var items = $$('.qa').map(function (d) {
+      return { '@type': 'Question', name: d.querySelector('summary').textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: d.querySelector('.a').textContent.replace(/\s+/g, ' ').trim() } };
+    });
+    var s = document.createElement('script'); s.type = 'application/ld+json';
+    s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: items });
+    document.head.appendChild(s);
+  })();
+
+  /* ---------------- Política de privacidade ---------------- */
+  var dlg = $('#privacy');
+  $$('[data-open-privacy]').forEach(function (b) { b.addEventListener('click', function (e) { e.preventDefault(); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }); });
+  $('[data-close]', dlg).addEventListener('click', function () { dlg.close ? dlg.close() : dlg.removeAttribute('open'); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+
+  /* ---------------- Entrada animada em sequência ---------------- */
+  function finish(el) { el.classList.remove('reveal', 'in'); el.style.removeProperty('--d'); }
+  function show(el) {
+    if (!el.classList.contains('reveal') || el.classList.contains('in')) return;
+    el.classList.add('in');
+    if (el.classList.contains('faq-tf') && !reduceMotion) { $$('.qa', el).forEach(function (q, i) { q.style.setProperty('--i', i); }); el.classList.add('anim'); }
+    var d = parseFloat(el.style.getPropertyValue('--d')) || 0;
+    setTimeout(function () { finish(el); }, reduceMotion ? 0 : d + 900);
+  }
+  var groups = $$('[data-stagger]'), grouped = [];
+  groups.forEach(function (g) {
+    var step = +g.getAttribute('data-stagger') || 100;
+    $$(':scope > .reveal', g).forEach(function (el, i) { el.style.setProperty('--d', (i * step) + 'ms'); grouped.push(el); });
+  });
+  function playGroup(g) { $$(':scope > .reveal', g).forEach(show); if (g.hasAttribute('data-sequence')) etapas(g); }
+  /* Como funciona: etapas 1 → 4 em sequência; depois o destaque percorre as etapas */
+  function etapas(g) {
+    var cards = $$('.step', g), nodes = $$('.node', g), fill = $('.rail-fill', g);
+    var step = +g.getAttribute('data-stagger') || 400, idx = -1, paused = false;
+    function activate(i) {
+      idx = i;
+      cards.forEach(function (c, k) { c.classList.toggle('active', k === i); });
+      nodes.forEach(function (n, k) { n.classList.toggle('on', k <= i); n.classList.toggle('cur', k === i); });
+      if (fill) fill.style.transform = 'scaleX(' + (i / (cards.length - 1)) + ')';
+    }
+    if (reduceMotion) { nodes.forEach(function (n) { n.classList.add('on'); }); if (fill) fill.style.transform = 'scaleX(1)'; return; }
+    cards.forEach(function (c, i) { setTimeout(function () { activate(i); }, i * step + 250); });
+    setTimeout(function () { setInterval(function () { if (!paused) activate((idx + 1) % cards.length); }, 2600); }, cards.length * step);
+    cards.forEach(function (c, k) {
+      c.addEventListener('mouseenter', function () { paused = true; activate(k); });
+      c.addEventListener('mouseleave', function () { paused = false; });
+    });
+  }
+  var reveals = $$('.reveal').filter(function (el) { return grouped.indexOf(el) === -1; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (en.target.hasAttribute('data-stagger')) playGroup(en.target); else show(en.target);
+        io.unobserve(en.target);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+    groups.forEach(function (g) { io.observe(g); });
+  } else { reveals.forEach(show); groups.forEach(playGroup); }
+
+  /* ---------------- Barra fixa no celular + WhatsApp ---------------- */
+  var mbar = $('#mbar'), waF = $('#waFloat'), ftr = $('.ftr');
+  function onScrollBar() {
+    var r = sim.getBoundingClientRect();
+    var showBar = r.bottom < 0 && ftr.getBoundingClientRect().top > window.innerHeight;
+    mbar.classList.toggle('show', showBar);
+    mbar.setAttribute('aria-hidden', showBar ? 'false' : 'true');
+    $('a', mbar).tabIndex = showBar ? 0 : -1;
+    waF.classList.toggle('lift', showBar);
+    waF.classList.toggle('away', r.top < window.innerHeight - 80 && r.bottom > 80);
+  }
+  window.addEventListener('scroll', onScrollBar, { passive: true }); onScrollBar();
+
+  $('#year').textContent = new Date().getFullYear();
+  renderValor();
+  carregarMarcas();
+  syncH();
+})();
+</script>
+</body>
+</html>

@@ -1,9 +1,10 @@
 # LPs de captação — Vero Consórcios e Vero Planejamento
 
-O repositório tem duas landing pages separadas, com a mesma identidade visual (cores, fontes, componentes e modo claro/escuro):
+O repositório tem três landing pages separadas, com a mesma identidade visual (cores, fontes, componentes e modo claro/escuro):
 
 - **Vero Consórcios** (`index.html`): consultoria de consórcio. Descrita a partir daqui.
 - **Vero Planejamento** (`planejamento/index.html`): planejamento financeiro. Ver a seção [LP Vero Planejamento](#lp-vero-planejamento).
+- **Troca Fácil** (`troca-facil/index.html`): consórcio de veículos para campanhas do Instagram, com consulta à Tabela FIPE. Ver a seção [LP Troca Fácil](#lp-troca-fácil).
 
 No topo da LP de consórcios, o menu **Ecossistema** mostra o logo da Vero Planejamento ao passar o mouse; o clique abre a LP de planejamento em nova guia. A LP de planejamento não tem nenhuma referência à Vero Consórcios.
 
@@ -13,13 +14,15 @@ Landing page de captação de leads para consultoria de consórcio, seguindo o *
 index.html                    página (usa os arquivos de assets/)
 dist/lp-consorcios.html       LP Vero Consórcios em arquivo único
 dist/lp-planejamento.html     LP Vero Planejamento em arquivo único
+dist/lp-troca-facil.html      LP Troca Fácil em arquivo único
 planejamento/                 LP Vero Planejamento (index.html + assets/ próprios)
+troca-facil/                  LP Troca Fácil (index.html + assets/ próprios)
 assets/css/design-tokens.css  tokens oficiais da marca (referência)
 assets/fonts/                 arquivos licenciados da Famels
 assets/img/                   logo, foto do escritório e fotos de clientes
 assets/img/adm/               logos das administradoras (Névoa, fundo transparente)
 tools/converter-logo.py       converte novos logos para o padrão da faixa
-tools/gerar-html-completo.py  gera os dois arquivos únicos da pasta dist/ (minificados)
+tools/gerar-html-completo.py  gera os três arquivos únicos da pasta dist/ (minificados)
 tools/minificar.mjs           minificação usada pelo gerador (instale com: cd tools && npm install)
 tools/importar-contempladas.py importa a planilha de cartas contempladas do parceiro
 ```
@@ -160,7 +163,7 @@ python3 tools/gerar-html-completo.py
 
 O importador lê as colunas **Código, Administradora, Segmento, Crédito, Entrada, Prazo restante e Parcela** (aceita variações nos nomes e valores com ou sem "R$"), usa só as cotas com **Status "Disponível"**, junta "Veículo" e "Veículo AF" em Veículo e ignora outros segmentos. A escala de créditos não é alterada pela importação.
 
-## Proteção de conteúdo (as duas LPs)
+## Proteção de conteúdo (todas as LPs)
 
 - **Na página:** sem botão direito, sem selecionar ou copiar textos, sem arrastar imagens e sem os atalhos de ver código, salvar, imprimir e abrir as ferramentas do desenvolvedor (Ctrl/Cmd+U, S, P, F12, Ctrl+Shift+I/J/C). Os campos dos formulários continuam funcionando, inclusive copiar e colar.
 - **No código publicado:** os arquivos da pasta `dist/` saem minificados, sem comentários e com o JavaScript embaralhado.
@@ -322,6 +325,58 @@ planejamento/assets/video/familia-poster.webp   quadro de capa, mostrado enquant
 - [ ] Domínio da LP, para atualizar o link do menu Ecossistema na LP de consórcios
 - [ ] Trocar os depoimentos de exemplo por relatos reais e autorizados
 - [ ] Fotos de outros planejadores, se houver
+
+## LP Troca Fácil
+
+Página separada (`troca-facil/index.html`) para anúncios de consórcio de veículos no **Instagram**. É pensada primeiro para o celular (o navegador interno do Instagram) e também funciona no computador. Usa a marca e a identidade da Vero Consórcios, com modo claro/escuro, e não tem menu: o único objetivo é a simulação.
+
+| # | Seção | Conteúdo |
+|---|-------|----------|
+| 0 | **Cabeçalho** | Logo, WhatsApp, botão "Simular troca" (no computador) e ícone de modo claro/escuro. |
+| 1 | **Topo** | "Troque de carro sem juros e sem entrada." e a subheadline. Simulação em 2 etapas logo abaixo no celular (à direita no computador). |
+| 2 | **Como Funciona** | Avaliação do Carro, Oferta de Lance, Validação da Contemplação e Faturamento do Bem, com a trilha animada da LP de consórcios. |
+| 3 | **Consórcio x Financiamento** | Tabela com Valor do carro, Entrada, Taxa (a.m.), CET (a.a.), Prazo, Parcela inicial e Valor final, e o quanto o consórcio economiza. Muda com o valor escolhido na simulação ou nos botões de valor. |
+| 4 | **Dúvidas** | Oito perguntas sobre troca com consórcio, em lista única. |
+| 5 | **Encerramento e rodapé** | Painel final com "Simular minha troca" e WhatsApp; rodapé com BACEN, ABAC, atendimento e redes. |
+
+**Simulação, etapa 1.**
+- **O que você quer fazer?** "Trocar meu carro" (já vem marcado) ou "Comprar um carro".
+- **Valor do novo veículo:** slider de R$ 30 mil a R$ 500 mil, campo para digitar e sugestões (R$ 60, 100, 150 e 200 mil).
+- **Trocar meu carro:** o visitante informa o carro atual pela **Tabela FIPE**, como no site da FIPE:
+  - **Marca:** campo de busca com as marcas mais buscadas no topo.
+  - **Modelo:** campo de busca (ex.: "onix 1.0"), porque algumas marcas têm mais de 500 modelos.
+  - **Ano e modelo:** lista com os anos daquele modelo ("Zero KM" para os 0 km).
+  - Ao escolher o ano, aparece o **valor FIPE**, o mês de referência, o código FIPE e quanto o carro representa do valor do novo veículo.
+  - **Seu carro está quitado?** Sim ou Não. No "Não", aparece a explicação de que o especialista calcula o saldo do financiamento.
+  - **Não encontrou o carro?** Um link troca a busca por um campo para digitar o valor aproximado. Se a consulta à FIPE falhar, esse campo aparece sozinho.
+- **Comprar um carro:** só o valor e o **prazo** (48, 60, 72 ou 80 meses).
+
+**Simulação, etapa 2.** Nome, e-mail, celular, preferência de contato (Ligação ou WhatsApp), melhor horário (Manhã, Tarde ou Noite) e um único aceite da Política de Privacidade. O retorno mostra o canal e o período escolhidos e um resumo (novo veículo, valor do carro e se está quitado, ou o prazo).
+
+**Tabela FIPE.** A consulta é feita pelo navegador do visitante na API pública `parallelum.com.br/fipe/api/v1/carros` (marcas → modelos → anos → valor). Ela permite até 500 consultas por dia por visitante, e cada simulação usa 4. As respostas ficam guardadas durante a visita, para não repetir consultas.
+
+**Comparativo** (premissas em `CONFIG.comparativo`, no fim do `troca-facil/index.html`):
+
+| Premissa | Financiamento | Consórcio |
+|---|---|---|
+| Entrada | 20% | R$ 0 |
+| Taxa | 1,97% a.m. de juros (média de mercado para veículos, Banco Central, outubro/2026) | 15% de taxa de administração + 2% de fundo de reserva, diluídos no prazo |
+| Custos extras | IOF de ~3% e R$ 1.200 em tarifas, financiados | sem juros |
+| Prazo | 60 meses | 60 meses |
+
+Exemplo com um carro de R$ 100 mil: financiamento com parcela de R$ 2.388, CET de 29,1% a.a. e valor final de R$ 163.254; consórcio com parcela de R$ 1.950 e valor final de R$ 117.000, economia de R$ 46.254. No consórcio não existe CET: a tabela mostra o custo da taxa de administração e do fundo de reserva dividido pelos anos do plano (3,4% a.a.), com essa explicação no rodapé do bloco.
+
+**Envio para o CRM.** POST JSON para `CONFIG.leadEndpoint`, com `tipo` "troca_facil", `objetivo` ("Troca do carro" ou "Compra de carro"), `valor_novo_veiculo`, `prazo_meses` (na compra), `veiculo_atual` (na troca: marca, modelo, ano, combustível, código FIPE, valor FIPE, mês de referência e quitado, ou o valor informado pelo cliente), `nome`, `email`, `celular`, `preferencia_contato`, `melhor_horario`, `aceite_privacidade`, `origem` ("LP Troca Fácil"), `pagina`, `data` e `utm` (inclui `fbclid` dos anúncios do Instagram).
+
+**Eventos (dataLayer).** `troca_iniciada`, `fipe_consultada`, `fipe_erro`, `troca_etapa1`, `lead_troca` (conversão), `comparativo_valor`, `whatsapp_clique` e `tema_alterado`. O lead também dispara `fbq('track', 'Lead')` com o valor do novo veículo, para otimizar as campanhas do Meta. Cole o Meta Pixel no `<head>` da página.
+
+**Campanhas no Instagram.** Use links com UTM, por exemplo `.../lp-troca-facil.html?utm_source=instagram&utm_medium=paid&utm_campaign=troca-facil`. A página abre direto na simulação no celular e tem uma barra fixa "Simular troca" ao rolar.
+
+**O que falta na LP Troca Fácil**
+- [ ] Endereço do CRM (`CONFIG.leadEndpoint`)
+- [ ] Meta Pixel e Google Tag Manager no `<head>`
+- [ ] Imagem de compartilhamento (`og:image`) para quando o link for enviado no WhatsApp ou no Direct
+- [ ] Confirmar a taxa de administração e o fundo de reserva do comparativo com a administradora parceira
 
 ## Observações
 - **Resultado só depois do cadastro.** O simulador mostra a estimativa apenas após o cadastro, para que o cliente deixe os dados antes de ver o valor.
