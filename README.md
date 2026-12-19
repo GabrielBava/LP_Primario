@@ -19,7 +19,8 @@ planejamento/                 LP Vero Planejamento (index.html + assets/ própri
 troca-facil/                  LP Troca Fácil (index.html + assets/ próprios)
 assets/css/design-tokens.css  tokens oficiais da marca (referência)
 assets/fonts/                 arquivos licenciados da Famels
-assets/img/                   logo, foto do escritório e fotos de clientes
+assets/img/                   logo, fotos do fundador e do escritório, capa do vídeo do Trabalhe Conosco
+assets/video/time-vero.mp4    vídeo de fundo do Trabalhe Conosco (sem áudio, ~0,5 MB)
 assets/img/adm/               logos das administradoras (Névoa, fundo transparente)
 tools/converter-logo.py       converte novos logos para o padrão da faixa
 tools/gerar-html-completo.py  gera os três arquivos únicos da pasta dist/ (minificados)
@@ -31,13 +32,13 @@ tools/importar-contempladas.py importa a planilha de cartas contempladas do parc
 
 ### Cores e contraste entre blocos
 - **Paleta base:** Azul-noite `#0D1B2A`, Marinho `#1B263B`, Ardósia `#415A77`, Aço `#778DA9`, Névoa `#E0E1DD` e Aço-claro `#A9B8CB` (tom auxiliar).
-- **Alternância de blocos:** a página alterna entre o **tema escuro** e o **tema claro** do manual. A sequência é banner (escuro) → Quem somos (claro) → Como funciona (escuro) → Soluções (claro) → Benefícios (escuro) → Utilizações (claro) → Depoimentos (escuro) → Dúvidas (claro, com o CTA final em painel escuro) → rodapé (escuro).
+- **Alternância de blocos:** a página alterna entre o **tema escuro** e o **tema claro** do manual. A sequência é banner (escuro) → Quem somos (claro) → Como funciona (escuro) → Soluções (claro) → Benefícios (escuro) → Utilizações (claro) → Depoimentos (escuro) → Dúvidas (claro, com o Trabalhe Conosco no fim: painel azul com vídeo e formulário claro) → rodapé (escuro).
 - **Classes de tema:** `.theme-dark` e `.theme-light` trocam os tokens semânticos dentro de cada bloco, com os mesmos nomes do `design-tokens.css`. Também dá para inverter um elemento isolado: os indicadores do Quem somos ficam escuros dentro do bloco claro.
 - **Azul mais profundo:** os blocos escuros usam `#08121D` e `#0B1724` (fundo externo e menu lateral do manual), para ganhar contraste com os cards Marinho.
 - **Profundidade:** luz ambiente radial, degradê nos cards (`#1F2B42 → #1B263B` a 160°), vidro no menu e nas pílulas, e seções em "folhas" com cantos arredondados que se sobrepõem.
 
 ### Modo claro e modo escuro
-- **Botão:** só o ícone (sol no modo escuro, lua no modo claro), ao lado do "Simular agora". No celular, fica junto dos ícones de WhatsApp e menu.
+- **Botão:** sol e lua lado a lado, numa pílula; o modo atual fica destacado. Fica ao lado do "Simular agora" e, no celular, junto do ícone do menu.
 - **Modo escuro (padrão):** é o layout aprovado, com os blocos alternando entre escuro e claro.
 - **Modo claro:** a página inteira fica clara. Os blocos alternam entre off-white `#F7F8F6` e Névoa `#ECEDEA` para manter o contraste entre seções, os logos das administradoras ficam em cinza-escuro e o botão principal passa a ser Azul-noite.
 - **Memória:** a escolha fica salva no navegador do visitante e vale nas próximas visitas, sem piscar a página ao abrir. A troca tem uma transição suave nos navegadores que suportam.
@@ -60,24 +61,23 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
   | `--lg-r-sm`, `--lg-r`, `--lg-r-lg`, `--lg-r-xl` | raios de 12, 18, 24 e 28px |
   | `--z-float`, `--z-bar`, `--z-header` | ordem das camadas: botão flutuante, barra do celular e cabeçalho |
 
-- **Cabeçalho flutuante:** o menu é uma pílula de vidro solta do topo, que fica mais densa ao rolar a página. O item da seção que está na tela fica destacado.
+- **Cabeçalho flutuante:** o menu é uma pílula de vidro bem transparente, solta do topo (tokens `--nav-fill`, `--nav-fill-2`, `--nav-edge`, `--nav-hl` e `--nav-shadow`), e fica um pouco mais densa ao rolar a página. A pílula acompanha o tom do bloco que passa por trás: vidro escuro com texto claro sobre os blocos escuros e vidro claro com texto escuro sobre os claros (função `navTom`). O item da seção que está na tela fica destacado.
 - **Celular:** o menu abre num painel de vidro logo abaixo da pílula, e a barra "Simule seu consórcio" virou uma pílula flutuante.
-- **Borda especular:** cards, painel do CTA final, Trabalhe Conosco, cartão "5 anos" do Quem Somos e painel do Ecossistema têm um contorno de luz. No computador, um ponto de brilho acompanha o mouse.
+- **Borda especular:** cards, cartão "Conheça a Vero" do Quem Somos, painel das soluções, painel azul e formulário do Trabalhe Conosco e painel do Ecossistema têm um contorno de luz. No computador, um ponto de brilho acompanha o mouse.
 - **Desempenho:** o desfoque dos cards só é aplicado em telas grandes com mouse. No celular, os cards usam só o degradê. O simulador continua opaco, porque o efeito de virar o cartão não funciona com desfoque.
 - **Compatibilidade e acessibilidade:** sem suporte a `backdrop-filter`, os vidros ficam quase opacos. Com "reduzir transparência" ativo no sistema, ficam opacos. Com "reduzir movimento", não há animação nem brilho seguindo o mouse. No alto contraste do Windows, os brilhos somem e as bordas ficam visíveis.
 - **Logos:** os logos das administradoras, do BACEN e da ABAC não mudaram (mesma cor, proporção e altura).
 
 ### Recursos de modernidade e conversão
-- **WhatsApp comercial no cabeçalho:** o número (51) 98912-1113 fica ao lado do botão "Simular agora". O clique abre o WhatsApp direto com a mensagem pronta. Entre 1101 e 1300px de largura de tela, aparece só o ícone, para o menu caber em uma linha.
+- **WhatsApp comercial:** o número (51) 98912-1113 fica no botão flutuante, nas Dúvidas e no rodapé. Saiu do cabeçalho a pedido do cliente, para deixar o menu mais leve. O clique abre o WhatsApp direto com a mensagem pronta.
 - **Mensagens por origem:** cada botão de WhatsApp tem a sua mensagem, para a equipe saber de onde veio o contato, e dispara o evento `whatsapp_clique` com a origem:
 
   | Botão | Origem | Mensagem |
   |---|---|---|
-  | Número no topo e no rodapé | `numero_topo` / `numero_rodape` | "Olá! Encontrei o WhatsApp de vocês no site da Vero Consórcios e gostaria de mais informações." |
+  | Número no rodapé | `numero_rodape` | "Olá! Encontrei o WhatsApp de vocês no site da Vero Consórcios e gostaria de mais informações." |
   | Botão flutuante | `botao_flutuante` | "Olá! Vim pelo site da Vero Consórcios e gostaria de falar com um especialista." |
   | Dúvidas (FAQ) | `duvidas` | "Olá! Vim pelo site da Vero Consórcios e tenho uma dúvida sobre consórcio." |
-  | CTA final | `cta_final` | "Olá! Vim pelo site da Vero Consórcios e quero falar com um especialista em consórcio." |
- - **No celular,** o número aparecece como ícone ao lado do menu.
+  - **Origens que saíram:** `numero_topo` (WhatsApp do cabeçalho) e `cta_final` (CTA final "Seu próximo patrimônio começa com uma simulação."), removidos na rodada 2.
 - **Faixa das administradoras parceiras em movimento** no rodapé do banner. A faixa pausa ao passar o mouse e fica estática para quem ativa "reduzir movimento" no sistema.
   - **Logos:** HS Consórcios, Racon Consórcios, Itaú Consórcios, Bradesco Consórcios, Consórcio Embracon (com a tagline), Santander Consórcios, Klubi, CNP Consórcios, Consórcio Servopa, Mapfre Consórcios e Porto Consórcio.
   - **Cor única:** todos foram convertidos para Névoa, com fundo transparente e sem as cores originais, para seguir a identidade da página. A altura de cada um equilibra o peso visual na faixa.
@@ -86,18 +86,22 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
 - **Logos do BACEN e da ABAC** (`assets/img/selos/`): aparecem no indicador de Regulamentação do Quem Somos e no rodapé, na mesma cor única dos logos das administradoras. A ABAC usa a versão com símbolo e sigla, porque o texto por extenso fica ilegível em tamanho pequeno.
 - **Destaque nos títulos:** a palavra principal ganha um degradê da paleta. No banner, os destaques são "estratégia" e "sem pagar juros".
 - **Simulador:** tem borda iluminada e brilho de fundo, e o objetivo selecionado fica em Névoa sólida.
-- **Cards claros** de Soluções e Utilizações escurecem ou destacam o ícone ao passar o mouse.
+- **Utilizações:** ao passar o mouse, o card cresce (zoom de 6%), sobe e "salta" para fora da grade, fica azul (Ardósia → Marinho) com texto e ícone claros. Se o bloco estiver no tom escuro, acontece o inverso: o card fica claro, com ícone escuro.
 - **Botão principal:** Névoa nos blocos escuros e Azul-noite nos blocos claros, sempre com o máximo contraste.
 
 ### Animações em sequência
-- **Metodologia:** acima dos cards há uma trilha com os marcadores 1, 2, 3 e 4.
-  - **Entrada:** quando o bloco aparece, os passos entram um a um, a trilha se preenche e o marcador do passo atual acende.
-  - **Depois:** o destaque percorre os passos em ciclo, a cada 2,6 s. Ao passar o mouse num card, ele fica em destaque e o ciclo pausa.
-  - **Telas menores:** a trilha some e só o destaque continua.
+- **Quem Somos, cartão "Conheça a Vero":** card de vidro à esquerda com três abas que trocam sozinhas a cada 6 s (a barra de progresso da aba ativa mostra o tempo): **Fundador** (foto em preto e branco, `assets/img/fundador.webp`), **Espaço** (foto do escritório, com o selo "5 anos") e **Ecossistema** (logos da Vero Consórcios e da Vero Planejamento, animados). Clicar na aba ativa pausa; o cartão só troca enquanto está na tela. Para incluir outra empresa do ecossistema, acrescente mais um logo dentro de `.vg-brands` (o divisor `<i>` separa os logos).
+- **Metodologia (Como Funciona):** cards que se expandem, um aberto por vez (modelo enviado). Os 4 cards entram um a um.
+  - **Com rolagem:** quando o bloco cabe na tela, ele fica preso enquanto a rolagem abre as etapas 1 → 2 → 3 → 4; só depois a página segue para Nossas Soluções. A barra embaixo mostra a etapa (01 / 04).
+  - **Sem espaço** (ou com "reduzir movimento"): as etapas trocam a cada 5 s, com o botão Pausar/Reproduzir.
+  - **Interação:** passar o mouse, clicar, tocar ou usar as setas do teclado abre qualquer etapa. Em telas estreitas, os cards viram uma sanfona vertical.
+- **Nossas Soluções, meia-lua:** à esquerda, um arco com as 4 soluções (ícone "V" da Vero); à direita, o painel de vidro com o texto, os pontos e o botão da solução escolhida. A marcação percorre o arco até a solução.
+  - **Como trocar:** clicar nos ícones, nas setas do painel, rolar a roda do mouse sobre a meia-lua (uma solução por gesto), arrastar com o mouse ou deslizar para o lado no celular. Na primeira e na última solução, a roda do mouse volta a rolar a página normalmente.
+  - **Mais procurada:** a Alavancagem Financeira mostra o selo "Mais procurada" no painel.
+- **Benefícios, carrossel (coverflow):** os 4 cards em fila com o do centro em destaque e os vizinhos menores e esmaecidos, com linhas de seda ao fundo, que se acomodam quando o card chega ao centro. Troca a cada 8 s quando o carrossel está na tela; tem setas, pontos, Pausar, arrastar/deslizar, clique no card do lado e teclado (← →). Os textos dos cards são os mesmos. Quando o Consórcio chega ao centro, a borda pulsa como "Melhor opção".
 - **Demais blocos:** os itens entram em cascata, um após o outro.
-  - **Onde:** títulos das seções, indicadores, diferenciais do Quem Somos, soluções, benefícios, utilizações, depoimentos e perguntas, que também entram em cascata ao trocar de aba.
+  - **Onde:** títulos das seções, indicadores, diferenciais do Quem Somos, utilizações, depoimentos e perguntas, que também entram em cascata ao trocar de aba.
   - **Configuração:** cada grupo tem o atributo `data-stagger` com o intervalo em milissegundos. A direção vem de `data-rv` (`left`, `right`, `zoom` ou `fade`, que só faz o bloco aparecer, sem deslocamento).
-- **Consórcio em Benefícios:** chega por último, com um pulso de luz na borda e o selo "Melhor opção" aparecendo.
 - **Banner:** o simulador, a lista e a faixa de administradoras entram em sequência.
 - **Acessibilidade:** quem ativa "reduzir movimento" no sistema vê tudo direto, sem animação.
 
@@ -117,7 +121,7 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
 
 ### Tom de voz
 - O número vem primeiro.
-- Os botões usam verbo de ação: "Simular agora", "Ver minha simulação", "Falar com um especialista".
+- Os botões usam verbo de ação: "Simular agora", "Montar meu plano", "Enviar currículo".
 - Os erros explicam e orientam, por exemplo "Celular inválido: informe DDD e número".
 - Valores seguem o padrão brasileiro (R$ 1.400.000,00, ou R$ 4 mi e R$ 1,5 mi quando o espaço é curto).
 
@@ -141,21 +145,22 @@ O `dist/lp-consorcios.html` (consórcios) e o `dist/lp-planejamento.html` (plane
 - **Precisa de internet:** só as fontes Poppins e Manrope, que vêm do Google Fonts.
 - **Atualização:** sempre que uma das páginas mudar, rode `python3 tools/gerar-html-completo.py` para gerar os dois arquivos de novo.
 - **Minificados:** os arquivos da pasta `dist/` saem compactados, sem comentários e com o JavaScript embaralhado, o que dificulta ler e reaproveitar o código publicado. Na primeira vez, instale o minificador com `cd tools && npm install` (precisa do Node.js). Sem ele, os arquivos saem normais, sem minificar. Publique sempre os arquivos da pasta `dist/`, e não o `index.html` de trabalho.
+- **Vídeo do Trabalhe Conosco:** `assets/video/time-vero.mp4` também é embutido no arquivo único (~0,5 MB). Para trocar, mantenha o nome e reduza o arquivo com: `ffmpeg -i original.mp4 -an -vf "scale=576:-2" -r 24 -c:v libx264 -crf 30 -preset slow -movflags +faststart time-vero.mp4`; atualize também a capa `assets/img/time-vero.webp`.
 - **Vídeo da LP de planejamento:** é embutido no arquivo único (o atual tem ~0,9 MB). Um vídeo novo acima de 8 MB não é embutido: publique `assets/video/familia.mp4` junto com o arquivo. Para reduzir um vídeo: `ffmpeg -i original.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 30 -preset slow -movflags +faststart familia.mp4`.
 
 ## Estrutura da página
 
 | # | Seção | Conteúdo |
 |---|-------|----------|
-| 0 | **Cabeçalho** | Pílula de vidro flutuante com o menu: Quem Somos, Soluções, Contempladas, Ecossistema, Trabalhe Conosco e Blog. "Contempladas" leva à tabela de cartas contempladas, na mesma página. "Trabalhe Conosco" desce até o formulário de currículo, no fim da página. "Blog" abre o blog em nova guia (endereço em `CONFIG.blogUrl`) e dispara o evento `blog_clique`. "Como Funciona" saiu do menu, mas a seção e o botão "Como funciona" do banner continuam. Depois do menu vêm o WhatsApp comercial, botão "Simular agora" e o ícone de modo claro/escuro. O "Simular agora" é claro no modo escuro e escuro no modo claro. **Ecossistema:** ao passar o mouse (ou tocar), abre um painel compacto com "Conheça também" e o logo da Vero Planejamento, na versão do modo atual; o clique abre a LP de planejamento em nova guia e dispara o evento `ecossistema_clique`. No celular, o logo aparece direto no menu. O link fica em `href="planejamento/index.html"`: quando a LP tiver domínio próprio, troque pelo endereço final. |
+| 0 | **Cabeçalho** | Pílula de vidro flutuante com o menu: Quem Somos, Soluções, Contempladas, Ecossistema, Trabalhe Conosco e Blog. "Contempladas" leva à tabela de cartas contempladas, na mesma página. "Trabalhe Conosco" desce até o formulário de currículo, no fim da página. "Blog" abre o blog em nova guia (endereço em `CONFIG.blogUrl`) e dispara o evento `blog_clique`. "Como Funciona" saiu do menu, mas a seção e o botão "Como funciona" do banner continuam. Depois do menu vêm o botão de modo claro/escuro e o "Simular agora" (o WhatsApp saiu do cabeçalho). O "Simular agora" é claro no modo escuro e escuro no modo claro. **Ecossistema:** ao passar o mouse (ou tocar), abre um painel compacto com "Conheça também" e o logo da Vero Planejamento, na versão do modo atual; o clique abre a LP de planejamento em nova guia e dispara o evento `ecossistema_clique`. No celular, o logo aparece direto no menu. O link fica em `href="planejamento/index.html"`: quando a LP tiver domínio próprio, troque pelo endereço final. |
 | 1 | **Banner + Simulador** | Frase de impacto: "Conquiste seu patrimônio com estratégia e sem pagar juros." Acima, o slogan "ESTRATÉGIAS PARA CONSTRUIR PATRIMÔNIO" em caixa alta (também no título da página). Simulador no lado direito, em 2 etapas, com o cartão ajustando a altura a cada etapa. **Etapa 1:** para que é o crédito (Imóvel / Veículo / Investimento), simular pelo valor do crédito (R$ 0 a R$ 4 mi) ou da parcela (R$ 300 a R$ 20.000), com slider e valores sugeridos. Não mostra estimativa. **Etapa 2:** exclusiva para os dados do lead (nome, e-mail, celular, preferência de contato e melhor horário), com aceite da Política de Privacidade e das notificações. **Retorno:** apenas uma mensagem de que um especialista vai entrar em contato pelo canal e no período escolhidos. Nenhum valor aparece na tela; o CRM recebe a escolha do cliente e a estimativa. Os indicadores (R$ 20 mi+, 83 clientes, 5 anos) saíram do banner para não repetir o Quem Somos. |
-| 2 | **Quem somos** | Texto institucional, foto do escritório da Vero em Porto Alegre (`assets/img/escritorio.webp`) e indicadores: R$ 20 mi+, 83 clientes, 5 anos e Regulamentação, com os logos do BACEN e da ABAC. Logo abaixo, o painel de **Cartas Contempladas** (ver seção própria). |
-| 3 | **Como funciona** | Metodologia em 4 passos: mapear o objetivo, estruturar o crédito, estratégia e acompanhamento. Abaixo, o botão "Montar meu plano" com a frase "Simulação gratuita e sem compromisso." logo embaixo. |
-| 4 | **Nossas soluções** | Subtítulo: "Do primeiro imóvel à multiplicação do patrimônio: o consórcio certo usado como estratégia, para os objetivos que você procura." Cards: Aquisição, Alavancagem Patrimonial, Alavancagem Financeira e Investimento. A Alavancagem Financeira tem um destaque leve: borda mais firme, halo azul, faixa no topo, ícone em Azul-noite e o selo "Mais procurada". Os links dos cards usam iniciais maiúsculas ("Simular Aquisição", "Simular Alavancagem", "Simular Investimento"). Abaixo dos cards fica o **Mecanismo de Alavancagem Financeira** (ver seção própria). |
-| 5 | **Benefícios** | Continua na página (saiu só do menu, que agora mostra "Contempladas"). Quatro cards visuais, cada um com uma frase ou taxa de impacto e três pontos curtos. **Compra à vista:** "Liquidez zero", com custo de oportunidade, dinheiro no tempo e poder de compra e negociação. **Financiamento:** 12% a 17% de juros ao ano, com juros altos, entrada de 20% a 30% e custos invisíveis. **Home Equity:** 18% a 23% de juros ao ano, com patrimônio em risco, juros todo mês e custos de contratação. **Consórcio** (por último, com a borda iluminada como melhor opção): 1% a 2% de taxa ao ano, sem juros, com quatro benefícios (sem juros e sem entrada, preserva o capital, alavancagem financeira, planejado e estruturado). |
-| 6 | **Utilizações** | Aquisição, Construção, Reforma, Quitação de Financiamento, Capital de Giro e Imóveis de Leilão. |
+| 2 | **Quem somos** | À esquerda, o cartão animado "Conheça a Vero" (Fundador, Espaço e Ecossistema; ver Animações em sequência). À direita, o texto institucional de sempre, e abaixo os indicadores: R$ 20 mi+, 83 clientes, 5 anos e Regulamentação, com os logos do BACEN e da ABAC. Logo abaixo, o painel de **Cartas Contempladas** (ver seção própria). |
+| 3 | **Como funciona** | Metodologia em 4 passos, em cards que se expandem: mapear o objetivo, estruturar o crédito, estratégia e acompanhamento. Ao lado do título, o botão "Montar meu plano" com a frase "Simulação gratuita e sem compromisso." logo embaixo. Com rolagem, o bloco percorre as 4 etapas antes de seguir (ver Animações em sequência). |
+| 4 | **Nossas soluções** | Subtítulo: "Do primeiro imóvel à multiplicação do patrimônio: o consórcio certo usado como estratégia, para os objetivos que você procura." Meia-lua com as soluções Aquisição, Alavancagem Patrimonial, Alavancagem Financeira e Investimento, e o painel da solução escolhida (ver Animações em sequência). Ao lado do arco: "Por que escolher a Vero?". A Alavancagem Financeira leva o selo "Mais procurada". Os botões usam iniciais maiúsculas ("Simular Aquisição", "Simular Alavancagem", "Simular Investimento"). Abaixo dos cards fica o **Mecanismo de Alavancagem Financeira** (ver seção própria). |
+| 5 | **Benefícios** | Continua na página (saiu só do menu, que agora mostra "Contempladas"). Carrossel com quatro cards visuais (ver Animações em sequência), cada um com uma frase ou taxa de impacto e três pontos curtos. **Compra à vista:** "Liquidez zero", com custo de oportunidade, dinheiro no tempo e poder de compra e negociação. **Financiamento:** 12% a 17% de juros ao ano, com juros altos, entrada de 20% a 30% e custos invisíveis. **Home Equity:** 18% a 23% de juros ao ano, com patrimônio em risco, juros todo mês e custos de contratação. **Consórcio** (por último, com a borda iluminada como melhor opção): 1% a 2% de taxa ao ano, sem juros, com quatro benefícios (sem juros e sem entrada, preserva o capital, alavancagem financeira, planejado e estruturado). |
+| 6 | **Utilizações** | Aquisição, Construção, Reforma, Quitação de Financiamento, Capital de Giro e Imóveis de Leilão. Ao passar o mouse, o card cresce e fica azul. |
 | 7 | **Depoimentos de clientes** | Três depoimentos **de exemplo**, de clientes do RS (imóvel), de SC (veículo) e de SP (investimento), com avatar de iniciais. Substitua por relatos reais e autorizados antes de publicar (ver Observações). |
-| 8 | **Tire suas dúvidas** | Abas centralizadas e expandidas (Consórcio / Contemplação / Documentação / Formas de Utilização), com as perguntas abrindo e fechando. A aba Consórcio explica o que é o consórcio com base na Lei 11.795/2008 e nos materiais da ABAC. No celular, as abas ficam em 2 × 2. Termina com uma chamada para o WhatsApp e, logo abaixo, com o **encerramento**: o CTA final ("Seu próximo patrimônio começa com uma simulação.") e o **Trabalhe Conosco** (ver seção própria), lado a lado. No celular, um fica embaixo do outro. |
+| 8 | **Tire suas dúvidas** | Abas centralizadas e expandidas (Consórcio / Contemplação / Documentação / Formas de Utilização), com as perguntas abrindo e fechando. A aba Consórcio explica o que é o consórcio com base na Lei 11.795/2008 e nos materiais da ABAC. No celular, as abas ficam em 2 × 2. Termina com uma chamada para o WhatsApp e, logo abaixo, com o **Trabalhe Conosco** (ver seção própria): painel azul com vídeo e formulário de currículo, lado a lado. No celular, um fica embaixo do outro. O CTA final "Simular agora" saiu na rodada 2. |
 | 9 | **Rodapé** | Soluções, atendimento e redes sociais, com o logotipo maior, os logos do BACEN e da ABAC e o aviso legal. Atendimento: WhatsApp, contato@veroconsorciosbr.com.br, seg. a sex. das 8h às 18h, Porto Alegre/RS. Redes: Instagram, Facebook e LinkedIn. |
 
 ## Cartas Contempladas
@@ -244,14 +249,17 @@ Ao enviar, o lead vai para o mesmo CRM e aparece uma confirmação com o nome do
 
 ## Trabalhe Conosco
 
-Fica no fim da página, ao lado do CTA final "Seu próximo patrimônio começa com uma simulação." O item "Trabalhe Conosco" do menu desce até ele.
+Fica no fim da página, no lugar do antigo CTA final. O item "Trabalhe Conosco" do menu desce até o formulário.
 
-- **Campos:** nome completo, telefone/WhatsApp (com máscara), e-mail, currículo e aceite da Política de Privacidade. Todos são obrigatórios.
+- **À esquerda, painel azul com vídeo:** o vídeo `assets/video/time-vero.mp4` roda ao fundo, sem som e em câmera lenta (0,7×), com uma máscara Azul-noite que escurece a imagem e fica mais densa embaixo, onde está o texto. O painel continua escuro também no modo claro. Texto: "Carreira na Vero", "Conheça o ecossistema Vero por dentro." e o convite para fazer parte do time, com um único botão, "Acessar nosso LinkedIn". O vídeo só carrega quando o bloco se aproxima da tela, pausa fora dela e, com "reduzir movimento", fica só a capa (`assets/img/time-vero.webp`).
+- **À direita, formulário:** o selo "Trabalhe Conosco" e o título "Faça parte do time Vero." ficam centralizados e maiores, com o texto de apoio logo abaixo. O botão "Enviar currículo" é azul (Ardósia → Marinho) e centralizado.
+- **Campos:** nome completo, telefone/WhatsApp (com máscara), e-mail, expectativa salarial, currículo e aceite da Política de Privacidade. Todos são obrigatórios.
+- **Expectativa salarial:** valor mensal bruto, em reais inteiros. O campo aceita só números e formata enquanto o candidato digita (ex.: R$ 4.500).
 - **Currículo:** PDF, DOC ou DOCX, até 5 MB. O candidato clica para escolher o arquivo ou arrasta para a área tracejada. Formato errado ou arquivo grande demais mostram o erro na hora.
-- **LinkedIn:** o botão "Acessar nosso LinkedIn" fica ao lado do envio. Depois do envio, aparece "Acompanhe a Vero no LinkedIn". Os dois abrem a página da empresa em nova guia.
-- **Envio com endereço configurado** (`CONFIG.trabalheConosco.endpoint`): o formulário faz um `POST` `multipart/form-data` com os campos `nome`, `telefone`, `email`, `curriculo` (o arquivo), `aceite_privacidade`, `origem` ("LP Trabalhe Conosco"), `pagina`, `data` e as UTMs. O serviço precisa responder com status 2xx e liberar CORS para o domínio da página. Se falhar, o candidato vê uma mensagem com o e-mail para envio direto, e os dados ficam no formulário.
+- **LinkedIn:** o botão "Acessar nosso LinkedIn" fica no painel azul. Depois do envio, aparece "Acompanhe a Vero no LinkedIn". Os dois abrem a página da empresa em nova guia.
+- **Envio com endereço configurado** (`CONFIG.trabalheConosco.endpoint`): o formulário faz um `POST` `multipart/form-data` com os campos `nome`, `telefone`, `email`, `expectativa_salarial` (só números, em reais), `curriculo` (o arquivo), `aceite_privacidade`, `origem` ("LP Trabalhe Conosco"), `pagina`, `data` e as UTMs. O serviço precisa responder com status 2xx e liberar CORS para o domínio da página. Se falhar, o candidato vê uma mensagem com o e-mail para envio direto, e os dados ficam no formulário.
 - **Serviços que recebem arquivo:** serviços de formulário como Formspree e Getform, ou um webhook próprio (n8n, Make, Google Apps Script salvando no Drive).
-- **Sem endereço configurado (situação atual):** o botão abre o e-mail do candidato, já com o destinatário (`CONFIG.trabalheConosco.email`), o assunto e os dados preenchidos. O navegador não permite anexar o arquivo sozinho, então a confirmação pede para o candidato anexar o currículo no e-mail antes de enviar.
+- **Sem endereço configurado (situação atual):** o botão abre o e-mail do candidato, já com o destinatário (`CONFIG.trabalheConosco.email`), o assunto e os dados preenchidos, incluindo a expectativa salarial. O navegador não permite anexar o arquivo sozinho, então a confirmação pede para o candidato anexar o currículo no e-mail antes de enviar.
 - **Privacidade:** os eventos não levam dados pessoais, e o envio de currículo não dispara as conversões de anúncio (`generate_lead` e `Lead`).
 
 ## Configurações
@@ -299,13 +307,13 @@ Campos do **pop-up de alavancagem**:
 | `contempladas_segmento` | troca de segmento na tabela de cartas contempladas |
 | `contemplada_interesse` | clique em "Tenho interesse" (segmento, administradora e crédito) |
 | `curriculo_enviado` | currículo enviado no Trabalhe Conosco, com o `metodo` (`endpoint` ou `email`) |
-| `linkedin_clique` | clique no LinkedIn do Trabalhe Conosco, com a `origem` (`trabalhe_conosco` ou `trabalhe_conosco_envio`) |
+| `linkedin_clique` | clique no LinkedIn do Trabalhe Conosco, com a `origem` (`trabalhe_conosco`, no painel azul, ou `trabalhe_conosco_envio`, depois do envio) |
 | `blog_clique` | clique em "Blog" no menu |
 
 Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generate_lead` e `Lead`. O envio de currículo não dispara essas conversões.
 
 ## O que falta preencher
-- [x] WhatsApp comercial: (51) 98912-1113 (cabeçalho, botão flutuante e rodapé)
+- [x] WhatsApp comercial: (51) 98912-1113 (botão flutuante, Dúvidas e rodapé)
 - [ ] Endereço do CRM (`CONFIG.leadEndpoint`)
 - [x] Estoque de cartas contempladas do parceiro (planilha de 07/11/2026)
 - [ ] Atualizar o estoque de contempladas sempre que o parceiro enviar a planilha nova (`tools/importar-contempladas.py`)
@@ -314,6 +322,9 @@ Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generat
 - [x] Logotipo Vero Consórcios (versões para modo escuro e claro)
 - [ ] Logotipo em arquivo vetorial (SVG) e arquivos da fonte Famels
 - [x] Foto do escritório (seção Quem somos)
+- [x] Foto do fundador em preto e branco (cartão "Conheça a Vero")
+- [ ] Confirmar a grafia do nome do fundador na legenda do cartão ("Gabriel Bavresco") e o cargo ("Fundador da Vero Consórcios")
+- [ ] Revisar o texto do painel azul do Trabalhe Conosco ("Conheça o ecossistema Vero por dentro.")
 - [ ] Trocar os depoimentos de exemplo por três depoimentos reais, autorizados, com nome, cidade e foto
 - [x] E-mail, cidade, horário e redes sociais (rodapé)
 - [ ] CNPJ no aviso legal do rodapé, quando a alteração na Junta for concluída
