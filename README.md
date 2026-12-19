@@ -20,6 +20,7 @@ troca-facil/                  LP Troca Fácil (index.html + assets/ próprios)
 assets/css/design-tokens.css  tokens oficiais da marca (referência)
 assets/fonts/                 arquivos licenciados da Famels
 assets/img/                   logo, fotos do fundador e do escritório, capa do vídeo do Trabalhe Conosco
+assets/img/metodologia/       fotos dos 4 passos da Metodologia (Pexels, uso livre)
 assets/video/time-vero.mp4    vídeo de fundo do Trabalhe Conosco (sem áudio, ~0,5 MB)
 assets/img/adm/               logos das administradoras (Névoa, fundo transparente)
 tools/converter-logo.py       converte novos logos para o padrão da faixa
@@ -61,7 +62,7 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
   | `--lg-r-sm`, `--lg-r`, `--lg-r-lg`, `--lg-r-xl` | raios de 12, 18, 24 e 28px |
   | `--z-float`, `--z-bar`, `--z-header` | ordem das camadas: botão flutuante, barra do celular e cabeçalho |
 
-- **Cabeçalho flutuante:** o menu é uma pílula de vidro bem transparente, solta do topo (tokens `--nav-fill`, `--nav-fill-2`, `--nav-edge`, `--nav-hl` e `--nav-shadow`), e fica um pouco mais densa ao rolar a página. A pílula acompanha o tom do bloco que passa por trás: vidro escuro com texto claro sobre os blocos escuros e vidro claro com texto escuro sobre os claros (função `navTom`). O item da seção que está na tela fica destacado.
+- **Cabeçalho flutuante:** o menu é uma pílula de vidro bem transparente, solta do topo (tokens `--nav-fill`, `--nav-fill-2`, `--nav-edge`, `--nav-hl` e `--nav-shadow`), e fica um pouco mais densa ao rolar a página. A pílula acompanha o tom do bloco que passa por trás: vidro escuro com texto claro sobre os blocos escuros e vidro claro com texto escuro sobre os claros (função `navTom`). O item da seção que está na tela fica destacado. No computador, o logo fica à esquerda, os itens do menu ficam centralizados e, à direita, o modo claro/escuro e o "Simular agora"; a pílula tem 64px de altura.
 - **Celular:** o menu abre num painel de vidro logo abaixo da pílula, e a barra "Simule seu consórcio" virou uma pílula flutuante.
 - **Borda especular:** cards, cartão "Conheça a Vero" do Quem Somos, painel das soluções, painel azul e formulário do Trabalhe Conosco e painel do Ecossistema têm um contorno de luz. No computador, um ponto de brilho acompanha o mouse.
 - **Desempenho:** o desfoque dos cards só é aplicado em telas grandes com mouse. No celular, os cards usam só o degradê. O simulador continua opaco, porque o efeito de virar o cartão não funciona com desfoque.
@@ -90,14 +91,19 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
 - **Botão principal:** Névoa nos blocos escuros e Azul-noite nos blocos claros, sempre com o máximo contraste.
 
 ### Animações em sequência
-- **Quem Somos, cartão "Conheça a Vero":** card de vidro à esquerda com três abas que trocam sozinhas a cada 6 s (a barra de progresso da aba ativa mostra o tempo): **Fundador** (foto em preto e branco, `assets/img/fundador.webp`), **Espaço** (foto do escritório, com o selo "5 anos") e **Ecossistema** (logos da Vero Consórcios e da Vero Planejamento, animados). Clicar na aba ativa pausa; o cartão só troca enquanto está na tela. Para incluir outra empresa do ecossistema, acrescente mais um logo dentro de `.vg-brands` (o divisor `<i>` separa os logos).
-- **Metodologia (Como Funciona):** cards que se expandem, um aberto por vez (modelo enviado). Os 4 cards entram um a um.
+- **Quem Somos, cartão "Conheça a Vero":** card de vidro à esquerda com três abas que trocam sozinhas a cada 6 s (a barra de progresso da aba ativa mostra o tempo): **Fundador** (foto colorida, `assets/img/fundador.webp`), **Espaço** (foto do escritório, com o selo "5 anos") e **Ecossistema** (logos da Vero Consórcios e da Vero Planejamento, animados). Clicar na aba ativa pausa; o cartão só troca enquanto está na tela. Para incluir outra empresa do ecossistema, acrescente mais um logo dentro de `.vg-brands` (o divisor `<i>` separa os logos).
+  - **Topo do bloco:** o rótulo "Quem Somos" e o título ficam centralizados logo no início da seção. No computador, o cartão estica até a altura do texto ao lado: começa na linha do primeiro parágrafo e termina na linha de "Acompanhamento de verdade".
+- **Metodologia (Como Funciona):** cards que se expandem, um aberto por vez (modelo enviado). Os 4 cards entram um a um. O rótulo é só "Nossa Metodologia".
+  - **Fotos:** cada passo tem uma foto de fundo em `assets/img/metodologia/`: bússola (Mapeamos o Objetivo, `objetivo.webp`), assinatura de contrato (Estruturamos o Crédito, `credito.webp`), rei do xadrez (Estratégia, `estrategia.webp`) e aperto de mão (Acompanhamento, `acompanhamento.webp`). Um véu Noite/Marinho mantém o texto legível; no card aberto a foto fica mais viva. Para trocar, mantenha o nome do arquivo e o formato 4:5 (800 × 1000), com o assunto no terço de cima.
+  - **Origem das fotos:** banco gratuito Pexels, cuja licença permite uso comercial e edição, sem atribuição obrigatória (https://www.pexels.com/license/). Páginas: [bússola](https://www.pexels.com/photo/vintage-compass-on-dark-wooden-surface-32563237/), [assinatura](https://www.pexels.com/photo/a-person-signing-a-document-in-close-up-shot-8730987/), [rei do xadrez](https://www.pexels.com/photo/close-up-of-a-chess-king-piece-4576332/) e [aperto de mão](https://www.pexels.com/photo/persons-in-black-suit-shaking-hands-4161612/).
+  - **Botão "Montar meu plano":** maior, com a seta numa bolinha de cor invertida e um halo que pulsa devagar (fica parado para quem ativa "reduzir movimento"). A frase "Simulação gratuita e sem compromisso." saiu.
   - **Com rolagem:** quando o bloco cabe na tela, ele fica preso enquanto a rolagem abre as etapas 1 → 2 → 3 → 4; só depois a página segue para Nossas Soluções. A barra embaixo mostra a etapa (01 / 04).
   - **Sem espaço** (ou com "reduzir movimento"): as etapas trocam a cada 5 s, com o botão Pausar/Reproduzir.
   - **Interação:** passar o mouse, clicar, tocar ou usar as setas do teclado abre qualquer etapa. Em telas estreitas, os cards viram uma sanfona vertical.
-- **Nossas Soluções, meia-lua:** à esquerda, um arco com as 4 soluções (ícone "V" da Vero); à direita, o painel de vidro com o texto, os pontos e o botão da solução escolhida. A marcação percorre o arco até a solução.
+- **Nossas Soluções, meia-lua:** à esquerda, um arco com as 4 soluções (símbolo "V" da Vero, recortado sem fundo nem sombra e centralizado no círculo: `assets/img/logo/simbolo-claro.webp` nos círculos claros e `simbolo-escuro.webp` no círculo da solução escolhida); à direita, o painel de vidro com o texto, os pontos e o botão da solução escolhida. A marcação percorre o arco até a solução.
   - **Como trocar:** clicar nos ícones, nas setas do painel, rolar a roda do mouse sobre a meia-lua (uma solução por gesto), arrastar com o mouse ou deslizar para o lado no celular. Na primeira e na última solução, a roda do mouse volta a rolar a página normalmente.
-  - **Mais procurada:** a Alavancagem Financeira mostra o selo "Mais procurada" no painel.
+  - **Mais procurada:** a Alavancagem Financeira mostra o selo "Mais procurada" no painel e uma estrelinha Marinho (#1B263B) no ícone da meia-lua.
+  - **Botão da solução:** "Simular Aquisição", "Simular Alavancagem" e "Simular Investimento" ficam sempre centralizados no painel da direita, com a mesma largura.
 - **Benefícios, carrossel (coverflow):** os 4 cards em fila com o do centro em destaque e os vizinhos menores e esmaecidos, com linhas de seda ao fundo, que se acomodam quando o card chega ao centro. Troca a cada 8 s quando o carrossel está na tela; tem setas, pontos, Pausar, arrastar/deslizar, clique no card do lado e teclado (← →). Os textos dos cards são os mesmos. Quando o Consórcio chega ao centro, a borda pulsa como "Melhor opção".
 - **Demais blocos:** os itens entram em cascata, um após o outro.
   - **Onde:** títulos das seções, indicadores, diferenciais do Quem Somos, utilizações, depoimentos e perguntas, que também entram em cascata ao trocar de aba.
@@ -109,7 +115,7 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
 - **Títulos e números:** Famels. Enquanto a licença não estiver instalada, a página usa a substituta oficial, Manrope, carregada pelo Google Fonts.
 - **Texto e interface:** Poppins, nos pesos 300 (apoio), 400 (texto), 500 (botões e rótulos) e 600 (destaques).
 - **Regras do manual:** sem rótulos em MAIÚSCULAS e no máximo dois pesos por card.
-- **Títulos principais:** a pedido do cliente, os nomes das seções, o menu, as abas do FAQ e os títulos do rodapé usam iniciais maiúsculas ("Nossas Soluções", "Benefícios do Consórcio"), com preposições em minúsculo. As frases de destaque continuam com inicial maiúscula só na primeira palavra.
+- **Títulos principais:** a pedido do cliente, os nomes das seções, o menu, as abas do FAQ e os títulos do rodapé usam iniciais maiúsculas ("Nossas Soluções", "Benefícios do Consórcio", e os passos "Mapeamos o Objetivo" e "Estruturamos o Crédito"), com artigos e preposições em minúsculo. As frases de destaque continuam com inicial maiúscula só na primeira palavra.
 - **Sem travessões** nos textos, para uma leitura mais natural.
 
 ### Componentes
@@ -131,7 +137,7 @@ Camada visual de vidro aplicada sobre o layout aprovado. Textos, imagens, formul
   - `vero-consorcios-negativo.webp`: símbolo original com o nome em Névoa. É usada nos fundos escuros (modo escuro).
   - `vero-consorcios.webp`: versão original, com o nome em azul-noite. É usada no modo claro.
 - **Troca automática:** o botão de modo claro/escuro alterna as duas versões, no topo e no rodapé.
-- **Tamanho:** 36px de altura na pílula do topo (32px no celular e 28px em telas de até 400px) e 72px no rodapé.
+- **Tamanho:** 31px de altura na pílula do topo (30px no celular e 27px em telas de até 400px) e 72px no rodapé.
 - **Favicon:** o ícone da aba do navegador usa só o símbolo "V" (`favicon.png`).
 - **Arquivo vetorial:** os logos foram recortados das imagens enviadas. Quando houver o arquivo vetorial (SVG ou PDF), vale substituir para ganhar nitidez.
 
@@ -152,16 +158,16 @@ O `dist/lp-consorcios.html` (consórcios) e o `dist/lp-planejamento.html` (plane
 
 | # | Seção | Conteúdo |
 |---|-------|----------|
-| 0 | **Cabeçalho** | Pílula de vidro flutuante com o menu: Quem Somos, Soluções, Contempladas, Ecossistema, Trabalhe Conosco e Blog. "Contempladas" leva à tabela de cartas contempladas, na mesma página. "Trabalhe Conosco" desce até o formulário de currículo, no fim da página. "Blog" abre o blog em nova guia (endereço em `CONFIG.blogUrl`) e dispara o evento `blog_clique`. "Como Funciona" saiu do menu, mas a seção e o botão "Como funciona" do banner continuam. Depois do menu vêm o botão de modo claro/escuro e o "Simular agora" (o WhatsApp saiu do cabeçalho). O "Simular agora" é claro no modo escuro e escuro no modo claro. **Ecossistema:** ao passar o mouse (ou tocar), abre um painel compacto com "Conheça também" e o logo da Vero Planejamento, na versão do modo atual; o clique abre a LP de planejamento em nova guia e dispara o evento `ecossistema_clique`. No celular, o logo aparece direto no menu. O link fica em `href="planejamento/index.html"`: quando a LP tiver domínio próprio, troque pelo endereço final. |
+| 0 | **Cabeçalho** | Pílula de vidro flutuante com o menu: Quem Somos, Soluções, Contempladas, Ecossistema, Trabalhe Conosco e Blog. "Contempladas" leva à tabela de cartas contempladas, na mesma página. "Trabalhe Conosco" desce até o formulário de currículo, no fim da página. "Blog" abre o blog em nova guia (endereço em `CONFIG.blogUrl`) e dispara o evento `blog_clique`. "Como Funciona" saiu do menu, mas a seção e o botão "Como funciona" do banner continuam. No computador, o logo fica à esquerda, o menu no centro e, à direita, o botão de modo claro/escuro e o "Simular agora" (o WhatsApp saiu do cabeçalho). O "Simular agora" é claro no modo escuro e escuro no modo claro. **Ecossistema:** ao passar o mouse (ou tocar), abre um painel compacto com "Conheça também" e o logo da Vero Planejamento, na versão do modo atual; o clique abre a LP de planejamento em nova guia e dispara o evento `ecossistema_clique`. No celular, o logo aparece direto no menu. O link fica em `href="planejamento/index.html"`: quando a LP tiver domínio próprio, troque pelo endereço final. |
 | 1 | **Banner + Simulador** | Frase de impacto: "Conquiste seu patrimônio com estratégia e sem pagar juros." Acima, o slogan "ESTRATÉGIAS PARA CONSTRUIR PATRIMÔNIO" em caixa alta (também no título da página). Simulador no lado direito, em 2 etapas, com o cartão ajustando a altura a cada etapa. **Etapa 1:** para que é o crédito (Imóvel / Veículo / Investimento), simular pelo valor do crédito (R$ 0 a R$ 4 mi) ou da parcela (R$ 300 a R$ 20.000), com slider e valores sugeridos. Não mostra estimativa. **Etapa 2:** exclusiva para os dados do lead (nome, e-mail, celular, preferência de contato e melhor horário), com aceite da Política de Privacidade e das notificações. **Retorno:** apenas uma mensagem de que um especialista vai entrar em contato pelo canal e no período escolhidos. Nenhum valor aparece na tela; o CRM recebe a escolha do cliente e a estimativa. Os indicadores (R$ 20 mi+, 83 clientes, 5 anos) saíram do banner para não repetir o Quem Somos. |
-| 2 | **Quem somos** | À esquerda, o cartão animado "Conheça a Vero" (Fundador, Espaço e Ecossistema; ver Animações em sequência). À direita, o texto institucional de sempre, e abaixo os indicadores: R$ 20 mi+, 83 clientes, 5 anos e Regulamentação, com os logos do BACEN e da ABAC. Logo abaixo, o painel de **Cartas Contempladas** (ver seção própria). |
-| 3 | **Como funciona** | Metodologia em 4 passos, em cards que se expandem: mapear o objetivo, estruturar o crédito, estratégia e acompanhamento. Ao lado do título, o botão "Montar meu plano" com a frase "Simulação gratuita e sem compromisso." logo embaixo. Com rolagem, o bloco percorre as 4 etapas antes de seguir (ver Animações em sequência). |
+| 2 | **Quem somos** | No topo, centralizados, o rótulo "Quem Somos" e o título. Abaixo, à esquerda, o cartão animado "Conheça a Vero" (Fundador, Espaço e Ecossistema; ver Animações em sequência), com a mesma altura do texto; à direita, o texto institucional de sempre e os diferenciais. Mais abaixo, os indicadores: R$ 20 mi+, 83 clientes, 5 anos e Regulamentação, com os logos do BACEN e da ABAC. Logo abaixo, o painel de **Cartas Contempladas** (ver seção própria). |
+| 3 | **Como funciona** | Metodologia em 4 passos, em cards que se expandem: mapear o objetivo, estruturar o crédito, estratégia e acompanhamento. Cada card tem uma foto de fundo. Ao lado do título, o botão "Montar meu plano", em destaque. Com rolagem, o bloco percorre as 4 etapas antes de seguir (ver Animações em sequência). |
 | 4 | **Nossas soluções** | Subtítulo: "Do primeiro imóvel à multiplicação do patrimônio: o consórcio certo usado como estratégia, para os objetivos que você procura." Meia-lua com as soluções Aquisição, Alavancagem Patrimonial, Alavancagem Financeira e Investimento, e o painel da solução escolhida (ver Animações em sequência). Ao lado do arco: "Por que escolher a Vero?". A Alavancagem Financeira leva o selo "Mais procurada". Os botões usam iniciais maiúsculas ("Simular Aquisição", "Simular Alavancagem", "Simular Investimento"). Abaixo dos cards fica o **Mecanismo de Alavancagem Financeira** (ver seção própria). |
 | 5 | **Benefícios** | Continua na página (saiu só do menu, que agora mostra "Contempladas"). Carrossel com quatro cards visuais (ver Animações em sequência), cada um com uma frase ou taxa de impacto e três pontos curtos. **Compra à vista:** "Liquidez zero", com custo de oportunidade, dinheiro no tempo e poder de compra e negociação. **Financiamento:** 12% a 17% de juros ao ano, com juros altos, entrada de 20% a 30% e custos invisíveis. **Home Equity:** 18% a 23% de juros ao ano, com patrimônio em risco, juros todo mês e custos de contratação. **Consórcio** (por último, com a borda iluminada como melhor opção): 1% a 2% de taxa ao ano, sem juros, com quatro benefícios (sem juros e sem entrada, preserva o capital, alavancagem financeira, planejado e estruturado). |
 | 6 | **Utilizações** | Aquisição, Construção, Reforma, Quitação de Financiamento, Capital de Giro e Imóveis de Leilão. Ao passar o mouse, o card cresce e fica azul. |
 | 7 | **Depoimentos de clientes** | Três depoimentos **de exemplo**, de clientes do RS (imóvel), de SC (veículo) e de SP (investimento), com avatar de iniciais. Substitua por relatos reais e autorizados antes de publicar (ver Observações). |
 | 8 | **Tire suas dúvidas** | Abas centralizadas e expandidas (Consórcio / Contemplação / Documentação / Formas de Utilização), com as perguntas abrindo e fechando. A aba Consórcio explica o que é o consórcio com base na Lei 11.795/2008 e nos materiais da ABAC. No celular, as abas ficam em 2 × 2. Termina com uma chamada para o WhatsApp e, logo abaixo, com o **Trabalhe Conosco** (ver seção própria): painel azul com vídeo e formulário de currículo, lado a lado. No celular, um fica embaixo do outro. O CTA final "Simular agora" saiu na rodada 2. |
-| 9 | **Rodapé** | Soluções, atendimento e redes sociais, com o logotipo maior, os logos do BACEN e da ABAC e o aviso legal. Atendimento: WhatsApp, contato@veroconsorciosbr.com.br, seg. a sex. das 8h às 18h, Porto Alegre/RS. Redes: Instagram, Facebook e LinkedIn. |
+| 9 | **Rodapé** | Soluções, atendimento e redes sociais, com o logotipo maior, os logos do BACEN e da ABAC e o aviso legal. Atendimento: WhatsApp, contato@veroconsorciosbr.com.br, seg. a sex. das 8h às 18h, Porto Alegre/RS. Redes: Instagram, Facebook, LinkedIn e YouTube (@veroconsorcios). |
 
 ## Cartas Contempladas
 
@@ -322,11 +328,13 @@ Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generat
 - [x] Logotipo Vero Consórcios (versões para modo escuro e claro)
 - [ ] Logotipo em arquivo vetorial (SVG) e arquivos da fonte Famels
 - [x] Foto do escritório (seção Quem somos)
-- [x] Foto do fundador em preto e branco (cartão "Conheça a Vero")
+- [x] Foto do fundador colorida (cartão "Conheça a Vero")
+- [x] Símbolo "V" sem sombra (meia-lua das Nossas Soluções)
+- [x] Fotos dos 4 passos da Metodologia (Pexels)
 - [ ] Confirmar a grafia do nome do fundador na legenda do cartão ("Gabriel Bavresco") e o cargo ("Fundador da Vero Consórcios")
 - [ ] Revisar o texto do painel azul do Trabalhe Conosco ("Conheça o ecossistema Vero por dentro.")
 - [ ] Trocar os depoimentos de exemplo por três depoimentos reais, autorizados, com nome, cidade e foto
-- [x] E-mail, cidade, horário e redes sociais (rodapé)
+- [x] E-mail, cidade, horário e redes sociais, com YouTube (rodapé)
 - [ ] CNPJ no aviso legal do rodapé, quando a alteração na Junta for concluída
 - [ ] Texto da Política de Privacidade (modal `#privacy`), revisado pelo jurídico
 - [ ] Incluir na Política de Privacidade o uso de dados e currículos em processos seletivos (Trabalhe Conosco)

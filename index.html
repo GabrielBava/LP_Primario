@@ -58,7 +58,7 @@
   /* Espaçamento */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --gap:18px; --pad:22px; --space-6:28px;
   --glass-blur:16px;
-  --maxw:1200px; --nav:74px; --hdr:74px; --sheet:28px;
+  --maxw:1200px; --nav:64px; --hdr:64px; --sheet:28px;
 }
 
 /* ---------- TEMA ESCURO (padrão) ---------- */
@@ -280,7 +280,7 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
 /* borda de rolagem: o conteúdo que passa por trás da faixa do topo fica desfocado, em degradê */
 .hdr::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--hdr) + 8px);pointer-events:none;
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent)}
-.hdr .logo-img{height:36px}
+.hdr .logo-img{height:31px}
 /* Logotipo Vero Consórcios: versão negativa (texto Névoa) nos fundos escuros e versão original nos claros */
 .logo{display:inline-flex;align-items:center;color:var(--text);flex:0 0 auto}
 .logo-img{display:block;height:44px;width:auto}
@@ -296,9 +296,19 @@ html[data-theme="light"] .logo-pos{display:block}
 .hdr .nav.theme-light .logo .logo-pos,html[data-theme="light"] .hdr .logo .logo-pos{opacity:1}
 .hdr .nav.theme-light .eco-logo.logo-neg{display:none}
 .hdr .nav.theme-light .eco-logo.logo-pos{display:block}
-/* divisor fino entre o logotipo e os links (como na referência) */
-.nav-sep{width:1px;height:22px;flex:0 0 auto;margin:0 10px 0 18px;background:var(--nav-edge);transition:background-color .35s}
 .menu{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0}
+/* tema + "Simular agora" juntos à direita da pílula */
+.nav-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+/* Computador: logo à esquerda, links no centro exato da pílula e ações à direita
+   (as duas laterais têm a mesma largura, então o menu fica centralizado de verdade) */
+@media (min-width:1101px){
+  /* padding simétrico (o recuo do logo vira margem) para o centro da grade coincidir com o da pílula;
+     com pouca largura, as laterais nunca ficam menores que o próprio conteúdo (nada se sobrepõe) */
+  .hdr .nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:12px;padding:0 7px}
+  .hdr .logo{justify-self:start;margin-left:15px}
+  .menu{justify-content:center}
+  .nav-acts{justify-self:end}
+}
 .menu a:not(.btn){font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);transition:color .3s,background .25s,box-shadow .25s;white-space:nowrap}
 .menu a:not(.btn):hover{color:var(--text)}
 /* links em pílula; o da seção que está na tela ganha a pílula clara (aria-current, via JS) */
@@ -307,7 +317,7 @@ html[data-theme="light"] .logo-pos{display:block}
 .menu>a[aria-current]{color:var(--text);background:var(--pill-active);box-shadow:var(--lg-hl),var(--lg-shadow-1)}
 /* "Simular agora": no computador fica no fim da pílula (.nav-cta); no celular, dentro do menu */
 .menu .btn-sm{display:none}
-.nav-cta{order:6;flex:0 0 auto;transition:background-color .35s var(--lg-ease),color .35s var(--lg-ease),box-shadow .35s,transform .2s}
+.nav-cta{flex:0 0 auto;transition:background-color .35s var(--lg-ease),color .35s var(--lg-ease),box-shadow .35s,transform .2s}
 /* Menu "Ecossistema": painel com o logo da Vero Planejamento (abre em nova guia) */
 .menu-eco{position:relative}
 .menu-eco-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:9px 13px;border-radius:var(--radius-pill);cursor:pointer;font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);transition:color .3s,background .25s;white-space:nowrap}
@@ -325,7 +335,7 @@ html[data-theme="light"] .logo-pos{display:block}
 .hamb{display:none;margin-left:auto;width:40px;height:40px;border-radius:var(--radius-pill);border:1px solid var(--nav-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl);color:var(--text);cursor:pointer;align-items:center;justify-content:center;transition:background-color .3s,border-color .3s,color .3s}
 .hamb .ic{width:20px;height:20px}
 /* Modo claro/escuro: seletor sol/lua em pílula (como na referência). A bolinha fica sob o modo ativo */
-.theme-tg{order:5;position:relative;display:inline-flex;align-items:center;flex:0 0 auto;height:36px;padding:3px;margin:0 2px 0 6px;border-radius:var(--radius-pill);border:1px solid var(--nav-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl);color:var(--text-muted);cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+.theme-tg{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;height:36px;padding:3px;margin:0 2px 0 6px;border-radius:var(--radius-pill);border:1px solid var(--nav-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl);color:var(--text-muted);cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
 .theme-tg .ic{position:relative;z-index:1;width:30px;height:28px;padding:6px 7px;transition:color .35s,transform .45s var(--lg-spring)}
 .tg-knob{position:absolute;top:3px;left:3px;width:30px;height:28px;border-radius:var(--radius-pill);background:var(--pill-active);box-shadow:var(--lg-hl),var(--lg-shadow-1);transform:translateX(30px);transition:transform .45s var(--lg-spring),background-color .3s}
 .theme-tg .i-moon{color:var(--text)}
@@ -447,12 +457,23 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 /* ============================================================
    2 · QUEM SOMOS (claro)
    ============================================================ */
-.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.about-media{position:relative}
+/* topo do bloco mais enxuto: rótulo e título centralizados logo no início da seção */
+#quem-somos{padding-top:72px}
+.about-head{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:860px;margin:0 auto 48px}
+.about-head .label{margin-bottom:16px}
+.about-head .h2{text-wrap:balance}
+/* cartão e texto com a mesma altura: o cartão começa na linha do 1º parágrafo e termina
+   na linha de "Acompanhamento de verdade" (último item da lista) */
+.about{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:56px;align-items:stretch}
+.about-media{position:relative;display:flex;flex-direction:column}
+.about-copy>.lead:first-child{margin-top:0}
+.about-copy .lead{text-wrap:pretty}
+.values li>div{text-wrap:balance}
 /* Cartão "Conheça a Vero" (modelo 2_CartaoVero): abas Fundador → Espaço → Ecossistema.
    A aba ativa mostra uma barra de progresso de 6 s; ao terminar, o JS (galeriaVero) passa
-   para o próximo painel. Vidro LiquidGlass do bloco claro; foto do fundador em P&B. */
-.vgal{position:relative;container-type:inline-size;max-width:580px;margin:0 auto;padding:12px;border-radius:var(--radius-shell);border:1px solid var(--lg-edge);background:var(--lg-tint);box-shadow:var(--lg-hl),var(--lg-shadow-3)}
+   para o próximo painel. Vidro LiquidGlass do bloco claro; foto do fundador colorida.
+   No desktop o cartão estica até a altura do texto ao lado (a moldura ocupa o espaço restante). */
+.vgal{position:relative;container-type:inline-size;width:100%;max-width:640px;margin:0 auto;padding:12px;border-radius:var(--radius-shell);border:1px solid var(--lg-edge);background:var(--lg-tint);box-shadow:var(--lg-hl),var(--lg-shadow-3)}
 .vgal-nav{display:flex;gap:4px;padding:4px;margin-bottom:12px;border-radius:var(--radius-pill);border:1px solid var(--lg-edge);background:var(--lg-input);box-shadow:var(--lg-input-sh)}
 .vgal-nav button{position:relative;flex:1 1 0;min-width:0;height:40px;padding:0 10px;border:0;border-radius:var(--radius-pill);background:transparent;color:var(--text-muted);font:500 var(--fs-sm)/1 var(--font);cursor:pointer;overflow:hidden;transition:background-color .42s,color .42s,box-shadow .42s}
 .vgal-nav button:hover{color:var(--text)}
@@ -465,6 +486,10 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .vgal.is-held .vgal-nav button[aria-pressed="true"]::after{opacity:.22}
 @keyframes vgProg{to{transform:scaleX(1)}}
 .vgal-frame{position:relative;aspect-ratio:1.17;border-radius:calc(var(--radius-shell) - 10px);overflow:hidden;background:#0D1B2A;isolation:isolate}
+@media (min-width:981px){
+  .vgal{flex:1 1 auto;display:flex;flex-direction:column}
+  .vgal-frame{flex:1 1 auto;aspect-ratio:auto;min-height:360px}
+}
 .vgal-frame::after{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.30),inset 0 0 0 1px rgba(255,255,255,.10)}
 .vg-panel{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .75s var(--lg-ease),visibility 0s linear .75s}
 .vg-panel.is-on{opacity:1;visibility:visible;transition:opacity .75s var(--lg-ease),visibility 0s}
@@ -546,31 +571,50 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 #como-funciona{--vm-ease:cubic-bezier(.22,.75,.25,1)}
 .vm-head{display:grid;grid-template-columns:1.55fr 1fr;gap:7%;align-items:center;margin-bottom:46px}
 .vm-title .h2{margin-top:18px;text-wrap:balance}
-.vm-intro{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:400px;justify-self:center}
-.vm-intro .lead{margin:0 0 22px;text-wrap:balance}
-.vm-note{margin-top:12px;font-size:var(--fs-sm);font-weight:300;color:var(--text-muted)}
+.vm-intro{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:340px;justify-self:center}
+.vm-intro .lead{margin:0 0 24px;font-size:.98rem;text-wrap:balance}
+/* "Montar meu plano" em destaque: maior, seta numa bolinha de cor invertida e um halo que pulsa devagar */
+.btn.vm-cta{position:relative;gap:14px;padding:8px 8px 8px 28px;font-size:1rem;font-weight:600;letter-spacing:-.005em;
+  box-shadow:var(--lg-btn-hl),0 0 0 6px var(--vm-halo),0 20px 40px -16px var(--btn-glow),var(--shadow-sm)}
+.btn.vm-cta:hover{box-shadow:var(--lg-btn-hl),0 0 0 9px var(--vm-halo),0 24px 46px -16px var(--btn-glow),var(--shadow-sm)}
+.vm-cta-ic{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--btn-fg);color:var(--btn-bg);transition:transform .25s}
+.vm-cta .vm-cta-ic .ic{width:18px;height:18px}
+.vm-cta:hover .vm-cta-ic{transform:translateX(3px)}
+.vm-cta:hover .vm-cta-ic .ic-arrow{transform:none}
+.vm-cta::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--vm-ring);pointer-events:none;animation:vmPulso 3.2s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes vmPulso{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.07,1.32);opacity:0}}
+#como-funciona{--vm-halo:rgba(224,225,221,.08);--vm-ring:rgba(224,225,221,.55)}
+html[data-theme="light"] #como-funciona{--vm-halo:rgba(27,38,59,.07);--vm-ring:rgba(27,38,59,.40)}
 .vm-stage{container-type:inline-size}
 .vm-row{display:flex;align-items:center;gap:1.2cqw;height:505px}
 .vm-card{--rim-in:0px;position:relative;isolation:isolate;overflow:hidden;flex:1 1 0;min-width:0;height:350px;padding:0;cursor:pointer;
   transition:flex-grow .6s var(--vm-ease),height .6s var(--vm-ease),transform .6s var(--vm-ease),box-shadow .5s,border-color .5s}
 .vm-card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;opacity:0;transition:opacity .5s;
-  background:radial-gradient(ellipse at 80% -12%,rgba(169,184,203,.42),transparent 55%),linear-gradient(158deg,#415A77,#1B263B 62%,#0D1B2A)}
+  background:radial-gradient(ellipse at 80% -12%,rgba(169,184,203,.30),transparent 55%),linear-gradient(180deg,rgba(65,90,119,.10) 0%,rgba(27,38,59,.38) 38%,rgba(13,27,42,.93) 72%)}
 .vm-card[data-open="true"]{flex-grow:1.98;height:490px;color:#FFFFFF;border-color:rgba(169,184,203,.40);
   box-shadow:inset 0 1px 0 rgba(224,225,221,.30),0 26px 50px -18px rgba(0,0,0,.62),0 0 40px rgba(119,141,169,.20)}
 .vm-card[data-open="true"]::after{opacity:1}
 .vm-card[data-open="true"]:not(.reveal){transform:translateY(-5px) scale(1.032)}
 .vm-card:has(button:focus-visible){outline:2px solid var(--primary-bright);outline-offset:3px}
-.vm-num{position:absolute;left:clamp(16px,2cqw,26px);top:12px;font-family:var(--font-display);font-weight:500;font-size:clamp(3rem,6.1cqw,4.75rem);line-height:1.2;letter-spacing:-.05em;color:var(--steel);opacity:.55;transition:opacity .25s}
+/* fotos dos passos (Pexels): cobrem o card, com véu Noite para o texto; no card aberto a foto fica mais viva */
+.vm-card{color:#FFFFFF;border-color:rgba(169,184,203,.22)}
+.vm-photo{position:absolute;inset:0;z-index:-2;border-radius:inherit;overflow:hidden;background:#0D1B2A}
+.vm-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;filter:saturate(.78) brightness(.92);transform:scale(1.07);transition:transform 1.2s var(--vm-ease),filter .6s}
+.vm-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,27,42,.40) 0%,rgba(13,27,42,.58) 42%,rgba(13,27,42,.93) 100%);transition:opacity .5s}
+.vm-card:hover .vm-photo img{transform:scale(1.04)}
+.vm-card[data-open="true"] .vm-photo img{transform:none;filter:saturate(.92)}
+.vm-card[data-open="true"] .vm-photo::after{opacity:0}
+.vm-num{position:absolute;left:clamp(16px,2cqw,26px);top:12px;font-family:var(--font-display);font-weight:500;font-size:clamp(3rem,6.1cqw,4.75rem);line-height:1.2;letter-spacing:-.05em;color:#A9B8CB;opacity:.72;transition:opacity .25s}
 .vm-card[data-open="true"] .vm-num{opacity:0}
 .vm-wave{position:absolute;inset:0 0 auto;width:100%;height:168px;fill:none;stroke-width:.85;opacity:0;transform:translateY(12px);transition:opacity .22s,transform .55s var(--vm-ease)}
 .vm-wave .a{stroke:#A9B8CB}
 .vm-wave .b{stroke:#E0E1DD}
-.vm-card[data-open="true"] .vm-wave{opacity:1;transform:none;transition-delay:.12s}
+.vm-card[data-open="true"] .vm-wave{opacity:.42;transform:none;transition-delay:.12s}
 .vm-body{position:absolute;left:clamp(16px,1.9cqw,24px);right:clamp(16px,1.9cqw,24px);bottom:30px;transition:bottom .55s var(--vm-ease)}
 .vm-card[data-open="true"] .vm-body{bottom:26px}
 .vm-body .gi{width:40px;height:40px;margin-bottom:14px}
 .vm-body .gi .ic{width:20px;height:20px}
-.vm-card[data-open="true"] .gi{background:rgba(224,225,221,.10);border-color:rgba(224,225,221,.22);color:#E0E1DD;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.vm-card .gi{background:rgba(224,225,221,.10);border-color:rgba(224,225,221,.22);color:#E0E1DD;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .vm-body h3{font-family:var(--font-display);font-weight:600;font-size:clamp(1rem,1.7cqw,1.28rem);line-height:1.18;letter-spacing:-.015em;transition:font-size .45s var(--vm-ease)}
 .vm-card[data-open="true"] h3{font-size:clamp(1.45rem,2.65cqw,2rem)}
 .vm-body h3 button{display:block;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere}
@@ -646,11 +690,13 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .vs-stop:hover{box-shadow:0 0 0 7px rgba(119,141,169,.18),0 5px 18px rgba(27,38,59,.12)}
 .vs-stop[aria-pressed="true"]{background:linear-gradient(#1B263B,#0D1B2A);box-shadow:0 0 0 7px rgba(169,184,203,.36),0 10px 25px rgba(13,27,42,.30)}
 .vs-stop:focus-visible{outline:2px solid var(--primary);outline-offset:6px}
-.vs-v{position:absolute;inset:0;border-radius:50%;overflow:hidden;transform:scale(.86)}
-.vs-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .32s}
-.vs-v .on{opacity:0}
+/* símbolo "V" recortado (fundo transparente): centralizado no círculo, sem moldura nem sombra própria;
+   o leve deslocamento para baixo compensa o peso visual do topo do V (centro óptico) */
+.vs-v{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%;pointer-events:none}
+.vs-v img{grid-area:1/1;width:62%;height:auto;transform:translateY(6%);transition:opacity .32s}
+.vs-v .on,.vs-stop[aria-pressed="true"] .vs-v img:not(.on){opacity:0}
 .vs-stop[aria-pressed="true"] .vs-v .on{opacity:1}
-.vs-stop[data-hot]::after{content:"★";position:absolute;right:-4px;top:-5px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;border:2px solid #FFFFFF;background:#415A77;color:#FFFFFF;font-size:10px;line-height:1}
+.vs-stop[data-hot]::after{content:"★";position:absolute;right:-4px;top:-5px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;border:2px solid #FFFFFF;background:#1B263B;color:#FFFFFF;font-size:10px;line-height:1;box-shadow:0 3px 8px rgba(13,27,42,.22)}
 .vs-name{position:absolute;right:calc(100% + 15px);top:50%;transform:translateY(-50%);text-align:right;white-space:nowrap;font-size:clamp(.78rem,1.32cqw,1rem);font-weight:400;line-height:1.35;letter-spacing:-.01em;color:var(--text-muted);transition:transform .5s var(--vs-ease),color .32s}
 .vs-stop[aria-pressed="true"] .vs-name{color:var(--text);font-weight:500;transform:translate(-6px,-50%)}
 .vs-stop:hover .vs-name{color:var(--text)}
@@ -664,7 +710,7 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .vs-nav{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--lg-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl),var(--lg-shadow-1);color:var(--text);cursor:pointer;transition:background .25s,transform .25s}
 .vs-nav:hover{background:var(--pill-active);transform:translateY(-1px)}
 .vs-nav .ic{width:17px;height:17px}
-.vs-badge{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 12px;border-radius:var(--radius-pill);background:#0D1B2A;color:#E0E1DD;font-size:var(--fs-xs);font-weight:500;white-space:nowrap}
+.vs-badge{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:6px 12px;border-radius:var(--radius-pill);background:#1B263B;color:#E0E1DD;font-size:var(--fs-xs);font-weight:500;white-space:nowrap}
 .vs-badge[hidden]{display:none}
 .vs-badge .ic{width:12px;height:12px;fill:currentColor;stroke:none}
 .js .vs-panels{display:grid}
@@ -677,6 +723,7 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .vs-panel ul{list-style:none;display:grid;gap:10px;margin:22px 0 28px}
 .vs-panel li{display:flex;gap:10px;align-items:flex-start;font-size:var(--fs-md);color:var(--text)}
 .vs-panel li .ic{width:16px;height:16px;margin-top:2px;color:var(--primary);stroke-width:2}
+.vs-panel .vs-action{display:flex;width:fit-content;min-width:min(100%,264px);margin-inline:auto}
 @container (max-width:860px){
   .vs-head,.vs-main{grid-template-columns:minmax(0,1fr);gap:22px}
   .vs-head{margin-bottom:12px}
@@ -684,6 +731,7 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
   .vs-why h3{margin-bottom:6px}
   .vs-why p{text-wrap:balance}
   .vs-wheel{width:min(98cqw,390px);--size:44px}
+  .vs-stop[data-hot]::after{width:17px;height:17px;right:-7px;top:-7px;font-size:9px}
   .vs-name{right:calc(100% + 10px);font-size:clamp(.7rem,3.9cqw,.82rem)}
   .vs-right{width:100%;max-width:560px;justify-self:center}
   .vs-index{margin-right:4px}
@@ -1117,11 +1165,10 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 /* Pílula do header em telas médias: links um pouco mais juntos para tudo caber em uma linha */
 @media (min-width:1101px) and (max-width:1240px){
   .menu>a:not(.btn),.menu-eco-btn{padding:9px 10px}
-  .nav-sep{margin:0 6px 0 12px}
 }
 @media (max-width:1100px){
   .hamb{display:inline-flex}
-  .nav-sep,.nav-cta{display:none}
+  .nav-cta{display:none}
   .menu .btn-sm{display:inline-flex}
   /* Menu mobile (LiquidGlass v2): painel de vidro que desce logo abaixo da pílula */
   .menu{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;max-height:calc(100dvh - var(--hdr) - 24px);overflow:auto;overscroll-behavior:contain;
@@ -1129,7 +1176,8 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
     -webkit-backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat))}
   .menu.open{display:flex;animation:menuIn .32s var(--lg-ease)}
   .logo{order:-2;margin-right:auto}
-  .theme-tg{order:-1;margin:0}
+  .nav-acts{order:-1}
+  .theme-tg{margin:0}
   .hamb{margin-left:0}
   .menu a:not(.btn){padding:13px 14px;border-radius:14px;font-size:.95rem}
   .menu .btn,.menu .btn-sm{margin:8px 0 0;padding:14px 18px;font-size:var(--fs-md)}
@@ -1152,7 +1200,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 @media (max-width:980px){
   :root{--nav:54px;--hdr:62px;--hdr-gap:8px;--sheet:22px}
   .hdr .nav{width:calc(100% - 20px);padding:0 7px 0 16px}
-  .hdr .logo-img{height:32px}
+  .hdr .logo-img{height:30px}
   .hero{padding:calc(var(--hdr) + 36px) 0 calc(var(--sheet) + 28px)}
   .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "sim" "extra";row-gap:32px}
   .hero-copy{padding-top:0}
@@ -1161,7 +1209,9 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
   .partners-cap{margin-top:52px}
   .sec{border-radius:22px 22px 0 0}
   .ftr{border-radius:22px 22px 0 0}
-  .about{grid-template-columns:minmax(0,1fr);gap:56px}
+  .about{grid-template-columns:minmax(0,1fr);gap:40px}
+  .about-head{margin-bottom:36px}
+  #quem-somos{padding-top:64px}
   .alav-grid{grid-template-columns:minmax(0,1fr);gap:32px}
   .mbar{display:flex}
   .wa-float.lift{bottom:88px}
@@ -1259,7 +1309,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 @media (max-width:400px){
   .nav{gap:6px}
   .hdr .nav{padding:0 7px 0 14px}
-  .hdr .logo-img{height:28px}
+  .hdr .logo-img{height:27px}
   .hamb{width:38px;height:38px;flex:0 0 auto}
   .theme-tg{height:34px}
   .theme-tg .ic,.tg-knob{width:28px;height:26px}
@@ -1420,6 +1470,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8a.8.8 0 0 1 .8-.8H15z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.8 2.8 0 0 1 5.5 0V17"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
   <symbol id="i-wa" viewBox="0 0 32 32"><path d="M16.04 3C9.0 3 3.3 8.7 3.3 15.7c0 2.25.6 4.45 1.72 6.38L3.2 28.8l6.9-1.8a12.7 12.7 0 0 0 5.94 1.5h.01c7.03 0 12.74-5.7 12.74-12.73 0-3.4-1.32-6.6-3.73-9A12.66 12.66 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.39-1.48l-.39-.23-4.1 1.07 1.1-4-.25-.41a10.55 10.55 0 0 1-1.62-5.6c0-5.84 4.75-10.6 10.6-10.6 2.83 0 5.49 1.1 7.49 3.11a10.52 10.52 0 0 1 3.1 7.5c0 5.85-4.75 10.6-10.53 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.19.21-.37.24-.69.08-.32-.16-1.34-.5-2.56-1.58a9.58 9.58 0 0 1-1.77-2.2c-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.71-.98-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.64 0 1.56 1.14 3.07 1.3 3.28.16.21 2.24 3.42 5.43 4.8.76.33 1.35.52 1.81.67.76.24 1.45.2 2 .12.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.38.19-1.51-.08-.13-.29-.21-.61-.37z"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
   <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8z"/></symbol>
@@ -1437,7 +1488,6 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
     <a class="logo" href="#topo" aria-label="Vero Consórcios, voltar ao início">
       <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="158" height="44" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="158" height="44" decoding="async">
     </a>
-    <span class="nav-sep" aria-hidden="true"></span>
     <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg class="ic"><use href="#i-menu"/></svg></button>
     <nav class="menu" id="menu" aria-label="Navegação principal">
       <a href="#quem-somos">Quem Somos</a>
@@ -1460,8 +1510,11 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
       <a href="https://veroconsorciosbr.com.br/blog/" target="_blank" rel="noopener" data-blog-link aria-label="Blog (abre em nova guia)">Blog</a>
       <a class="btn btn-primary btn-sm" href="#simulador" data-goto-sim>Simular agora</a>
     </nav>
-    <button type="button" class="theme-tg" id="themeTg" aria-label="Ativar modo claro" title="Modo claro"><span class="tg-knob" aria-hidden="true"></span><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
-    <a class="btn btn-primary btn-sm nav-cta" href="#simulador" data-goto-sim>Simular agora</a>
+    <!-- à direita: modo claro/escuro e "Simular agora" (no celular, só o seletor de tema, ao lado do menu) -->
+    <div class="nav-acts">
+      <button type="button" class="theme-tg" id="themeTg" aria-label="Ativar modo claro" title="Modo claro"><span class="tg-knob" aria-hidden="true"></span><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="#simulador" data-goto-sim>Simular agora</a>
+    </div>
   </div>
 </header>
 
@@ -1637,6 +1690,11 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
      ============================================================ -->
 <section class="sec theme-light" id="quem-somos" style="--gx:10%;--gy:0%;--gx2:100%;--gy2:100%">
   <div class="wrap">
+    <!-- rótulo e título centralizados no topo do bloco; abaixo, cartão (esquerda) e texto (direita) com a mesma altura -->
+    <div class="about-head reveal">
+      <span class="label">Quem Somos</span>
+      <h2 class="h2">Especialistas em transformar crédito em <em>patrimônio</em>.</h2>
+    </div>
     <div class="about">
       <!-- CARTÃO "CONHEÇA A VERO": fundador → espaço → ecossistema, trocando sozinho a cada 6 s.
            Clique na aba ativa para pausar ou retomar. Para incluir outra marca no ecossistema,
@@ -1668,9 +1726,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
         </div>
       </div>
 
-      <div class="reveal" data-rv="right">
-        <span class="label">Quem Somos</span>
-        <h2 class="h2">Especialistas em transformar crédito em <em>patrimônio</em>.</h2>
+      <div class="about-copy reveal" data-rv="right">
         <p class="lead">Somos uma consultoria especializada em consórcio que une planejamento, estratégia e acompanhamento próximo. Em <b>5 anos</b>, ajudamos <b>83 clientes</b> a conquistar imóveis, veículos e investimentos sem pagar juros e sem descapitalizar.</p>
         <p class="lead" style="margin-top:12px">Trabalhamos com administradoras sólidas, autorizadas e fiscalizadas pelo Banco Central, para que cada carta de crédito cumpra uma função clara no seu plano.</p>
         <ul class="values" data-stagger="120">
@@ -1721,24 +1777,24 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
          preso enquanto a rolagem percorre as etapas 1 → 4 (JS: metodologia()). -->
     <div class="vm-head" data-stagger="120">
       <div class="vm-title reveal">
-        <span class="label">Como Funciona · Nossa Metodologia</span>
+        <span class="label">Nossa Metodologia</span>
         <h2 class="h2">4 passos para conquistar com <em>estratégia</em>, não com sorte.</h2>
       </div>
       <div class="vm-intro reveal">
         <p class="lead">Um método claro que dá direção a cada decisão, do primeiro contato até o bem nas suas mãos.</p>
-        <a class="btn btn-primary" href="#simulador" data-goto-sim>Montar meu plano <svg class="ic ic-arrow"><use href="#i-arrow"/></svg></a>
-        <p class="vm-note">Simulação gratuita e sem compromisso.</p>
+        <a class="btn btn-primary vm-cta" href="#simulador" data-goto-sim>Montar meu plano <span class="vm-cta-ic" aria-hidden="true"><svg class="ic ic-arrow"><use href="#i-arrow"/></svg></span></a>
       </div>
     </div>
     <div class="vm-track">
       <div class="vm-stage">
         <div class="vm-row" data-stagger="450">
           <article class="vm-card card reveal" data-open="true">
+            <span class="vm-photo" aria-hidden="true"><img src="assets/img/metodologia/objetivo.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
             <span class="vm-num" aria-hidden="true">01.</span>
             <svg class="vm-wave" aria-hidden="true" viewBox="0 0 480 190" preserveAspectRatio="none"></svg>
             <div class="vm-body">
               <span class="gi"><svg class="ic"><use href="#i-target"/></svg></span>
-              <h3><button type="button" aria-expanded="true" aria-controls="vmInfo1"><span class="sr-only">Passo 1: </span>Mapeamos o objetivo</button></h3>
+              <h3><button type="button" aria-expanded="true" aria-controls="vmInfo1"><span class="sr-only">Passo 1: </span>Mapeamos o Objetivo</button></h3>
               <div class="vm-info" id="vmInfo1" aria-hidden="false">
                 <p>Entendemos o que você quer conquistar, seu momento financeiro, prazo e perfil. É aqui que o plano nasce.</p>
                 <ul><li class="tag">Objetivo</li><li class="tag">Perfil</li><li class="tag">Prazo</li></ul>
@@ -1746,11 +1802,12 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
             </div>
           </article>
           <article class="vm-card card reveal" data-open="false">
+            <span class="vm-photo" aria-hidden="true"><img src="assets/img/metodologia/credito.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
             <span class="vm-num" aria-hidden="true">02.</span>
             <svg class="vm-wave" aria-hidden="true" viewBox="0 0 480 190" preserveAspectRatio="none"></svg>
             <div class="vm-body">
               <span class="gi"><svg class="ic"><use href="#i-layers"/></svg></span>
-              <h3><button type="button" aria-expanded="false" aria-controls="vmInfo2"><span class="sr-only">Passo 2: </span>Estruturamos o crédito</button></h3>
+              <h3><button type="button" aria-expanded="false" aria-controls="vmInfo2"><span class="sr-only">Passo 2: </span>Estruturamos o Crédito</button></h3>
               <div class="vm-info" id="vmInfo2" aria-hidden="true">
                 <p>Definimos o valor da carta, o prazo, a parcela que cabe no seu orçamento e o grupo mais aderente ao seu objetivo.</p>
                 <ul><li class="tag">Carta</li><li class="tag">Parcela</li><li class="tag">Grupo</li></ul>
@@ -1758,6 +1815,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
             </div>
           </article>
           <article class="vm-card card reveal" data-open="false">
+            <span class="vm-photo" aria-hidden="true"><img src="assets/img/metodologia/estrategia.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
             <span class="vm-num" aria-hidden="true">03.</span>
             <svg class="vm-wave" aria-hidden="true" viewBox="0 0 480 190" preserveAspectRatio="none"></svg>
             <div class="vm-body">
@@ -1770,6 +1828,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
             </div>
           </article>
           <article class="vm-card card reveal" data-open="false">
+            <span class="vm-photo" aria-hidden="true"><img src="assets/img/metodologia/acompanhamento.webp" alt="" width="800" height="1000" loading="lazy" decoding="async"></span>
             <span class="vm-num" aria-hidden="true">04.</span>
             <svg class="vm-wave" aria-hidden="true" viewBox="0 0 480 190" preserveAspectRatio="none"></svg>
             <div class="vm-body">
@@ -1828,10 +1887,10 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
             </svg>
             <div class="vs-marker" aria-hidden="true"></div>
             <div class="vs-rotor">
-            <div class="vs-spoke" style="--angle:-69deg"><button type="button" class="vs-stop" aria-controls="vsP0" aria-pressed="true" aria-label="Aquisição"><span class="vs-name" aria-hidden="true">Aquisição</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span></button></div>
-            <div class="vs-spoke" style="--angle:-23deg"><button type="button" class="vs-stop" aria-controls="vsP1" aria-pressed="false" aria-label="Alavancagem Patrimonial"><span class="vs-name" aria-hidden="true">Alavancagem<br>Patrimonial</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span></button></div>
-            <div class="vs-spoke" style="--angle:23deg"><button type="button" class="vs-stop" data-hot aria-controls="vsP2" aria-pressed="false" aria-label="Alavancagem Financeira (mais procurada)"><span class="vs-name" aria-hidden="true">Alavancagem<br>Financeira</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span></button></div>
-            <div class="vs-spoke" style="--angle:69deg"><button type="button" class="vs-stop" aria-controls="vsP3" aria-pressed="false" aria-label="Investimento"><span class="vs-name" aria-hidden="true">Investimento</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></span></button></div>
+            <div class="vs-spoke" style="--angle:-69deg"><button type="button" class="vs-stop" aria-controls="vsP0" aria-pressed="true" aria-label="Aquisição"><span class="vs-name" aria-hidden="true">Aquisição</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="180" height="145" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="180" height="141" loading="lazy" decoding="async"></span></button></div>
+            <div class="vs-spoke" style="--angle:-23deg"><button type="button" class="vs-stop" aria-controls="vsP1" aria-pressed="false" aria-label="Alavancagem Patrimonial"><span class="vs-name" aria-hidden="true">Alavancagem<br>Patrimonial</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="180" height="145" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="180" height="141" loading="lazy" decoding="async"></span></button></div>
+            <div class="vs-spoke" style="--angle:23deg"><button type="button" class="vs-stop" data-hot aria-controls="vsP2" aria-pressed="false" aria-label="Alavancagem Financeira (mais procurada)"><span class="vs-name" aria-hidden="true">Alavancagem<br>Financeira</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="180" height="145" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="180" height="141" loading="lazy" decoding="async"></span></button></div>
+            <div class="vs-spoke" style="--angle:69deg"><button type="button" class="vs-stop" aria-controls="vsP3" aria-pressed="false" aria-label="Investimento"><span class="vs-name" aria-hidden="true">Investimento</span><span class="vs-v" aria-hidden="true"><img src="assets/img/logo/simbolo-claro.webp" alt="" width="180" height="145" loading="lazy" decoding="async"><img class="on" src="assets/img/logo/simbolo-escuro.webp" alt="" width="180" height="141" loading="lazy" decoding="async"></span></button></div>
             </div>
           </div>
           <p class="vs-hint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 7v4"/></svg>Role, arraste ou toque nos ícones</p>
@@ -2312,6 +2371,7 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
           <a href="https://www.instagram.com/veroconsorcios/" aria-label="Instagram @veroconsorcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-instagram"/></svg></a>
           <a href="https://www.facebook.com/profile.php?id=61595209915390" aria-label="Facebook Vero Consórcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-facebook"/></svg></a>
           <a href="https://www.linkedin.com/company/veroconsorcios" aria-label="LinkedIn Vero Consórcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-linkedin"/></svg></a>
+          <a href="https://www.youtube.com/@veroconsorcios" aria-label="YouTube @veroconsorcios" target="_blank" rel="noopener"><svg class="ic"><use href="#i-youtube"/></svg></a>
         </div>
         <a class="handle" href="https://www.instagram.com/veroconsorcios/" target="_blank" rel="noopener">@veroconsorcios</a>
       </div>
