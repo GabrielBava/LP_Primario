@@ -26,6 +26,8 @@ assets/img/adm/               logos das administradoras (Névoa, fundo transpare
 tools/converter-logo.py       converte novos logos para o padrão da faixa
 tools/gerar-html-completo.py  gera os três arquivos únicos da pasta dist/ (minificados)
 tools/minificar.mjs           minificação usada pelo gerador (instale com: cd tools && npm install)
+tools/vero-lp/vero-rastreio.js rastreio e envio ao CRM (cópia do public/lp/vero-rastreio.js do repositório do CRM)
+tools/vero-lp/lp-pela-pasta.js identifica a LP pela pasta em que ela foi publicada
 tools/importar-contempladas.py importa a planilha de cartas contempladas do parceiro
 ```
 
@@ -146,10 +148,23 @@ Coloque os arquivos licenciados em `assets/fonts/Famels-Regular.woff2` e `assets
 
 ## HTML completo (arquivo único)
 
-O `dist/lp-consorcios.html` (consórcios) e o `dist/lp-planejamento.html` (planejamento) têm tudo dentro deles: CSS, JavaScript, ícones e imagens. No arquivo único de consórcios, o menu Ecossistema abre o `lp-planejamento.html`, então publique os dois na mesma pasta. Funciona sozinho, sem a pasta `assets/`, e serve para enviar, publicar em qualquer hospedagem ou colar em construtores de página que aceitam HTML.
+O `dist/lp-consorcios.html` (consórcios), o `dist/lp-planejamento.html` (planejamento) e o `dist/lp-troca-facil.html` (Troca Fácil) têm tudo dentro deles: CSS, JavaScript, ícones e imagens. Funcionam sozinhos, sem a pasta `assets/`, e saem **já ligados ao CRM** (veja "Leads no CRM"). Os links entre as LPs apontam para os endereços finais: o menu Ecossistema abre `https://veroconsorciosbr.com.br/planejamento/` e o logo da Troca Fácil leva a `https://veroconsorciosbr.com.br/`.
+
+**Onde publicar (HostGator).** Cada LP é uma pasta com um arquivo `index.html` dentro; o nome da pasta vira o endereço (minúsculas, sem acento, sem espaço, com hífen):
+
+```
+public_html/                         → veroconsorciosbr.com.br (páginas principais)
+  index.html                         ← dist/lp-consorcios.html
+  planejamento/index.html            ← dist/lp-planejamento.html
+  seguros/index.html
+lp.veroconsorciosbr.com.br/          → lp.veroconsorciosbr.com.br (LPs de campanha e de afiliados)
+  troca-facil/index.html             ← dist/lp-troca-facil.html
+  compra-carta-contemplada/index.html
+  afiliados/nome-do-afiliado/index.html
+```
 
 - **Precisa de internet:** só as fontes Poppins e Manrope, que vêm do Google Fonts.
-- **Atualização:** sempre que uma das páginas mudar, rode `python3 tools/gerar-html-completo.py` para gerar os dois arquivos de novo.
+- **Atualização:** sempre que uma das páginas mudar, rode `python3 tools/gerar-html-completo.py` para gerar os arquivos de novo.
 - **Minificados:** os arquivos da pasta `dist/` saem compactados, sem comentários e com o JavaScript embaralhado, o que dificulta ler e reaproveitar o código publicado. Na primeira vez, instale o minificador com `cd tools && npm install` (precisa do Node.js). Sem ele, os arquivos saem normais, sem minificar. Publique sempre os arquivos da pasta `dist/`, e não o `index.html` de trabalho.
 - **Vídeo do Trabalhe Conosco:** `assets/video/time-vero.mp4` também é embutido no arquivo único (~0,5 MB). Para trocar, mantenha o nome e reduza o arquivo com: `ffmpeg -i original.mp4 -an -vf "scale=576:-2" -r 24 -c:v libx264 -crf 30 -preset slow -movflags +faststart time-vero.mp4`; atualize também a capa `assets/img/time-vero.webp`.
 - **Vídeo da LP de planejamento:** é embutido no arquivo único (o atual tem ~0,9 MB). Um vídeo novo acima de 8 MB não é embutido: publique `assets/video/familia.mp4` junto com o arquivo. Para reduzir um vídeo: `ffmpeg -i original.mp4 -an -vf "scale=1280:-2" -c:v libx264 -crf 30 -preset slow -movflags +faststart familia.mp4`.
@@ -158,7 +173,7 @@ O `dist/lp-consorcios.html` (consórcios) e o `dist/lp-planejamento.html` (plane
 
 | # | Seção | Conteúdo |
 |---|-------|----------|
-| 0 | **Cabeçalho** | Pílula de vidro flutuante com o menu: Quem Somos, Soluções, Contempladas, Ecossistema, Trabalhe Conosco e Blog. "Contempladas" leva à tabela de cartas contempladas, na mesma página. "Trabalhe Conosco" desce até o formulário de currículo, no fim da página. "Blog" abre o blog em nova guia (endereço em `CONFIG.blogUrl`) e dispara o evento `blog_clique`. "Como Funciona" saiu do menu, mas a seção e o botão "Como funciona" do banner continuam. No computador, o logo fica à esquerda, o menu no centro e, à direita, o botão de modo claro/escuro e o "Simular agora" (o WhatsApp saiu do cabeçalho). O "Simular agora" é claro no modo escuro e escuro no modo claro. **Ecossistema:** ao passar o mouse (ou tocar), abre um painel compacto com "Conheça também" e o logo da Vero Planejamento, na versão do modo atual; o clique abre a LP de planejamento em nova guia e dispara o evento `ecossistema_clique`. No celular, o logo aparece direto no menu. O link fica em `href="planejamento/index.html"`: quando a LP tiver domínio próprio, troque pelo endereço final. |
+| 0 | **Cabeçalho** | Pílula de vidro flutuante com o menu: Quem Somos, Soluções, Contempladas, Ecossistema, Trabalhe Conosco e Blog. "Contempladas" leva à tabela de cartas contempladas, na mesma página. "Trabalhe Conosco" desce até o formulário de currículo, no fim da página. "Blog" abre o blog em nova guia (endereço em `CONFIG.blogUrl`) e dispara o evento `blog_clique`. "Como Funciona" saiu do menu, mas a seção e o botão "Como funciona" do banner continuam. No computador, o logo fica à esquerda, o menu no centro e, à direita, o botão de modo claro/escuro e o "Simular agora" (o WhatsApp saiu do cabeçalho). O "Simular agora" é claro no modo escuro e escuro no modo claro. **Ecossistema:** ao passar o mouse (ou tocar), abre um painel compacto com "Conheça também" e o logo da Vero Planejamento, na versão do modo atual; o clique abre a LP de planejamento em nova guia e dispara o evento `ecossistema_clique`. No celular, o logo aparece direto no menu. O link fica em `href="planejamento/index.html"`; no arquivo único, o gerador troca pelo endereço final `https://veroconsorciosbr.com.br/planejamento/`. |
 | 1 | **Banner + Simulador** | Frase de impacto: "Conquiste seu patrimônio com estratégia e sem pagar juros." Acima, o slogan "ESTRATÉGIAS PARA CONSTRUIR PATRIMÔNIO" em caixa alta (também no título da página). Simulador no lado direito, em 2 etapas, com o cartão ajustando a altura a cada etapa. **Etapa 1:** para que é o crédito (Imóvel / Veículo / Investimento), simular pelo valor do crédito (R$ 0 a R$ 4 mi) ou da parcela (R$ 300 a R$ 20.000), com slider e valores sugeridos. Não mostra estimativa. **Etapa 2:** exclusiva para os dados do lead (nome, e-mail, celular, preferência de contato e melhor horário), com aceite da Política de Privacidade e das notificações. **Retorno:** apenas uma mensagem de que um especialista vai entrar em contato pelo canal e no período escolhidos. Nenhum valor aparece na tela; o CRM recebe a escolha do cliente e a estimativa. Os indicadores (R$ 20 mi+, 83 clientes, 5 anos) saíram do banner para não repetir o Quem Somos. |
 | 2 | **Quem somos** | No topo, centralizados, o rótulo "Quem Somos" e o título. Abaixo, à esquerda, o cartão animado "Conheça a Vero" (Fundador, Espaço e Ecossistema; ver Animações em sequência), com a mesma altura do texto; à direita, o texto institucional de sempre e os diferenciais. Mais abaixo, os indicadores: R$ 20 mi+, 83 clientes, 5 anos e Regulamentação, com os logos do BACEN e da ABAC. Logo abaixo, o painel de **Cartas Contempladas** (ver seção própria). |
 | 3 | **Como funciona** | Metodologia em 4 passos, em cards que se expandem: mapear o objetivo, estruturar o crédito, estratégia e acompanhamento. Cada card tem uma foto de fundo. Ao lado do título, o botão "Montar meu plano", em destaque. Com rolagem, o bloco percorre as 4 etapas antes de seguir (ver Animações em sequência). |
@@ -274,7 +289,7 @@ Ficam no objeto `CONFIG`, no início do `<script>`, perto do fim do `index.html`
 
 ```js
 whatsapp: '5551989121113',   // WhatsApp comercial (51) 98912-1113: DDI + DDD + número
-leadEndpoint: 'https://...', // webhook do CRM (POST JSON). Vazio = só eventos
+leadEndpoint: '',            // vazio aqui: o gerador liga ao CRM nos arquivos do dist/ (veja "Leads no CRM")
 blogUrl: 'https://veroconsorciosbr.com.br/blog/', // endereço do blog (item "Blog" do menu)
 trabalheConosco: { endpoint: '', email: 'contato@veroconsorciosbr.com.br', maxMB: 5 }, // currículos
 categorias: { imovel: { prazo, taxaAdm, fundoReserva, reducao, ... }, ... }
@@ -283,9 +298,20 @@ categorias: { imovel: { prazo, taxaAdm, fundoReserva, reducao, ... }, ... }
 - **Cálculo do resultado:** a parcela é `crédito × (1 + taxaAdm + fundoReserva) ÷ prazo`. Ajuste `prazo`, `taxaAdm` e `fundoReserva` conforme a tabela da administradora.
 - **Valores sugeridos:** as listas `chipsCredito` e `chipsParcela` definem as sugestões de cada categoria.
 
+## Leads no CRM (todas as LPs)
+
+Todo arquivo da pasta `dist/` sai ligado ao CRM (`https://crm.veroconsorciosbr.com.br/api/publico/lp/leads`), sem configurar nada na hospedagem. O gerador embute no `<head>` o bloco `vero-lp` (o mesmo formato do `scripts/preparar-lp.js` do CRM) e troca o `leadEndpoint` vazio da LP pelo endereço do CRM.
+
+- **A LP se identifica pela pasta.** O lead chega ao CRM com o identificador da página de onde veio: `veroconsorciosbr.com.br/planejamento/` → `planejamento`; `lp.veroconsorciosbr.com.br/troca-facil/` → `troca-facil`; `lp.veroconsorciosbr.com.br/afiliados/joao-silva/` → `afiliados-joao-silva`. Na raiz do site, vale o identificador padrão da LP (`consorcios`). O mesmo arquivo pode ser publicado em várias pastas (ex.: uma por afiliado), e cada uma chega ao CRM separada. No CRM, o lead entra com origem LP, a LP, o formulário, a área, a página, as UTMs, o primeiro e o último toque e os identificadores de clique (gclid, fbclid…), e a roleta distribui.
+- **Nome amigável no CRM:** em Ferramentas › LPs e rastreio, cadastre o identificador (ex.: `afiliados-joao-silva`) com nome e área. Sem cadastro, o lead chega como "LP Afiliados joao silva", com a área da LP.
+- **Identificador e área de cada LP:** tabela `LPS` do `tools/gerar-html-completo.py` (consórcios → `consorcios`/`consorcio`; planejamento → `planejamento`/`planejamento`; Troca Fácil → `troca-facil`/`consorcio`). Uma LP nova entra nessa tabela, e o gerador recusa uma LP sem `leadEndpoint`, para nenhuma sair desligada do CRM.
+- **Sites autorizados no CRM:** o CRM grava o lead de qualquer endereço, mas só libera a resposta ao navegador para os sites da lista `LP_ALLOWED_ORIGINS` (variável do CRM na Vercel). Inclua `https://lp.veroconsorciosbr.com.br` na lista, junto com `https://veroconsorciosbr.com.br` e `https://www.veroconsorciosbr.com.br`.
+- **Testes:** abrir o arquivo do `dist/` no computador e enviar o formulário cria um lead de verdade no CRM. Use dados de teste e apague o cadastro depois.
+- **Rastreio:** o `tools/vero-lp/vero-rastreio.js` é cópia do `public/lp/vero-rastreio.js` do repositório do CRM. Quando o CRM mudar esse arquivo, copie de novo e gere os arquivos.
+
 ## Integração com CRM e anúncios
 
-**Envio para o CRM.** Os dois formulários enviam o lead por `POST` (JSON) para `CONFIG.leadEndpoint`. Se o CRM demorar mais de 4 segundos, a confirmação aparece mesmo assim.
+**Formato do envio.** Os formulários enviam o lead por `POST` (JSON, como texto simples para o navegador não fazer a pré-checagem) para `CONFIG.leadEndpoint`. Se o CRM demorar mais de 4 segundos, a confirmação aparece mesmo assim.
 
 Campos do **simulador** (etapa 2):
 - `nome`, `email`, `celular`, `preferencia_contato`, `melhor_horario`
@@ -320,7 +346,8 @@ Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generat
 
 ## O que falta preencher
 - [x] WhatsApp comercial: (51) 98912-1113 (botão flutuante, Dúvidas e rodapé)
-- [ ] Endereço do CRM (`CONFIG.leadEndpoint`)
+- [x] Envio dos leads ao CRM (gerador, em todos os arquivos do `dist/`)
+- [ ] Incluir `https://lp.veroconsorciosbr.com.br` em `LP_ALLOWED_ORIGINS` no CRM (Vercel)
 - [x] Estoque de cartas contempladas do parceiro (planilha de 07/11/2026)
 - [ ] Atualizar o estoque de contempladas sempre que o parceiro enviar a planilha nova (`tools/importar-contempladas.py`)
 - [x] Logos das 11 administradoras parceiras
@@ -384,8 +411,8 @@ planejamento/assets/video/familia-poster.webp   quadro de capa, mostrado enquant
 **O que falta na LP de planejamento**
 - [x] Vídeo de fundo da família
 - [ ] E-mail de contato (`contato@veroplanejamento.com.br` está provisório) e redes sociais
-- [ ] Endereço do CRM (`CONFIG.leadEndpoint`)
-- [ ] Domínio da LP, para atualizar o link do menu Ecossistema na LP de consórcios
+- [x] Envio dos leads ao CRM (gerador)
+- [x] Endereço da LP (`veroconsorciosbr.com.br/planejamento/`), usado no menu Ecossistema da LP de consórcios
 - [ ] Trocar os depoimentos de exemplo por relatos reais e autorizados
 - [ ] Fotos de outros planejadores, se houver
 
@@ -395,7 +422,7 @@ Página separada (`troca-facil/index.html`) para anúncios de consórcio de veí
 
 | # | Seção | Conteúdo |
 |---|-------|----------|
-| 0 | **Cabeçalho** | Logo (leva à LP principal da Vero Consórcios: `../index.html`, ou `lp-consorcios.html` no arquivo único), WhatsApp e botão "Simular agora", que leva direto ao formulário. |
+| 0 | **Cabeçalho** | Logo (leva à LP principal da Vero Consórcios: `../index.html`, ou `https://veroconsorciosbr.com.br/` no arquivo único), WhatsApp e botão "Simular agora", que leva direto ao formulário. |
 | 1 | **Topo** | Foto de banner no alto (família no carro novo), que esmaece no fundo escuro; o texto e a simulação começam sobre a parte que esmaece, sem cobrir os rostos. No celular, tudo centralizado: "Troca Fácil · Consórcio de Veículos", "Troque de carro sem juros e sem entrada.", a subheadline, os três itens com ícone (avaliação pela FIPE, estratégia de lance, carro novo ou seminovo) e o botão "Simular troca", que leva ao formulário logo abaixo. No computador, o formulário fica à direita. |
 | 1b | **Planos por modelo** | Carrossel de modelos Volkswagen (Tera, Polo, Virtus, Saveiro, T-Cross, Nivus, Taos, Tiguan, ID.4 e Amarok) com foto, **valor na Tabela FIPE 0 km** e a **parcela inicial por mês**, os dois em destaque. Ao chegar no cartão, o carro "vira": a foto de lado dá lugar à de frente (no computador, ao passar o mouse). Desliza com o dedo, com as setas, com o teclado ou arrastando com o mouse; os pontos mostram a posição. "Simular este carro" leva o crédito, que não aparece no cartão, para a simulação. |
 | 2 | **Como Funciona** | Linha do tempo que acompanha a rolagem: a linha se preenche, um carrinho desce por ela e cada etapa acende ao passar pelo meio da tela (Avaliação do Carro, Oferta de Lance, Validação da Contemplação, Faturamento do Bem). |
@@ -476,10 +503,10 @@ O CET do financiamento fica em torno de 28% a.a. No consórcio, a taxa aparece c
 
 **Eventos (dataLayer).** `troca_iniciada`, `fipe_consultada`, `fipe_erro`, `troca_etapa1`, `lead_troca` (conversão), `proposta_whatsapp` (clique em "Quero receber minha proposta"), `plano_simular` (clique em "Simular este carro", com o modelo e o crédito), `comparativo_valor` e `whatsapp_clique`. O lead também dispara `fbq('track', 'Lead')` com o valor do novo veículo, para otimizar as campanhas do Meta. Cole o Meta Pixel no `<head>` da página.
 
-**Campanhas no Instagram.** Use links com UTM, por exemplo `.../lp-troca-facil.html?utm_source=instagram&utm_medium=paid&utm_campaign=troca-facil`. No celular há uma barra fixa "Simular troca" ao rolar.
+**Campanhas no Instagram.** Use links com UTM, por exemplo `https://lp.veroconsorciosbr.com.br/troca-facil/?utm_source=instagram&utm_medium=paid&utm_campaign=troca-facil`. No celular há uma barra fixa "Simular troca" ao rolar.
 
 **O que falta na LP Troca Fácil**
-- [ ] Endereço do CRM (`CONFIG.leadEndpoint`): sem ele o robô do WhatsApp não encontra a simulação pelo código
+- [x] Envio dos leads ao CRM (gerador): o robô do WhatsApp encontra a simulação pelo código
 - [ ] Robô do WhatsApp: reconhecer a frase com "LP Troca Fácil" e o código `TF-XXXXXX` e responder com a proposta
 - [ ] Meta Pixel e Google Tag Manager no `<head>`
 - [ ] Imagem de compartilhamento (`og:image`) para quando o link for enviado no WhatsApp ou no Direct
