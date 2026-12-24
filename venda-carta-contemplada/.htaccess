@@ -1,5 +1,8 @@
-# Vero Consórcios · LP de venda de carta contemplada (HostGator / Apache)
-# Publique este arquivo na mesma pasta do index.html: lp.veroconsorciosbr.com.br/venda-carta-contemplada/
+# Vero Consórcios · LP de venda de carta (HostGator / Apache)
+# Publicação: dist/venda-carta.html na raiz do lp.veroconsorciosbr.com.br → lp.veroconsorciosbr.com.br/venda-carta.html
+# Envie este arquivo para a mesma pasta da venda-carta.html (a raiz do lp.). Se a pasta já tiver um .htaccess,
+# não substitua: copie este conteúdo para o fim do arquivo que já existe.
+# O redirecionamento e os cabeçalhos valem só para a venda-carta.html: as outras LPs da pasta continuam como estão.
 # Os dados da carta e o extrato não ficam nesta hospedagem: a página envia direto ao CRM
 # (crm.veroconsorciosbr.com.br), que confere tudo de novo (campos, formato, tamanho e conteúdo do arquivo,
 # origem do site e limite de envios).
@@ -10,25 +13,27 @@ Options -Indexes
 # Acentos certos mesmo se o servidor não informar a codificação
 AddDefaultCharset UTF-8
 
-# Cabeçalhos de segurança
+# Cabeçalhos de segurança da página de venda de carta
 <IfModule mod_headers.c>
-  Header always set X-Content-Type-Options "nosniff"
-  Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Content-Security-Policy "frame-ancestors 'self'"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
-  Header always set Strict-Transport-Security "max-age=31536000"
+  <Files "venda-carta.html">
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Content-Security-Policy "frame-ancestors 'self'"
+    Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+    Header always set Strict-Transport-Security "max-age=31536000"
+  </Files>
 </IfModule>
 
-# Só HTTPS
+# Só HTTPS na página de venda de carta
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+  RewriteRule ^venda-carta\.html$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
-# Leitor de PDF (assets/pdfjs/*.mjs): o navegador só carrega módulos servidos como JavaScript
+# Leitor de PDF (assets/pdfjs/*.mjs, se a pasta for publicada): o navegador só carrega módulos servidos como JavaScript
 <IfModule mod_mime.c>
   AddType text/javascript .mjs
 </IfModule>

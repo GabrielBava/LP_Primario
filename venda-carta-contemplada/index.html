@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Modo claro/escuro (o mesmo da LP principal): aplica a escolha salva antes da pintura (evita piscar) -->
+<script>try{if(localStorage.getItem('vero-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 
 <!-- ============================================================
      SEO / compartilhamento
      ============================================================ -->
-<title>Venda sua carta contemplada | Vero Consórcios</title>
+<title>Venda de Carta | Vero Consórcios</title>
 <meta name="description" content="Venda a sua carta de consórcio contemplada para a Vero Consórcios. Também avaliamos cartas em andamento e canceladas. Envie os dados e o extrato e receba a análise.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0D1B2A">
@@ -16,9 +18,9 @@
 <link rel="icon" type="image/png" href="assets/img/logo/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Venda sua carta contemplada | Vero Consórcios">
+<meta property="og:title" content="Venda de Carta | Vero Consórcios">
 <meta property="og:description" content="Envie os dados e o extrato da sua carta de consórcio e receba a análise de compra da Vero.">
-<!-- <meta property="og:image" content="https://lp.veroconsorciosbr.com.br/venda-carta-contemplada/og.jpg"> -->
+<!-- <meta property="og:image" content="https://lp.veroconsorciosbr.com.br/venda-carta-og.jpg"> -->
 
 <!-- ============================================================
      RASTREAMENTO — cole aqui o Meta Pixel (Instagram/Facebook) e o Google Tag Manager.
@@ -39,7 +41,7 @@
    "name": "Como funciona o envio da carta em 2 etapas?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Na primeira etapa, você informa a situação e a origem da carta, a administradora, o valor que deseja receber e, se tiver, anexa o extrato atualizado. Na segunda, preenche os seus dados de contato e aceita a Política de Privacidade. As duas etapas seguem juntas, em um único envio, com o extrato anexado."
+    "text": "Na primeira etapa, você informa a situação e a origem da carta e o valor que deseja receber e anexa o extrato atualizado. Na segunda, preenche os seus dados de contato e aceita a Política de Privacidade. As duas etapas seguem juntas, em um único envio, com o extrato anexado."
    }
   },
   {
@@ -47,15 +49,15 @@
    "name": "Qual extrato devo anexar e em qual formato?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "O extrato atualizado da cota, emitido pela administradora no aplicativo, no site ou pelo atendimento dela. Aceitamos PDF ou foto nítida (JPG, PNG ou WEBP) de até 3 MB. Quando o arquivo é um PDF, a página já lê os dados principais da cota, como grupo, cota e crédito, para adiantar a pré-análise."
+    "text": "O extrato atualizado da cota, emitido pela administradora no aplicativo, no site ou pelo atendimento dela. Aceitamos PDF ou foto nítida (JPG, PNG ou WEBP) de até 3 MB. Quando o arquivo é um PDF, a página lê o extrato na hora e confirma o grupo e a cota da carta, para adiantar a pré-análise."
    }
   },
   {
    "@type": "Question",
-   "name": "Não tenho o extrato agora. Posso enviar mesmo assim?",
+   "name": "Não tenho o extrato agora. O que eu faço?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Pode. O extrato é opcional no formulário, mas, sem ele, a carta segue para triagem manual e a análise leva mais tempo, porque os dados da cota precisam ser confirmados depois. Se preferir, toque em “Falar com um especialista no WhatsApp”, logo abaixo do formulário, e um especialista orienta você."
+    "text": "O extrato é obrigatório para enviar a carta: é com ele que a Vero confirma a administradora, o grupo, a cota e o saldo. Peça a versão atualizada à administradora, pelo aplicativo, pelo site ou pelo atendimento dela. Se precisar de ajuda, toque em “Falar com um especialista no WhatsApp”, logo abaixo do formulário, e um especialista orienta você."
    }
   },
   {
@@ -103,7 +105,7 @@
    "name": "Quando recebo o retorno da análise?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Depois da triagem da carta. Com o extrato, a pré-análise é mais rápida; sem ele, a análise é manual e pode levar mais tempo. O retorno vem pelo canal e no horário que você escolher, dizendo se a Vero compra ou não a sua carta."
+    "text": "Depois da triagem da carta, feita a partir dos dados e do extrato. O retorno vem pelo canal e no horário que você escolher, dizendo se a Vero compra ou não a sua carta."
    }
   }
  ]
@@ -127,6 +129,8 @@
    Fonte: assets/css/design-tokens.css
    A página alterna blocos no TEMA ESCURO e no TEMA CLARO do manual
    (classes .theme-dark / .theme-light), criando contraste entre seções.
+   MODO CLARO (botão sol/lua no topo): html[data-theme="light"] aplica os
+   tokens claros também aos blocos escuros (ajustes no fim do CSS).
    ============================================================ */
 :root{
   /* Paleta base */
@@ -140,11 +144,11 @@
   /* Espaçamento */
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --gap:18px; --pad:22px; --space-6:28px;
   --glass-blur:16px;
-  --maxw:1200px; --nav:74px; --hdr:74px; --sheet:28px;
+  --maxw:1200px; --nav:64px; --hdr:64px; --sheet:28px;
 }
 
 /* ---------- TEMA ESCURO (padrão) ---------- */
-:root,.theme-dark{
+:root,.theme-dark,html[data-theme] .tc-hero.theme-dark,html[data-theme] .final.theme-dark{
   --bg-app:#08121D; --bg-shell:#0D1B2A; --bg-sidebar:#0B1724; --bg-card:#1B263B; --bg-card-2:#22304A; --card-top:#1F2B42;
   --bg-active:rgba(119,141,169,.16); --border:rgba(119,141,169,.16); --border-soft:rgba(119,141,169,.10);
   --primary:#778DA9; --primary-bright:#A9B8CB; --primary-dark:#415A77;
@@ -171,7 +175,7 @@
   color-scheme:dark;
 }
 /* ---------- TEMA CLARO (e modo claro da página inteira) ---------- */
-.theme-light{
+.theme-light,html[data-theme="light"],html[data-theme="light"] .theme-dark{
   --bg-app:#CFD3D6; --bg-shell:#ECEDEA; --bg-sidebar:#E4E6E2; --bg-card:#FFFFFF; --bg-card-2:#F3F4F2; --card-top:#FFFFFF;
   --bg-active:rgba(65,90,119,.12); --border:rgba(65,90,119,.14); --border-soft:rgba(65,90,119,.10);
   --primary:#415A77; --primary-bright:#415A77; --primary-dark:#1B263B;
@@ -219,7 +223,7 @@
   --hdr-gap:14px;
 }
 /* Vidro no TEMA ESCURO: Marinho/Noite translúcidos + luz de Névoa */
-:root,.theme-dark,html[data-theme] .tc-hero.theme-dark{
+:root,.theme-dark,html[data-theme] .tc-hero.theme-dark,html[data-theme] .final.theme-dark{
   --lg-fill-1:rgba(224,225,221,.045);                 /* controles e pílulas (vidro fino) */
   --lg-fill-2:rgba(27,38,59,.55);                      /* cards (Marinho 55%) */
   --lg-fill-3:rgba(13,27,42,.70);                      /* barras flutuantes (Noite 70%) */
@@ -280,11 +284,11 @@
   .theme-light,html[data-theme="light"],html[data-theme="light"] .theme-dark{--lg-fill-2:#FFFFFF;--lg-fill-3:#F7F8F6;--lg-fill-4:#F7F8F6;--lg-tint:var(--card-grad);--lg-tint-4:var(--card-grad);--nav-fill:#F7F8F6;--nav-fill-2:#F7F8F6}
 }
 
-
 /* Proteção de conteúdo: sem seleção de texto nem arrastar imagens (os campos continuam editáveis) */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select{-webkit-user-select:text;user-select:text}
 img,video,svg{-webkit-user-drag:none}
+@media print{body{display:none}}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:var(--font);font-weight:400;color:var(--text);background:var(--bg-app);line-height:1.45;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -312,19 +316,20 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
 /* ---------- Seções em "folhas" que se sobrepõem, alternando escuro/claro ---------- */
 .sec{position:relative;padding:112px 0 calc(112px + var(--sheet));margin-top:calc(var(--sheet) * -1);background:var(--sec-bg);border-radius:var(--radius-shell) var(--radius-shell) 0 0;box-shadow:var(--sheet-shadow);overflow:hidden}
 .sec.deep{--sec-bg:#08121D}
+@supports (overflow:clip){.sec{overflow:clip}}   /* recorta sem virar área rolável (foco/toque não empurram o conteúdo para o lado) */
 .sec::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--glow-op);
   background:radial-gradient(760px 440px at var(--gx,85%) var(--gy,0%),var(--glow-1),transparent 65%),radial-gradient(520px 380px at var(--gx2,0%) var(--gy2,100%),var(--glow-2),transparent 65%)}
 
 /* ---------- Superfícies ---------- */
 .card{background:var(--card-grad);border:1px solid var(--border);border-radius:var(--radius-lg);box-shadow:var(--shadow-md);transition:transform .2s,box-shadow .2s,border-color .2s,background .3s,color .3s}
 .card.lift:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
-.glass{background:var(--glass-shell);border:1px solid var(--glass-border);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));box-shadow:inset 0 1px 0 rgba(224,225,221,.06)}
+.glass{background:var(--lg-fill-3);border:1px solid var(--lg-edge);-webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));box-shadow:var(--lg-hl)}
 .gi{width:44px;height:44px;border-radius:var(--radius);background:var(--gi-bg);border:1px solid var(--gi-border);box-shadow:inset 0 1px 0 rgba(224,225,221,.06);display:grid;place-items:center;color:var(--icon-soft);flex:0 0 auto;transition:background .25s,color .25s,border-color .25s}
 .gi .ic{width:22px;height:22px}
 .tag{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs-xs);font-weight:500;letter-spacing:.02em;padding:5px 11px;border-radius:var(--radius-pill);background:var(--pill-bg);border:1px solid var(--tag-border);color:var(--icon-soft);white-space:nowrap}
 .tag .ic{width:13px;height:13px;stroke-width:2}
 .tag-ok{background:rgba(140,197,162,.12);border-color:rgba(140,197,162,.24);color:var(--success)}
-.theme-light .tag-ok{background:rgba(47,125,85,.10);border-color:rgba(47,125,85,.2)}
+.theme-light .tag-ok,html[data-theme="light"] .tag-ok{background:rgba(47,125,85,.10);border-color:rgba(47,125,85,.2)}
 
 /* ---------- Botões (pílula) ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--font);font-weight:500;font-size:.92rem;line-height:1.2;padding:15px 28px;border-radius:var(--radius-pill);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s,color .2s}
@@ -345,28 +350,93 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
 .link:hover .ic{transform:translateX(3px)}
 
 /* ============================================================
-   HEADER
+   HEADER — LiquidGlass v2: pílula de vidro flutuante, transparente
+   O vidro fica em .nav::before (a borda especular em ::after) para que o
+   menu mobile, que está dentro da pílula, também desfoque o fundo.
+   O JS (navTom) coloca .theme-dark ou .theme-light na pílula conforme o
+   bloco que passa por trás: vidro escuro nos blocos escuros e vidro claro
+   nos claros, sempre com texto legível.
    ============================================================ */
-.hdr{position:fixed;inset:0 0 auto 0;z-index:80;height:var(--hdr);background:rgba(8,18,29,.55);backdrop-filter:blur(var(--glass-blur)) saturate(140%);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(140%);border-bottom:1px solid var(--glass-border);transition:background .3s,box-shadow .3s}
-.hdr.scrolled{background:rgba(8,18,29,.9);box-shadow:0 12px 30px -18px rgba(0,0,0,.8)}
-.nav{height:var(--nav);display:flex;align-items:center;gap:28px}
-/* Logotipo Vero Consórcios: versão negativa (texto Névoa) nos fundos escuros e versão original no modo claro */
+.hdr{position:fixed;inset:0 0 auto 0;z-index:var(--z-header);padding-top:var(--hdr-gap);pointer-events:none}
+.nav{height:var(--nav);display:flex;align-items:center;gap:8px}
+.hdr .nav{width:calc(100% - 32px);padding:0 7px 0 22px;border-radius:var(--radius-pill);pointer-events:auto;transition:color .35s var(--lg-ease)}
+.hdr .nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--nav-fill);border:1px solid var(--nav-edge);box-shadow:var(--nav-hl),var(--nav-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);transition:background-color .35s var(--lg-ease),border-color .35s var(--lg-ease),box-shadow .35s var(--lg-ease)}
+.hdr.scrolled .nav::before{background:var(--nav-fill-2)}
+/* borda de rolagem: o conteúdo que passa por trás da faixa do topo fica desfocado, em degradê */
+.hdr::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(var(--hdr) + 8px);pointer-events:none;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(180deg,#000 35%,transparent);mask-image:linear-gradient(180deg,#000 35%,transparent)}
+.hdr .logo-img{height:31px}
+/* Logotipo Vero Consórcios: versão negativa (texto Névoa) nos fundos escuros e versão original nos claros */
 .logo{display:inline-flex;align-items:center;color:var(--text);flex:0 0 auto}
 .logo-img{display:block;height:44px;width:auto}
+.logo-pos{display:none}
+html[data-theme="light"] .logo-neg{display:none}
+html[data-theme="light"] .logo-pos{display:block}
 .ftr .logo-img{height:72px}
-/* WhatsApp no cabeçalho */
-.hdr-wa{display:inline-flex;align-items:center;gap:8px;font-size:var(--fs-sm);font-weight:500;color:var(--text);white-space:nowrap;transition:color .2s}
-.hdr-wa svg{width:17px;height:17px;fill:currentColor;flex:0 0 auto}
-.hdr-wa:hover{color:#fff}
-.hdr-wa-m{display:none;margin-left:auto;width:44px;height:44px;border-radius:var(--radius-pill);border:1px solid var(--glass-btn-border);background:var(--pill-bg);color:var(--text);align-items:center;justify-content:center}
-.hdr-wa-m svg{width:20px;height:20px;fill:currentColor}
+/* na pílula, as duas versões ficam sobrepostas e trocam com um esmaecer quando o tom muda */
+.hdr .logo{position:relative}
+.hdr .logo .logo-img{display:block;transition:opacity .35s var(--lg-ease)}
+.hdr .logo .logo-pos{position:absolute;left:0;top:0;opacity:0}
+.hdr .nav.theme-light .logo .logo-neg,html[data-theme="light"] .hdr .logo .logo-neg{opacity:0}
+.hdr .nav.theme-light .logo .logo-pos,html[data-theme="light"] .hdr .logo .logo-pos{opacity:1}
+.hdr .nav.theme-light .eco-logo.logo-neg{display:none}
+.hdr .nav.theme-light .eco-logo.logo-pos{display:block}
+.menu{display:flex;align-items:center;gap:2px;flex:1 1 auto;min-width:0}
+/* tema + "Simular agora" juntos à direita da pílula */
+.nav-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+/* Computador: logo à esquerda, links no centro exato da pílula e ações à direita
+   (as duas laterais têm a mesma largura, então o menu fica centralizado de verdade) */
+@media (min-width:1101px){
+  /* padding simétrico (o recuo do logo vira margem) para o centro da grade coincidir com o da pílula;
+     com pouca largura, as laterais nunca ficam menores que o próprio conteúdo (nada se sobrepõe) */
+  .hdr .nav{display:grid;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);column-gap:12px;padding:0 7px}
+  .hdr .logo{justify-self:start;margin-left:15px}
+  .menu{justify-content:center}
+  .nav-acts{justify-self:end}
+}
+.menu a:not(.btn){font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);transition:color .3s,background .25s,box-shadow .25s;white-space:nowrap}
+.menu a:not(.btn):hover{color:var(--text)}
+/* links em pílula; o da seção que está na tela ganha a pílula clara (aria-current, via JS) */
+.menu>a:not(.btn){padding:9px 13px;border-radius:var(--radius-pill)}
+.menu>a:not(.btn):hover{background:var(--lg-fill-1)}
+.menu>a[aria-current]{color:var(--text);background:var(--pill-active);box-shadow:var(--lg-hl),var(--lg-shadow-1)}
+/* "Simular agora": no computador fica no fim da pílula (.nav-cta); no celular, dentro do menu */
+.menu .btn-sm{display:none}
+.nav-cta{flex:0 0 auto;transition:background-color .35s var(--lg-ease),color .35s var(--lg-ease),box-shadow .35s,transform .2s}
+/* Menu "Ecossistema": painel com o logo da Vero Planejamento (abre em nova guia) */
+.menu-eco{position:relative}
+.menu-eco-btn{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:9px 13px;border-radius:var(--radius-pill);cursor:pointer;font-size:var(--fs-sm);font-weight:400;color:var(--text-muted);transition:color .3s,background .25s;white-space:nowrap}
+.menu-eco-btn .ic{width:14px;height:14px;transition:transform .25s}
+.menu-eco:hover .menu-eco-btn,.menu-eco:focus-within .menu-eco-btn,.menu-eco.open .menu-eco-btn{color:var(--text);background:var(--lg-fill-1)}
+.menu-eco:hover .menu-eco-btn .ic,.menu-eco:focus-within .menu-eco-btn .ic,.menu-eco.open .menu-eco-btn .ic{transform:rotate(180deg)}
+.eco-panel{position:absolute;top:100%;left:50%;padding-top:24px;transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s,transform .22s,visibility .22s;z-index:5}
+.menu-eco:hover .eco-panel,.menu-eco:focus-within .eco-panel,.menu-eco.open .eco-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.eco-card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:210px;padding:16px 18px 18px;border-radius:var(--lg-r);background:var(--lg-tint-4);border:1px solid var(--lg-edge);box-shadow:var(--lg-hl),var(--lg-shadow-3);transition:border-color .2s,transform .2s}
+.eco-card:hover{border-color:rgba(169,184,203,.45);transform:translateY(-2px)}
+.eco-k{display:flex;align-items:center;justify-content:space-between;align-self:stretch;font-size:var(--fs-xs);font-weight:500;color:var(--text-muted)}
+.eco-k .ic{width:14px;height:14px;transition:transform .2s,color .2s}
+.eco-card:hover .eco-k .ic{transform:translate(2px,-2px);color:var(--text)}
+.eco-logo{height:40px;width:auto}
+.hamb{display:none;margin-left:auto;width:40px;height:40px;border-radius:var(--radius-pill);border:1px solid var(--nav-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl);color:var(--text);cursor:pointer;align-items:center;justify-content:center;transition:background-color .3s,border-color .3s,color .3s}
+.hamb .ic{width:20px;height:20px}
+/* Modo claro/escuro: seletor sol/lua em pílula (como na referência). A bolinha fica sob o modo ativo */
+.theme-tg{position:relative;display:inline-flex;align-items:center;flex:0 0 auto;height:36px;padding:3px;margin:0 2px 0 6px;border-radius:var(--radius-pill);border:1px solid var(--nav-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl);color:var(--text-muted);cursor:pointer;transition:background-color .3s,border-color .3s,color .3s}
+.theme-tg .ic{position:relative;z-index:1;width:30px;height:28px;padding:6px 7px;transition:color .35s,transform .45s var(--lg-spring)}
+.tg-knob{position:absolute;top:3px;left:3px;width:30px;height:28px;border-radius:var(--radius-pill);background:var(--pill-active);box-shadow:var(--lg-hl),var(--lg-shadow-1);transform:translateX(30px);transition:transform .45s var(--lg-spring),background-color .3s}
+.theme-tg .i-moon{color:var(--text)}
+html[data-theme="light"] .tg-knob{transform:none}
+html[data-theme="light"] .theme-tg .i-sun{color:var(--text)}
+html[data-theme="light"] .theme-tg .i-moon{color:var(--text-muted)}
+.theme-tg:hover .i-sun{transform:rotate(45deg)}
+.theme-tg:hover .i-moon{transform:rotate(-18deg)}
 
 /* ============================================================
-   1 · TOPO + FORMULÁRIO (escuro profundo)
+   1 · BANNER + SIMULADOR (escuro profundo)
    ============================================================ */
 .hero{position:relative;overflow:hidden;background:#08121D;padding:calc(var(--hdr) + 64px) 0 calc(var(--sheet) + 36px)}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(900px 640px at 76% 24%,rgba(65,90,119,.6),transparent 62%),radial-gradient(700px 520px at 0% 100%,rgba(119,141,169,.24),transparent 60%),radial-gradient(500px 300px at 30% 0%,rgba(65,90,119,.25),transparent 70%)}
+  background:linear-gradient(112deg,transparent 34%,rgba(169,184,203,.05) 44%,rgba(224,225,221,.08) 48%,rgba(169,184,203,.04) 53%,transparent 64%),radial-gradient(900px 640px at 76% 24%,rgba(65,90,119,.6),transparent 62%),radial-gradient(700px 520px at 0% 100%,rgba(119,141,169,.24),transparent 60%),radial-gradient(500px 300px at 30% 0%,rgba(65,90,119,.25),transparent 70%)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(224,225,221,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(224,225,221,.035) 1px,transparent 1px);background-size:64px 64px;
   -webkit-mask-image:radial-gradient(ellipse 75% 70% at 65% 35%,#000 15%,transparent 72%);mask-image:radial-gradient(ellipse 75% 70% at 65% 35%,#000 15%,transparent 72%)}
@@ -382,7 +452,18 @@ section[id]{scroll-margin-top:calc(var(--hdr) - 12px)}
 .checks .gi{width:30px;height:30px;border-radius:var(--radius-sm)}
 .checks .gi .ic{width:16px;height:16px;stroke-width:2}
 
-/* ---------- Formulário: cartão que vira em 2 etapas ---------- */
+/* Faixa de benefícios em movimento */
+.partners-cap{position:relative;z-index:1;margin-top:72px;margin-bottom:14px;text-align:center;font-size:var(--fs-xs);font-weight:500;letter-spacing:.04em;color:var(--text-muted)}
+.ticker{position:relative;z-index:1;margin-top:0;border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);background:rgba(224,225,221,.025);overflow:hidden;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.ticker-track{display:flex;width:max-content;animation:marquee 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-group{display:flex;align-items:center;gap:64px;padding:22px 32px;flex:0 0 auto}
+.adm-logo{height:var(--h);width:auto;opacity:.72;transition:opacity .2s;flex:0 0 auto}
+.adm-logo:hover{opacity:1}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Simulador: cartão que vira em 2 etapas ---------- */
 .sim{width:100%;max-width:468px;perspective:2200px;position:relative;isolation:isolate}
 .sim::before{content:"";position:absolute;inset:-60px -40px;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgba(119,141,169,.38),transparent);filter:blur(24px)}
 .sim-inner{position:relative;transition:transform .85s cubic-bezier(.4,.15,.2,1),height .45s ease;transform-style:preserve-3d}
@@ -432,7 +513,7 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .chips button.on{background:var(--pill-active);border-color:var(--primary-bright);color:var(--text);font-weight:500}
 .err{font-size:var(--fs-xs);color:var(--danger);font-weight:500;margin-top:6px;line-height:1.4}
 .err:empty{display:none}
-#tNext{margin-top:6px}
+#simNext{margin-top:24px}
 
 /* Etapa 2 · dados */
 .f{margin-bottom:12px}
@@ -458,45 +539,6 @@ input[type=range]:hover::-webkit-slider-thumb,input[type=range]:focus-visible::-
 .done-ic{width:64px;height:64px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:rgba(140,197,162,.14);border:1px solid rgba(140,197,162,.3);color:var(--success)}
 .done-ic .ic{width:30px;height:30px;stroke-width:2.2}
 .done-msg .sim-desc{margin:8px auto 0;max-width:340px;font-size:var(--fs-md);line-height:1.6}
-
-/* Selos BACEN e ABAC: cor única (Névoa), no padrão dos logos das administradoras */
-.selo{height:var(--h);width:auto;flex:0 0 auto;opacity:.92}
-/* ============================================================
-   CTA DAS SEÇÕES
-   ============================================================ */
-.sec-cta{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px}
-.sec-cta p{font-size:var(--fs-sm);font-weight:300;color:var(--text-muted)}
-.sec-cta.stack{flex-direction:column;gap:12px}
-
-/* ============================================================
-   4 · FAQ (claro) — lista única
-   ============================================================ */
-.faq{max-width:920px;margin:44px auto 0}
-.qa{background:var(--card-grad);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px;box-shadow:var(--shadow-sm);transition:border-color .2s,box-shadow .2s}
-.qa[open]{border-color:rgba(65,90,119,.32);box-shadow:var(--shadow-md)}
-.qa summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 22px;font-family:var(--font-display);font-weight:600;font-size:1.02rem;letter-spacing:-.005em;color:var(--text)}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary .pm{width:30px;height:30px;border-radius:50%;background:var(--gi-bg);border:1px solid var(--gi-border);display:grid;place-items:center;flex:0 0 auto;transition:transform .3s,background .2s,color .2s;color:var(--icon-soft)}
-.qa summary .pm .ic{width:15px;height:15px;stroke-width:2}
-.qa[open] summary .pm{transform:rotate(45deg);background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
-.qa .a{padding:0 22px 20px;color:var(--text-muted-card);font-size:.92rem;font-weight:300;line-height:1.7}
-.qa .a b{color:var(--text);font-weight:500}
-.qa .a p+p,.qa .a p+ul,.qa .a ul+p{margin-top:10px}
-.qa .a ul{padding-left:18px}
-.qa[open] .a{animation:fadeDown .3s ease}
-@keyframes fadeDown{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-
-/* CTA final — painel escuro dentro do bloco claro */
-.final{position:relative;overflow:hidden;border-radius:var(--radius-shell);padding:64px 56px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;margin-top:104px;border:1px solid rgba(119,141,169,.2);
-  background:radial-gradient(620px 340px at 92% 0%,rgba(65,90,119,.65),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(119,141,169,.22),transparent 70%),linear-gradient(160deg,#1B263B,#0B1724);
-  box-shadow:0 40px 80px -36px rgba(13,27,42,.75)}
-.final::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(224,225,221,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(224,225,221,.03) 1px,transparent 1px);background-size:48px 48px;
-  -webkit-mask-image:radial-gradient(ellipse 60% 80% at 85% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse 60% 80% at 85% 20%,#000,transparent 70%)}
-.final>*{position:relative;z-index:1}
-.final h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.12;letter-spacing:-.025em}
-.final p{font-weight:300;color:var(--text-muted);margin-top:12px;font-size:var(--fs-lg);line-height:1.6}
-.final .acts{display:flex;flex-direction:column;gap:12px}
 
 /* ============================================================
    9 · RODAPÉ (escuro profundo)
@@ -556,15 +598,21 @@ html:has(dialog[open]){overflow:hidden}
 .js .reveal[data-rv="left"]{transform:translateX(-36px)}
 .js .reveal[data-rv="right"]{transform:translateX(36px)}
 .js .reveal[data-rv="zoom"]{transform:translateY(18px) scale(.94)}
+.js .reveal[data-rv="fade"]{transform:none}   /* só opacidade: alvo de âncora (o link do menu para no lugar certo) */
 .js .reveal.in{opacity:1;transform:none}
-/* Topo: formulário e lista entram em sequência */
+/* Banner: simulador, lista e indicadores entram em sequência */
 .hero-sim{animation:simIn 1s cubic-bezier(.2,.7,.3,1) .25s both}
 @keyframes simIn{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
-.hero .checks li,.hero-extra>.btn{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
+.hero .checks li,.hero-extra>.btn,.partners-cap,.ticker{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
 .hero .checks li:nth-child(1){animation-delay:.35s}
 .hero .checks li:nth-child(2){animation-delay:.47s}
 .hero .checks li:nth-child(3){animation-delay:.59s}
 .hero-extra>.btn{animation-delay:.71s}
+.partners-cap{animation-delay:.85s}
+.ticker{animation-delay:.95s}
+/* FAQ: perguntas entram em cascata ao abrir cada aba */
+.tabpanel.anim .qa{animation:qaIn .5s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes qaIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero .reveal-now{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}
 .hero .reveal-now:nth-child(2){animation-delay:.08s}
 .hero .reveal-now:nth-child(3){animation-delay:.16s}
@@ -575,34 +623,126 @@ html:has(dialog[open]){overflow:hidden}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .reveal{opacity:1;transform:none}
+  .ticker-track{width:auto;flex-wrap:wrap;justify-content:center}
+  .ticker-group[aria-hidden]{display:none}
 }
 
+/* ============================================================
+   MODO CLARO — html[data-theme="light"]
+   Os blocos escuros recebem os tokens claros; aqui ficam só os
+   ajustes de superfícies com cor fixa. Os blocos alternam entre
+   off-white e névoa para manter o contraste entre seções.
+   ============================================================ */
+html[data-theme="light"] .sec.theme-dark{--sec-bg:#F7F8F6}
+html[data-theme="light"] .sec,html[data-theme="light"] .ftr{--sheet-shadow:0 -22px 44px -26px rgba(13,27,42,.22)}
+html[data-theme="light"] .hero{background:#F7F8F6}
+html[data-theme="light"] .hero::before{background:linear-gradient(112deg,transparent 34%,rgba(255,255,255,.4) 45%,rgba(255,255,255,.7) 48%,rgba(255,255,255,.35) 52%,transparent 63%),radial-gradient(900px 640px at 76% 24%,rgba(119,141,169,.38),transparent 62%),radial-gradient(700px 520px at 0% 100%,rgba(169,184,203,.3),transparent 60%),radial-gradient(500px 300px at 30% 0%,rgba(119,141,169,.18),transparent 70%)}
+html[data-theme="light"] .hero::after{background-image:linear-gradient(rgba(13,27,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(13,27,42,.045) 1px,transparent 1px)}
+html[data-theme="light"] .ticker{background:rgba(13,27,42,.02);border-color:rgba(13,27,42,.08)}
+html[data-theme="light"] .adm-logo{filter:brightness(0);opacity:.55}
+html[data-theme="light"] .adm-logo:hover{opacity:.85}
+html[data-theme="light"] .sim::before{background:radial-gradient(closest-side,rgba(119,141,169,.3),transparent)}
+html[data-theme="light"] .sim-face{background:linear-gradient(160deg,#FFFFFF,#F7F8F6 60%) padding-box,linear-gradient(160deg,rgba(65,90,119,.4),rgba(65,90,119,.08) 42%,rgba(65,90,119,.24)) border-box;box-shadow:0 30px 60px -24px rgba(13,27,42,.35),0 0 0 1px rgba(255,255,255,.6)}
+html[data-theme="light"] .seg button[aria-checked="true"]{box-shadow:0 1px 2px rgba(13,27,42,.10),0 6px 14px -8px rgba(13,27,42,.30)}
+html[data-theme="light"] .opt.best{border-color:rgba(65,90,119,.6);background:linear-gradient(160deg,#FFFFFF,#EDF0F4 70%);box-shadow:0 0 0 1px rgba(65,90,119,.35),0 0 30px -4px rgba(65,90,119,.35),0 0 70px -10px rgba(119,141,169,.45),var(--shadow-lg)}
+html[data-theme="light"] .opt.best .gi{background:#0D1B2A;border-color:#0D1B2A;color:#FFFFFF}
+html[data-theme="light"] .opt.best h3,html[data-theme="light"] .opt.best .opt-k b{color:#0D1B2A}
+html[data-theme="light"] .opt.best .opt-k span,html[data-theme="light"] .opt.best .opt-l small{color:#415A77}
+html[data-theme="light"] .opt.best .opt-k{border-color:rgba(65,90,119,.16)}
+html[data-theme="light"] .selo{filter:brightness(0);opacity:.62}
+html[data-theme="light"] .opt.best::after{border-color:rgba(65,90,119,.6)}
+html[data-theme="light"] .contemp{border-color:rgba(65,90,119,.16);box-shadow:0 40px 80px -44px rgba(13,27,42,.4);
+  background:radial-gradient(640px 360px at 0% 0%,rgba(119,141,169,.28),transparent 70%),radial-gradient(460px 300px at 100% 100%,rgba(169,184,203,.2),transparent 70%),linear-gradient(160deg,#FFFFFF,#F4F5F3)}
+html[data-theme="light"] .ct-wrap{background:#FFFFFF}
+html[data-theme="light"] .ct th{background:#F3F4F2}
+html[data-theme="light"] .ct tbody tr:hover{background:#F7F8F6}
+html[data-theme="light"] .alav{border-color:rgba(65,90,119,.16);box-shadow:0 40px 80px -44px rgba(13,27,42,.4);
+  background:radial-gradient(640px 360px at 100% 0%,rgba(119,141,169,.3),transparent 70%),radial-gradient(420px 280px at 0% 100%,rgba(169,184,203,.22),transparent 70%),linear-gradient(160deg,#FFFFFF,#F4F5F3)}
+html[data-theme="light"] .alav-in{background:rgba(255,255,255,.7)}
+html[data-theme="light"] .bars{border-bottom-color:rgba(65,90,119,.25)}
+html[data-theme="light"] .bar-col.rf::before{border-color:rgba(65,90,119,.25)}
+html[data-theme="light"] .bar-col.rf .bar,html[data-theme="light"] .chart-leg .rf i{background:rgba(13,27,42,.16)}
+html[data-theme="light"] .kpi::after{background:radial-gradient(circle,rgba(119,141,169,.14),transparent 70%)}
+html[data-theme="light"] .ftr{background:#E4E6E2}
+html[data-theme="light"] .mbar{background:rgba(247,248,246,.94)}
+html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.45)}
 
 /* ============================================================
    RESPONSIVO
    ============================================================ */
-@media (max-width:1100px){
-  .hdr-wa-m{display:inline-flex}
-  .nav{gap:10px}
-  .logo{order:-2;margin-right:auto}
-  .hdr-wa-m{margin-left:0}
+/* Pílula do header em telas médias: links um pouco mais juntos para tudo caber em uma linha */
+@media (min-width:1101px) and (max-width:1240px){
+  .menu>a:not(.btn),.menu-eco-btn{padding:9px 10px}
 }
+@media (max-width:1100px){
+  .hamb{display:inline-flex}
+  .nav-cta{display:none}
+  .menu .btn-sm{display:inline-flex}
+  /* Menu mobile (LiquidGlass v2): painel de vidro que desce logo abaixo da pílula */
+  .menu{display:none;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:2px;padding:10px;max-height:calc(100dvh - var(--hdr) - 24px);overflow:auto;overscroll-behavior:contain;
+    background:var(--lg-fill-4);border:1px solid var(--lg-edge);border-radius:var(--lg-r-lg);box-shadow:var(--lg-hl),var(--lg-shadow-3);
+    -webkit-backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat))}
+  .menu.open{display:flex;animation:menuIn .32s var(--lg-ease)}
+  .logo{order:-2;margin-right:auto}
+  .nav-acts{order:-1}
+  .theme-tg{margin:0}
+  .hamb{margin-left:0}
+  .menu a:not(.btn){padding:13px 14px;border-radius:14px;font-size:.95rem}
+  .menu .btn,.menu .btn-sm{margin:8px 0 0;padding:14px 18px;font-size:var(--fs-md)}
+  .menu-eco{padding:2px 0 6px}
+  .menu-eco-btn{padding:13px 14px 8px;font-size:.95rem;pointer-events:none}
+  .menu .menu-eco .menu-eco-btn{background:none}
+  .menu-eco-btn .ic{display:none}
+  .eco-panel{position:static;padding:0 4px;transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  .menu-eco:hover .eco-panel,.menu-eco:focus-within .eco-panel,.menu-eco.open .eco-panel{transform:none}
+  .menu a.eco-card{width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:var(--lg-hl);padding:14px 16px;border:1px solid var(--lg-edge);background:var(--lg-fill-1)}
+  .eco-k{display:none}
+  .eco-logo{height:36px}
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.985)}to{opacity:1;transform:none}}
 @media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .uses{grid-template-columns:repeat(2,1fr)}
   .fgrid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:980px){
-  :root{--nav:62px;--hdr:62px;--sheet:22px}
+  :root{--nav:54px;--hdr:62px;--hdr-gap:8px;--sheet:22px}
+  .hdr .nav{width:calc(100% - 20px);padding:0 7px 0 16px}
+  .hdr .logo-img{height:30px}
   .hero{padding:calc(var(--hdr) + 36px) 0 calc(var(--sheet) + 28px)}
   .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"copy" "sim" "extra";row-gap:32px}
   .hero-copy{padding-top:0}
   .hero-sim{justify-content:center}
   .sim{max-width:520px}
+  .partners-cap{margin-top:52px}
   .sec{border-radius:22px 22px 0 0}
   .ftr{border-radius:22px 22px 0 0}
-  .final{grid-template-columns:minmax(0,1fr);padding:44px 32px}
+  .about{grid-template-columns:minmax(0,1fr);gap:40px}
+  .about-head{margin-bottom:36px}
+  #quem-somos{padding-top:64px}
+  .alav-grid{grid-template-columns:minmax(0,1fr);gap:32px}
   .mbar{display:flex}
   .wa-float.lift{bottom:88px}
   .wa-float.away{opacity:0;transform:scale(.6);pointer-events:none}
+}
+@media (max-width:820px){
+  .ct-wrap{border:0;background:none;overflow:visible;border-radius:0}
+  .ct thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+  .ct,.ct tbody{display:block}
+  .ct tbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .ct tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:16px;border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card-grad);box-shadow:var(--shadow-sm)}
+  .ct td{display:block;padding:0;border:0;text-align:left;white-space:normal}
+  .ct td::before{content:attr(data-l);display:block;font-size:var(--fs-xs);font-weight:400;color:var(--text-muted);margin-bottom:2px}
+  .ct th:first-child,.ct td:first-child,.ct th:last-child,.ct td:last-child{text-align:left;width:auto}
+  .ct td:first-child,.ct td:last-child{grid-column:1/-1}
+  .ct td:first-child::before{display:none}
+  .ct td:first-child{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border-soft)}
+  .ct td:last-child::before{display:none}
+  .ct td:last-child .btn{width:100%;margin-top:2px}
+  .ct .cred{font-size:1.05rem}
+}
+@media (max-width:560px){
+  .ct tbody{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:640px){
   .wrap{padding:0 16px}
@@ -610,6 +750,8 @@ html:has(dialog[open]){overflow:hidden}
   .hero h1{font-size:2.3rem}
   .kicker{font-size:.7rem;letter-spacing:.1em}
   .hero .sub{font-size:1rem}
+  .ticker-group{gap:40px;padding:18px 20px}
+  .adm-logo{height:calc(var(--h) * .8)}
   .sim-face{padding:22px 18px 18px}
   .steps-ind{gap:6px}
   .steps-ind .bar{width:12px}
@@ -617,64 +759,195 @@ html:has(dialog[open]){overflow:hidden}
   .money input{font-size:1.75rem}
   .f input{padding:0 12px;font-size:.9rem}
   .f-wide{grid-column:1/-1}
+  #leadForm .f2-pick{grid-template-columns:minmax(0,1fr)}
+  .uses,.tests{grid-template-columns:minmax(0,1fr)}
+  .kpis{grid-template-columns:1fr 1fr;gap:12px;margin-top:64px}
+  .kpi{padding:18px 14px}
+  .kpi b{font-size:1.45rem}
+  .kpi b.sm{font-size:1.05rem;white-space:normal}
+  .kpi-selos{gap:10px}
+  .kpi-selos .selo{height:calc(var(--h) * .82)}
+  .tabs button{padding:11px 6px;font-size:var(--fs-sm);white-space:normal;line-height:1.25;text-align:center}
+  .tabs button .ic{display:none}
   .qa summary{padding:17px 18px;font-size:.96rem}
   .qa .a{padding:0 18px 18px}
+  .help{flex-direction:column;align-items:stretch;text-align:center}
   .btn{white-space:normal;text-align:center}
-  .sec-cta .btn{width:100%}
+  .sec-cta .btn,.help .btn{width:100%}
   .fgrid{grid-template-columns:1fr;gap:34px}
-  .final{padding:36px 22px;margin-top:80px}
+  .vgal{padding:10px}
+  .vgal-nav{margin-bottom:10px}
+  .vgal-nav button{height:38px;padding:0 6px;font-size:.76rem}
+  .vgal-nav button::after,.vgal-nav button[aria-pressed="true"]::before{left:12px;right:12px;bottom:5px}
+  .vg-chip{left:10px;bottom:10px;max-width:calc(100% - 20px);padding:11px 14px;gap:12px}
+  .vg-chip .gi{width:38px;height:38px}
+  .contemp{padding:32px 16px 24px;margin-top:64px}
+  .contemp-head p{font-size:var(--fs-md)}
+  .contemp-seg{gap:6px}
+  .contemp-seg button{font-size:.76rem;padding:11px 4px 9px}
+  .alav{padding:32px 16px 26px;margin-top:40px}
+  .alav-head p{font-size:var(--fs-md)}
+  .alav-in{padding:18px 16px}
+  .alav-seed{padding:18px 18px 16px}
+  .bars{height:210px;gap:6px;padding:0}
+  .bars-x{gap:6px;padding:10px 0 0;font-size:.66rem}
+  .bars-x small{font-size:.6rem}
+  .bar-v{font-size:.66rem}
+  .bar-col.rf::before{left:-4px}
+  .chart.grown .bar{height:max(4px,calc(var(--h,0) * 1.55px))}
+  .alav-foot .btn{width:100%;padding:15px 18px}
   .wa-float{width:52px;height:52px;right:16px;bottom:16px}
   dialog{width:calc(100% - 20px)}
+  .lead-dlg{max-height:calc(100dvh - 20px)}
+  .lead-dlg .dlg-h{padding:16px 18px}
+  .lead-dlg .dlg-b{padding:16px 18px 20px}
+  .lead-dlg .f2{grid-template-columns:minmax(0,1fr)}
   .wa-float .tt{display:none}
   .mbar .btn{padding:11px 18px}
 }
+@media (max-width:520px){
+  .tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--radius-lg)}
+}
+@media (max-width:640px){
+  .vb{margin-top:30px}
+  .vb-stage{grid-template-columns:88%;padding:10px 0 22px;-webkit-mask-image:none;mask-image:none}
+  .vb-card{padding:18px 18px 20px;border-radius:22px}
+  .vb-bar{gap:14px}
+}
 @media (max-width:400px){
   .nav{gap:6px}
-  .hdr .logo-img{height:38px}
-.hdr-wa-m{width:40px;height:40px;flex:0 0 auto}
+  .hdr .nav{padding:0 7px 0 14px}
+  .hdr .logo-img{height:27px}
+  .hamb{width:38px;height:38px;flex:0 0 auto}
+  .theme-tg{height:34px}
+  .theme-tg .ic,.tg-knob{width:28px;height:26px}
+  .tg-knob{transform:translateX(28px)}
 }
 
 /* ============================================================
-   VENDA DE CARTA CONTEMPLADA — componentes próprios desta LP
-   Tokens, LiquidGlass v2, botões, cabeçalho, cartão de 2 etapas, Etapa 2,
-   rodapé e política vêm da mesma base das LPs Vero (Troca Fácil e LP de
-   consórcios). O motor de leitura do extrato segue o modelo da Ável (script).
+   LIQUIDGLASS v2 · CAMADA DE SUPERFÍCIES
+   Só aparência (vidro, borda especular, sombras em camadas, brilho e
+   micro-interações). Textos, imagens, IDs e mecanismos não mudam.
+   Tokens: bloco "LIQUIDGLASS v2 · TOKENS" no início do CSS.
    ============================================================ */
-[hidden]{display:none!important}
 
-/* ---------- LiquidGlass v2: superfícies desta página ---------- */
+/* ---- Primitive: borda especular ----
+   Anel de 1px com o degradê --lg-spec, recortado por máscara. Com mouse, um ponto
+   de luz acompanha o ponteiro pela borda (--mx/--my, definidos pelo JS). */
 @supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
-  .card::before,.noext::before,.acc-i::before{
-    content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+  .card:not(.featured)::before,.contemp::before,.alav::before,.tc-hero::before,.careers::before,.vgal::before,.vs-right::before,.eco-card::before,.hdr .nav::after{
+    content:"";position:absolute;inset:var(--rim-in,-1px);border-radius:inherit;padding:1px;pointer-events:none;
     background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),var(--lg-hot),transparent 70%),var(--lg-spec);
     -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .hdr .nav::after{--rim-in:0px;z-index:-1}
+  .kpi::before,.contemp::before,.alav::before,.tc-hero::before{--rim-in:0px}   /* blocos com overflow:hidden: anel por dentro */
 }
+
+/* ---- Primitive: card de vidro ---- */
 .card{position:relative;background:var(--lg-tint);border-color:var(--lg-edge);box-shadow:var(--lg-hl),var(--lg-shadow-2)}
 .card.lift:hover{box-shadow:var(--lg-hl),var(--lg-shadow-3)}
+.kpis .kpi{--lg-tint:var(--card-grad)}          /* cards escuros sobre o bloco claro: vidro denso */
+/* desfoque real só no desktop com mouse (no celular o vidro é só translúcido, mais leve) */
 @media (min-width:1081px) and (hover:hover){
   .card{-webkit-backdrop-filter:blur(var(--lg-blur-sm)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-sm)) saturate(var(--lg-sat))}
 }
+.eco-card,.careers{position:relative}
+
+/* ---- Pílulas, ícones e controles ---- */
 .label{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
 .gi{background:var(--lg-gi);border-color:var(--lg-edge);box-shadow:var(--lg-hl),var(--lg-shadow-1)}
 .btn-primary{background:var(--lg-btn-sheen),var(--btn-bg);box-shadow:var(--lg-btn-hl),var(--shadow-sm)}
 .btn-primary:hover{background:var(--lg-btn-sheen),var(--btn-hover);box-shadow:var(--lg-btn-hl),0 16px 32px -14px var(--btn-glow),var(--shadow-sm)}
 .btn-glass{background:var(--lg-fill-1);border-top-color:var(--lg-edge-hi);box-shadow:var(--lg-hl),var(--lg-shadow-1);-webkit-backdrop-filter:blur(var(--lg-blur-sm)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-sm)) saturate(var(--lg-sat))}
 .btn-glass:hover{background:var(--pill-active);border-color:var(--primary)}
-.btn .ic-wa{fill:currentColor;stroke:none;width:18px;height:18px}
-.cat button{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
-.cat button[aria-checked="true"]{background:var(--lg-btn-sheen),var(--btn-bg);border-color:var(--btn-bg);box-shadow:var(--lg-btn-hl),0 10px 24px -12px var(--btn-glow)}
+.cat button,.pick button,.chips button{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
+.cat button[aria-checked="true"],.pick button[aria-checked="true"]{background:var(--lg-btn-sheen),var(--btn-bg);border-color:var(--btn-bg);box-shadow:var(--lg-btn-hl),0 10px 24px -12px var(--btn-glow)}
 .seg{background:var(--lg-input);border-color:var(--lg-edge);box-shadow:var(--lg-input-sh)}
 .seg button[aria-checked="true"]{background:var(--pill-active);box-shadow:var(--lg-hl),var(--lg-shadow-1)}
 .steps-ind li span{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
 .f input{background:var(--lg-input);border-color:var(--lg-edge);box-shadow:var(--lg-input-sh)}
+.hamb:hover{background:var(--pill-active)}
+.theme-tg:hover{border-color:var(--lg-edge-hi)}
+
+/* ---- Simulador: vidro sólido (o giro 3D não combina com backdrop-filter) + borda especular ---- */
 .sim-face{background:radial-gradient(120% 70% at 0% 0%,rgba(224,225,221,.07),transparent 55%) padding-box,linear-gradient(160deg,#1F2B42,#1B263B 55%) padding-box,
   linear-gradient(155deg,rgba(224,225,221,.55),rgba(169,184,203,.10) 32%,rgba(119,141,169,.06) 60%,rgba(169,184,203,.34)) border-box;
   box-shadow:var(--shadow-float),inset 0 1px 0 rgba(224,225,221,.10)}
+html[data-theme="light"] .sim-face{background:radial-gradient(120% 70% at 0% 0%,#FFFFFF,transparent 55%) padding-box,linear-gradient(160deg,#FFFFFF,#F7F8F6 60%) padding-box,
+  linear-gradient(155deg,#FFFFFF,rgba(65,90,119,.12) 38%,rgba(65,90,119,.30)) border-box;
+  box-shadow:0 30px 60px -24px rgba(13,27,42,.35),inset 0 1px 0 #FFFFFF}
 
-/* ---------- Cabeçalho ---------- */
-.nav-acts{margin-left:auto;display:flex;align-items:center;gap:14px}
-.nav-acts .hdr-wa-m{display:none;margin-left:0}
-.nav-acts .btn-sm{padding:10px 18px;white-space:nowrap}
+/* ---- Administradoras parceiras: faixa de vidro fosco (logos, ordem e proporções intactos) ---- */
+.ticker{background:linear-gradient(180deg,rgba(224,225,221,.055),rgba(224,225,221,.012));border-top-color:rgba(224,225,221,.16);border-bottom-color:rgba(224,225,221,.05);box-shadow:inset 0 1px 0 rgba(224,225,221,.05)}
+html[data-theme="light"] .ticker{background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.32));border-top-color:#FFFFFF;border-bottom-color:rgba(13,27,42,.08);box-shadow:none}
+
+/* ---- Painéis escuros (Contempladas, Alavancagem) ---- */
+.contemp,.alav{border-color:var(--lg-edge)}
+.ct-wrap{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
+.alav-in{border-color:var(--lg-edge);border-top-color:var(--lg-edge-hi);box-shadow:var(--lg-hl)}
+.alav-seed{background:var(--lg-btn-sheen),var(--btn-bg);box-shadow:var(--lg-btn-hl),0 24px 44px -22px var(--btn-glow)}
+
+/* ---- Como Funciona: card aberto da metodologia com brilho especular ---- */
+.vm-card[data-open="true"]::before{--lg-spec:linear-gradient(155deg,rgba(224,225,221,.70),rgba(224,225,221,.14) 34%,rgba(224,225,221,0) 60%,rgba(169,184,203,.34))}
+html[data-theme="light"] .vm-card[data-open="true"]{box-shadow:inset 0 1px 0 rgba(224,225,221,.30),0 26px 50px -20px rgba(13,27,42,.45),0 0 40px rgba(65,90,119,.16)}
+
+/* ---- Dúvidas: abas e acordeão de vidro (a pergunta aberta ganha luz à esquerda) ---- */
+.tabs{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-input-sh),var(--lg-hl)}
+.tabs button[aria-selected="true"]{background:var(--lg-btn-sheen),var(--btn-bg);box-shadow:var(--lg-btn-hl),var(--lg-shadow-1)}
+.qa{position:relative;background:var(--lg-tint);border-color:var(--lg-edge);border-top-color:var(--lg-edge-hi);box-shadow:var(--lg-hl),var(--lg-shadow-1)}
+.qa[open]{background:radial-gradient(460px 180px at 0% 0%,var(--lg-glow),transparent 70%),var(--lg-tint);border-color:var(--lg-edge);border-top-color:var(--lg-edge-hi);box-shadow:var(--lg-hl),var(--lg-shadow-2)}
+.qa summary .pm{background:var(--lg-gi);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
+
+/* ---- Rodapé, WhatsApp flutuante e barra mobile ---- */
+.socials a{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
+.wa-float{background:linear-gradient(160deg,rgba(34,48,74,.84),rgba(13,27,42,.88));border-color:rgba(224,225,221,.22);box-shadow:inset 0 1px 0 rgba(224,225,221,.22),0 18px 40px -12px rgba(8,18,29,.7),0 0 0 4px rgba(224,225,221,.06);
+  -webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat))}
+.wa-float .tt{background:rgba(27,38,59,.96);border-color:rgba(224,225,221,.14);box-shadow:inset 0 1px 0 rgba(224,225,221,.08),var(--shadow-md)}
+/* barra mobile: pílula de vidro flutuante (some para baixo; volta com .show) */
+.mbar{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:8px 8px 8px 20px;border:1px solid var(--lg-edge);border-radius:var(--radius-pill);
+  background:var(--lg-fill-4);box-shadow:var(--lg-hl),var(--lg-shadow-3);transform:translateY(calc(100% + 30px + env(safe-area-inset-bottom)));
+  -webkit-backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat))}
+html[data-theme="light"] .mbar{background:var(--lg-fill-4)}
+
+/* ---- Modais: vidro denso sobre o fundo desfocado ---- */
+dialog{background:var(--lg-tint-4);border-color:var(--lg-edge);box-shadow:var(--lg-hl),var(--lg-shadow-3);
+  -webkit-backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur-lg)) saturate(var(--lg-sat))}
+dialog::backdrop{background:rgba(8,18,29,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
+.lead-dlg .dlg-h{background:color-mix(in srgb,var(--card-top) 84%,transparent);-webkit-backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat));backdrop-filter:blur(var(--lg-blur)) saturate(var(--lg-sat))}
+.dlg-h button{background:var(--lg-fill-1);border-color:var(--lg-edge);box-shadow:var(--lg-hl)}
+
+/* ---- Responsivo da camada ---- */
+@media (max-width:820px){
+  .ct tbody tr{background:var(--lg-tint);border-color:var(--lg-edge);border-top-color:var(--lg-edge-hi);box-shadow:var(--lg-hl),var(--lg-shadow-1)}
+}
+@media (max-width:640px){
+  .mbar .btn{padding:11px 18px}
+}
+
+/* ---- Acessibilidade: alto contraste do sistema ---- */
+@media (forced-colors:active){
+  .card::before,.contemp::before,.alav::before,.tc-hero::before,.careers::before,.vgal::before,.vs-right::before,.eco-card::before,.hdr .nav::after{display:none}
+  .hdr .nav::before,.menu,.mbar,dialog,.careers,.drop{border:1px solid CanvasText}
+}
+
+/* ============================================================
+   VENDA DE CARTA CONTEMPLADA — componentes próprios desta LP
+   Tokens, tipografia, LiquidGlass v2 (tokens e superfícies), cabeçalho em
+   pílula, cartão de 2 etapas, rodapé, modo claro e responsivo vêm do CSS da
+   LP principal (index.html), copiados pelo build sem alteração. Aqui ficam
+   só os componentes desta página.
+   ============================================================ */
+[hidden]{display:none!important}
+
+/* ---------- LiquidGlass v2: borda especular nos blocos próprios desta página ---------- */
+@supports (mask-composite:exclude) or (-webkit-mask-composite:xor){
+  .noext::before,.acc-i::before{
+    content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+    background:radial-gradient(240px circle at var(--mx,-999px) var(--my,-999px),var(--lg-hot),transparent 70%),var(--lg-spec);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+}
+.btn .ic-wa{fill:currentColor;stroke:none;width:18px;height:18px}
 
 /* ============================================================
    1 · TOPO + FORMULÁRIO EM 2 ETAPAS
@@ -703,27 +976,13 @@ html:has(dialog[open]){overflow:hidden}
 .hint-s:empty{display:none}
 .hint-s b{color:var(--icon-soft);font-weight:500}
 
-/* Situação da carta: 4 opções */
-.sit{grid-template-columns:repeat(4,minmax(0,1fr))}
-.sit button{white-space:normal;line-height:1.2;text-align:center;min-height:66px;justify-content:center}
+/* Situação da carta: 3 opções, nos mesmos botões do simulador da LP principal (.cat: 3 colunas, mesma tipografia) */
+.sit button{line-height:1.25}
 .seg-ic button,.seg3 button{padding:10px 6px;display:flex;align-items:center;justify-content:center;gap:6px}
 .seg3{grid-template-columns:repeat(3,1fr)}
 .seg button .ic{width:15px;height:15px}
 .seg svg.wa{fill:currentColor;stroke:none}
-fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,.fx.invalid .money,.fx.invalid .drop{border-color:var(--danger)}
-
-/* Administradora: logos (mesmo padrão da faixa de administradoras da LP principal) */
-.adm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.adm button{position:relative;height:48px;display:grid;place-items:center;padding:6px;border-radius:var(--radius);border:1px solid var(--lg-edge);background:var(--lg-fill-1);box-shadow:var(--lg-hl);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
-.adm button:hover{border-color:rgba(169,184,203,.35);background:var(--pill-active)}
-.adm img{height:calc(var(--h) * .52);width:auto;max-width:86%;object-fit:contain;opacity:.8;transition:opacity .2s}
-.adm button:hover img,.adm button[aria-checked="true"] img{opacity:1}
-.adm-txt{font-size:var(--fs-sm);font-weight:500;color:var(--text-muted)}
-.adm button[aria-checked="true"]{border-color:var(--primary-bright);background:rgba(169,184,203,.14);box-shadow:inset 0 0 0 1px var(--primary-bright),0 10px 24px -14px var(--btn-glow)}
-.adm button[aria-checked="true"] .adm-txt{color:var(--text)}
-.adm button[aria-checked="true"]::after{content:"";position:absolute;top:4px;right:4px;width:14px;height:14px;border-radius:50%;
-  background:var(--btn-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230D1B2A' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/9px no-repeat}
-.adm-outra{margin-top:10px}
+fieldset.invalid .seg,fieldset.invalid .cat button,.fx.invalid .money,.fx.invalid .drop{border-color:var(--danger)}
 
 /* Valor desejado */
 .sim-vc .money input{font-size:1.9rem}
@@ -766,8 +1025,6 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
 .ext-sum div{min-width:0}
 .ext-sum dt{font-size:.64rem;letter-spacing:.05em;text-transform:uppercase;color:var(--text-muted);font-weight:500}
 .ext-sum dd{font-size:var(--fs-sm);color:var(--text);font-weight:500;overflow-wrap:anywhere}
-.ext-aviso{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:var(--fs-xs);font-weight:300;line-height:1.5;color:var(--text-muted)}
-.ext-aviso .ic{width:15px;height:15px;flex:0 0 auto;margin-top:1px;color:var(--warning)}
 
 /* Observações */
 .f textarea{display:block;width:100%;min-height:78px;max-height:200px;resize:vertical;border:1px solid var(--lg-edge);border-radius:var(--radius);padding:12px 14px;font-family:var(--font);font-size:.9rem;font-weight:400;line-height:1.5;color:var(--text);background:var(--lg-input);box-shadow:var(--lg-input-sh);transition:border-color .2s,box-shadow .2s}
@@ -851,89 +1108,20 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
 .acc-a>div{min-height:0;overflow:hidden}
 .acc-a p{padding:0 22px 20px;color:var(--text-muted-card);font-size:.92rem;font-weight:300;line-height:1.7}
 
-/* ============================================================
-   5 · REDES SOCIAIS — vitrine com 3 celulares recortados
-   ============================================================ */
-.soc{padding-bottom:0}
-.soc .center{position:relative;z-index:2}
-.soc-btns{display:flex;justify-content:center;gap:14px;margin-top:30px}
-.soc-btns a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--lg-fill-1);border:1px solid var(--lg-edge);box-shadow:var(--lg-hl),var(--lg-shadow-1);color:var(--text);-webkit-backdrop-filter:blur(var(--lg-blur-sm));backdrop-filter:blur(var(--lg-blur-sm));transition:transform .2s,background .2s,border-color .2s,color .2s}
-.soc-btns a:hover{transform:translateY(-3px);background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
-.soc-btns .ic{width:22px;height:22px}
-.phones{--pw:250px;position:relative;display:flex;justify-content:center;align-items:flex-start;height:calc(var(--pw) * 1.66);margin-top:58px;overflow:hidden;padding-top:14px}
-.phone{position:relative;flex:0 0 auto;display:block;width:var(--pw);height:calc(var(--pw) * 2.05);border-radius:calc(var(--pw) * .16);padding:calc(var(--pw) * .035);
-  background:linear-gradient(150deg,#3a4c68,#15233a 40%,#0b1522);box-shadow:inset 0 0 0 1px rgba(224,225,221,.16),inset 0 2px 1px rgba(224,225,221,.2),0 40px 80px -30px rgba(0,0,0,.9),0 0 0 1px rgba(8,18,29,.6);
-  transition:transform .5s var(--lg-ease),box-shadow .3s}
-.ph-l{transform:translate(34px,58px) rotate(-9deg)}
-.ph-c{z-index:2}
-.ph-r{transform:translate(-34px,58px) rotate(9deg)}
-.ph-l:hover{transform:translate(34px,44px) rotate(-7deg)}
-.ph-c:hover{transform:translateY(-10px)}
-.ph-r:hover{transform:translate(-34px,44px) rotate(7deg)}
-.phone:focus-visible{outline-offset:6px;border-radius:calc(var(--pw) * .16)}
-.scr{position:relative;height:100%;border-radius:calc(var(--pw) * .13);overflow:hidden;background:#0B1724;color:#E0E1DD;font-size:calc(var(--pw) * .046);line-height:1.3;text-align:left}
-.scr::before{content:"";position:absolute;top:calc(var(--pw) * .03);left:50%;width:32%;height:calc(var(--pw) * .07);transform:translateX(-50%);border-radius:999px;background:#03070c;z-index:3}
-.scr img{display:block;width:100%;height:100%;object-fit:cover}
-.scr .sk{display:block;height:.62em;border-radius:6px;background:rgba(224,225,221,.13)}
-.scr .sk.w60{width:60%}.scr .sk.w80{width:80%}.scr .sk.w45{width:45%}
-.scr .sb{height:2.9em}
-.av{display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 25%,#22304A,#0D1B2A);overflow:hidden;flex:0 0 auto}
-.av img{width:72%;height:auto;object-fit:contain}
-.pbtn{display:grid;place-items:center;height:2.3em;border-radius:.7em;font-weight:600;font-size:.86em;background:rgba(224,225,221,.12);color:#E0E1DD}
-.pbtn.b1{background:#E0E1DD;color:#0D1B2A}
-/* Instagram */
-.ig-top{display:flex;align-items:center;justify-content:space-between;padding:0 1.1em;font-weight:600;font-size:1.05em}
-.ig-top .ic{width:1.3em;height:1.3em}
-.ig-prof{display:flex;align-items:center;gap:1.1em;padding:1em 1.1em .6em}
-.ig-prof .av{width:5.2em;height:5.2em;box-shadow:0 0 0 .18em #0B1724,0 0 0 .36em #778DA9}
-.ig-stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:.7em}
-.ig-stats span{display:grid;gap:.35em;justify-items:center}
-.ig-stats .sk{width:70%}
-.ig-stats .sk+.sk{width:100%;height:.45em;opacity:.7}
-.ig-name{padding:0 1.1em;font-weight:600;font-size:.95em}
-.ig-bio{padding:.15em 1.1em 0;font-size:.82em;color:#A9B8CB}
-.ig-btns{display:grid;grid-template-columns:1fr 1fr;gap:.5em;padding:.8em 1.1em}
-.ig-hl{display:flex;gap:.9em;padding:.1em 1.1em .9em}
-.ig-hl i{width:3em;height:3em;border-radius:50%;border:1px solid rgba(224,225,221,.2);background:rgba(224,225,221,.05)}
-.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
-.ig-grid>span{position:relative;aspect-ratio:1;overflow:hidden;background:#1B263B}
-.ig-grid .t-b{display:grid;place-items:center;padding:.5em;text-align:center;font-family:var(--font-display);font-weight:600;font-size:.78em;line-height:1.15;background:linear-gradient(150deg,#415A77,#1B263B)}
-.ig-grid .t-b2{display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#22304A,#0D1B2A)}
-.ig-grid .t-b2 img{width:56%;height:auto;object-fit:contain}
-/* LinkedIn */
-.li-top{display:flex;align-items:center;gap:.8em;padding:0 1.1em .6em}
-.li-top .ic{width:1.6em;height:1.6em;color:#A9B8CB}
-.li-top .sk{flex:1;height:1.7em;border-radius:.5em}
-.li-ban{height:5.6em;background:radial-gradient(120% 140% at 85% 0%,#778DA9,transparent 55%),linear-gradient(135deg,#1B263B,#415A77)}
-.li-logo{width:4.6em;height:4.6em;margin:-2.3em 0 0 1.1em;border-radius:.8em;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#22304A,#0D1B2A);box-shadow:0 0 0 .2em #0B1724;position:relative}
-.li-logo img{width:70%;height:auto;object-fit:contain}
-.li-name{padding:.6em 1.1em 0;font-weight:600;font-size:1.05em}
-.li-sub{padding:.15em 1.1em 0;font-size:.8em;color:#A9B8CB}
-.li-btns{display:grid;grid-template-columns:1fr 1fr;gap:.5em;padding:.8em 1.1em}
-.li-btns .pbtn{border-radius:999px}
-.li-post{margin:.4em .7em 0;padding:.8em;border-radius:.8em;background:rgba(224,225,221,.05);border:1px solid rgba(224,225,221,.08);display:grid;gap:.45em}
-.li-ph{display:flex;align-items:center;gap:.6em}
-.li-ph .av{width:2.4em;height:2.4em}
-.li-ph .sk{flex:1}
-.li-img{height:7.5em;border-radius:.5em;overflow:hidden;margin-top:.2em}
-/* YouTube */
-.yt-top{display:flex;align-items:center;gap:.45em;padding:0 1.1em .6em;font-weight:600;font-size:1em}
-.yt-top .ic{width:1.5em;height:1.5em}
-.yt-ban{height:5em;overflow:hidden;margin:0 .7em;border-radius:.7em;opacity:.85}
-.yt-ch{display:flex;align-items:center;gap:.8em;padding:.9em 1.1em .2em}
-.yt-ch .av{width:4.2em;height:4.2em}
-.yt-ch b{display:block;font-size:1.05em}
-.yt-ch small{display:block;font-size:.78em;color:#A9B8CB;margin-top:.15em}
-.yt-sub{margin:.7em 1.1em 0}
-.yt-tabs{display:flex;gap:1.2em;padding:.9em 1.1em .5em;font-size:.82em;color:#A9B8CB;border-bottom:1px solid rgba(224,225,221,.1)}
-.yt-tabs b{color:#E0E1DD;font-weight:600;box-shadow:0 .55em 0 -.35em #E0E1DD}
-.yt-vid{padding:.8em 1.1em 0;display:grid;gap:.4em}
-.yt-th{position:relative;height:7.2em;border-radius:.6em;overflow:hidden}
-.yt-th .pl{position:absolute;left:50%;top:50%;width:2.6em;height:1.9em;transform:translate(-50%,-50%);border-radius:.55em;background:rgba(13,27,42,.78);display:grid;place-items:center}
-.yt-th .pl .ic{width:1.1em;height:1.1em;fill:#E0E1DD;stroke:none}
-
 /* Rodapé com 3 colunas */
 .fgrid-vc{grid-template-columns:1.3fr 1fr 1fr}
+
+/* ---------- Chamada final (bloco Dúvidas): a mesma das LPs Vero ---------- */
+.final{position:relative;overflow:hidden;border-radius:var(--radius-shell);padding:64px 56px;display:grid;grid-template-columns:1.3fr .7fr;gap:32px;align-items:center;margin-top:104px;border:1px solid rgba(119,141,169,.2);
+  background:radial-gradient(620px 340px at 92% 0%,rgba(65,90,119,.65),transparent 70%),radial-gradient(420px 260px at 0% 100%,rgba(119,141,169,.22),transparent 70%),linear-gradient(160deg,#1B263B,#0B1724);
+  box-shadow:0 40px 80px -36px rgba(13,27,42,.75)}
+.final::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(224,225,221,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(224,225,221,.03) 1px,transparent 1px);background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(ellipse 60% 80% at 85% 20%,#000,transparent 70%);mask-image:radial-gradient(ellipse 60% 80% at 85% 20%,#000,transparent 70%)}
+.final>*{position:relative;z-index:1}
+.final h2{font-family:var(--font-display);font-weight:500;font-size:clamp(1.8rem,3.2vw,2.6rem);line-height:1.12;letter-spacing:-.025em}
+.final p{font-weight:300;color:var(--text-muted);margin-top:12px;font-size:var(--fs-lg);line-height:1.6}
+.final .acts{display:flex;flex-direction:column;gap:12px}
 
 /* ---------- Responsivo desta LP ---------- */
 @media (max-width:1080px){
@@ -942,6 +1130,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   .buy-main-side{padding:22px 20px 24px}
 }
 @media (max-width:980px){
+  .final{grid-template-columns:minmax(0,1fr);padding:44px 32px}
   .hero-vc .hero-grid{grid-template-areas:"copy" "sim" "noext";row-gap:28px}
   .hero-vc .hero-copy{position:static;text-align:center}
   .hero-vc .sub{margin-left:auto;margin-right:auto}
@@ -949,21 +1138,15 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   .hero-links{justify-content:center}
   .how{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:40px}
   .how::before{display:none}
-  .phones{--pw:210px}
 }
 @media (max-width:760px){
-  .nav-acts{gap:8px}
-  .nav-acts .hdr-wa{display:none}
-  .nav-acts .hdr-wa-m{display:inline-flex}
   .noext{flex-direction:column;align-items:flex-start;padding:20px}
   .noext .btn{width:100%}
 }
 @media (max-width:640px){
+  .final{padding:36px 22px;margin-top:80px}
   .hero-vc .sub{font-size:1rem}
   .sim-vc .sim-face{padding:20px 16px 16px}
-  .sit{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sit button{min-height:56px;flex-direction:row;gap:8px}
-  .adm{grid-template-columns:repeat(3,minmax(0,1fr))}
   .f2-pick{grid-template-columns:minmax(0,1fr)}
   .fgrid-vc{grid-template-columns:1fr}
   .ext-sum{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -975,17 +1158,6 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   .buy-main-side .btn{width:100%}
   .acc-q{padding:17px 18px;font-size:.96rem}
   .acc-a p{padding:0 18px 18px}
-  .soc-btns a{width:50px;height:50px}
-  .phones{--pw:150px;margin-top:44px}
-  .ph-l{transform:translate(30px,40px) rotate(-8deg)}
-  .ph-r{transform:translate(-30px,40px) rotate(8deg)}
-  .ph-l:hover{transform:translate(30px,40px) rotate(-8deg)}
-  .ph-r:hover{transform:translate(-30px,40px) rotate(8deg)}
-  .ph-c:hover{transform:none}
-}
-@media (max-width:400px){
-  .nav-acts .btn-sm{padding:9px 13px;font-size:.74rem}
-  .phones{--pw:132px}
 }
 </style>
 </head>
@@ -1008,7 +1180,6 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></symbol>
   <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12"/><path d="M7 3v3a5 5 0 0 0 10 0V3M7 21v-3a5 5 0 0 1 10 0v3"/></symbol>
   <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
-  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><path d="M12 17.2h.01"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></symbol>
   <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></symbol>
   <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
@@ -1021,7 +1192,10 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.3A8.5 8.5 0 1 1 9.7 3.5a6.6 6.6 0 0 0 10.8 10.8z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
   <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M15 3h-2.5A4.5 4.5 0 0 0 8 7.5V10H5.5v4H8v7h4v-7h3l.5-4H12V7.8a.8.8 0 0 1 .8-.8H15z"/></symbol>
   <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.8 2.8 0 0 1 5.5 0V17"/></symbol>
@@ -1030,18 +1204,41 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
 </svg>
 
 <!-- ============================================================
-     HEADER — enxuto, sem menu (a página tem um único objetivo)
+     HEADER — o mesmo da LP principal (index.html, LiquidGlass v2): pílula de vidro flutuante
+     com o menu desta página, o seletor de modo claro/escuro e "Vender minha carta".
+     A pílula acompanha o tom do bloco que passa por trás (vidro escuro nos blocos escuros e claro nos claros).
      ============================================================ -->
 <header class="hdr" id="hdr">
   <div class="wrap nav">
-    <!-- O logo leva à LP principal da Vero Consórcios (no arquivo único: o site principal) -->
+    <!-- LOGOTIPO Vero Consórcios: negativo nos fundos escuros e original nos claros. Leva à LP principal
+         (no arquivo único do dist/: o site principal) -->
     <a class="logo" href="../index.html" data-lp-principal aria-label="Vero Consórcios, ir para a página principal">
-      <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="158" height="44" decoding="async">
+      <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="158" height="44" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="158" height="44" decoding="async">
     </a>
-    <div class="nav-acts">
-      <a class="hdr-wa" href="#" data-wa="Olá! Vim pela página de venda de carta contemplada da Vero Consórcios e quero vender a minha carta." data-wa-origem="numero_topo" aria-label="WhatsApp (51) 98912-1113"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg>(51) 98912-1113</a>
-      <a class="hdr-wa-m" href="#" data-wa="Olá! Vim pela página de venda de carta contemplada da Vero Consórcios e quero vender a minha carta." data-wa-origem="numero_topo" aria-label="WhatsApp (51) 98912-1113"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-wa"/></svg></a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg class="ic"><use href="#i-menu"/></svg></button>
+    <nav class="menu" id="menu" aria-label="Navegação principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#quais-compramos">Cartas que compramos</a>
+      <a href="#duvidas">Dúvidas</a>
+      <!-- ECOSSISTEMA: ao passar o mouse, mostra o logo da Vero Planejamento; o clique abre a LP em nova guia
+           (no arquivo único do dist/: https://veroconsorciosbr.com.br/planejamento/) -->
+      <div class="menu-eco">
+        <button type="button" class="menu-eco-btn" aria-expanded="false" aria-controls="ecoPanel">Ecossistema <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="eco-panel" id="ecoPanel">
+          <a class="eco-card" href="../planejamento/index.html" target="_blank" rel="noopener" data-eco-link aria-label="Conheça também a Vero Planejamento (abre em nova guia)">
+            <span class="eco-k">Conheça também <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg></span>
+            <img class="eco-logo logo-neg" src="assets/img/logo/vero-planejamento-negativo.webp" alt="Vero Planejamento" width="130" height="40" decoding="async"><img class="eco-logo logo-pos" src="assets/img/logo/vero-planejamento.webp" alt="Vero Planejamento" width="130" height="40" decoding="async">
+          </a>
+        </div>
+      </div>
+      <!-- BLOG: endereço do blog junto ao site (edite CONFIG.blogUrl; este href vale se o JS não carregar) -->
+      <a href="https://veroconsorciosbr.com.br/blog/" target="_blank" rel="noopener" data-blog-link aria-label="Blog (abre em nova guia)">Blog</a>
       <a class="btn btn-primary btn-sm" href="#formulario" data-goto-form>Vender minha carta</a>
+    </nav>
+    <!-- à direita: modo claro/escuro e "Vender minha carta" (no celular, só o seletor de tema, ao lado do menu) -->
+    <div class="nav-acts">
+      <button type="button" class="theme-tg" id="themeTg" aria-label="Ativar modo claro" title="Modo claro"><span class="tg-knob" aria-hidden="true"></span><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="btn btn-primary btn-sm nav-cta" href="#formulario" data-goto-form>Vender minha carta</a>
     </div>
   </div>
 </header>
@@ -1085,7 +1282,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
               <span class="tag"><svg class="ic"><use href="#i-lock"/></svg>Seguro</span>
             </div>
             <h2 class="sim-title">Conte sobre a sua carta</h2>
-            <p class="sim-desc">Leva cerca de 2 minutos. Com o extrato, a pré-análise fica mais rápida.</p>
+            <p class="sim-desc">Leva cerca de 2 minutos. Tenha em mãos o extrato atualizado da carta.</p>
 
             <fieldset data-q="situacao">
               <legend class="sim-label">Situação da carta</legend>
@@ -1093,7 +1290,6 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
                 <button type="button" role="radio" aria-checked="false" data-v="Contemplada"><svg class="ic"><use href="#i-trophy"/></svg>Contemplada</button>
                 <button type="button" role="radio" aria-checked="false" data-v="Em andamento"><svg class="ic"><use href="#i-hourglass"/></svg>Em andamento</button>
                 <button type="button" role="radio" aria-checked="false" data-v="Cancelada"><svg class="ic"><use href="#i-ban"/></svg>Cancelada</button>
-                <button type="button" role="radio" aria-checked="false" data-v="Não sei"><svg class="ic"><use href="#i-help"/></svg>Não sei</button>
               </div>
               <p class="hint-s" id="sitHint" aria-live="polite"></p>
               <p class="err"></p>
@@ -1109,39 +1305,6 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
               <p class="err"></p>
             </fieldset>
 
-            <fieldset data-q="administradora">
-              <legend class="sim-label">Administradora</legend>
-              <div class="adm" role="radiogroup" aria-label="Administradora do consórcio">
-                <button type="button" role="radio" aria-checked="false" data-v="Bradesco Consórcios"><img src="assets/img/adm/bradesco.png" alt="Bradesco Consórcios" width="112" height="40" style="--h:40px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Itaú Consórcios"><img src="assets/img/adm/itau.png" alt="Itaú Consórcios" width="42" height="42" style="--h:42px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Santander Consórcios"><img src="assets/img/adm/santander.png" alt="Santander Consórcios" width="148" height="26" style="--h:26px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Porto Consórcio"><img src="assets/img/adm/porto.png" alt="Porto Consórcio" width="113" height="28" style="--h:28px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Embracon"><img src="assets/img/adm/embracon.png" alt="Consórcio Embracon" width="94" height="50" style="--h:50px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Rodobens"><span class="adm-txt">Rodobens</span></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Racon Consórcios"><img src="assets/img/adm/racon.png" alt="Racon Consórcios" width="91" height="44" style="--h:44px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Servopa"><img src="assets/img/adm/servopa.png" alt="Consórcio Servopa" width="149" height="38" style="--h:38px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="CNP Consórcio"><img src="assets/img/adm/cnp.png" alt="CNP Consórcios" width="62" height="38" style="--h:38px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="HS Consórcios"><img src="assets/img/adm/hs.png" alt="HS Consórcios" width="75" height="48" style="--h:48px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Klubi"><img src="assets/img/adm/klubi.png" alt="Klubi" width="75" height="28" style="--h:28px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Mapfre Consórcios"><img src="assets/img/adm/mapfre.png" alt="Mapfre Consórcios" width="153" height="19" style="--h:19px" decoding="async"></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Banco do Brasil"><span class="adm-txt">BB</span></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Caixa Consórcios"><span class="adm-txt">Caixa</span></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Sicredi"><span class="adm-txt">Sicredi</span></button>
-                <button type="button" role="radio" aria-checked="false" data-v="Outra"><span class="adm-txt">Outra</span></button>
-              </div>
-              <p class="err"></p>
-              <div class="f adm-outra" data-f="admOutra" hidden>
-                <label for="fAdmOutra">Qual administradora?</label>
-                <input id="fAdmOutra" type="text" list="admLista" maxlength="60" autocomplete="off" placeholder="Digite o nome da administradora">
-                <datalist id="admLista">
-                  <option value="Ademicon"></option><option value="Âncora Consórcios"></option><option value="Canopus"></option><option value="Disal Consórcio"></option>
-                  <option value="Gazin Consórcio"></option><option value="Honda Consórcio"></option><option value="Magalu Consórcio"></option><option value="Sicoob Consórcios"></option>
-                  <option value="Unifisa"></option><option value="Volkswagen Consórcio"></option><option value="Yamaha Consórcio"></option><option value="Chevrolet Consórcio"></option>
-                </datalist>
-                <p class="err"></p>
-              </div>
-            </fieldset>
-
             <div class="fx" data-q="valor">
               <label class="sim-label" for="fValor">Quanto deseja receber pela carta?</label>
               <div class="money"><span>R$</span><input id="fValor" type="text" inputmode="numeric" autocomplete="off" placeholder="0,00" maxlength="14" aria-describedby="valorHint"></div>
@@ -1150,7 +1313,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
             </div>
 
             <div class="fx" data-q="extrato">
-              <div class="lbl-row"><span class="sim-label" id="extratoLbl">Extrato da carta</span><span class="opt">Opcional</span></div>
+              <span class="sim-label" id="extratoLbl">Extrato da carta</span>
               <div class="drop" id="dropZone">
                 <input type="file" id="fExtrato" accept="application/pdf,image/jpeg,image/png,image/webp,.pdf,.jpg,.jpeg,.png,.webp" aria-labelledby="extratoLbl" aria-describedby="extratoAjuda">
                 <span class="gi"><svg class="ic"><use href="#i-upload"/></svg></span>
@@ -1171,7 +1334,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
                   <dl class="ext-sum" id="extSum" hidden></dl>
                 </span>
               </div>
-              <p class="ext-aviso" id="extAviso"><svg class="ic"><use href="#i-alert"/></svg><span>Sem o extrato, a carta segue para <b>triagem manual</b> e a pré-análise leva mais tempo.</span></p>
+              <p class="err"></p>
             </div>
 
             <div class="f fx" data-q="obs">
@@ -1277,7 +1440,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
       <span class="gi"><svg class="ic"><use href="#i-file"/></svg></span>
       <div class="noext-t">
         <h2 id="noextTitulo">Não tem o extrato em mãos agora?</h2>
-        <p>O formulário acima é o caminho mais rápido para a análise, e você pode enviar sem o extrato. Se preferir, um especialista orienta você pelo WhatsApp.</p>
+        <p>O extrato é necessário para enviar a carta: peça a versão atualizada à administradora, pelo aplicativo, pelo site ou pelo atendimento dela. Se precisar de ajuda, um especialista orienta você pelo WhatsApp.</p>
       </div>
       <a class="btn btn-glass" href="https://wa.me/5551989121113?text=Ol%C3%A1%21%20Vim%20pela%20LP%20de%20compra%20de%20carta%20contemplada%20e%20ainda%20n%C3%A3o%20tenho%20o%20extrato%20em%20m%C3%A3os.%20Gostaria%20de%20falar%20com%20um%20especialista." target="_blank" rel="noopener noreferrer" data-wa-sem-extrato="bloco_sem_extrato"><svg class="ic ic-wa" viewBox="0 0 32 32"><use href="#i-wa"/></svg>Falar com um especialista no WhatsApp</a>
     </aside>
@@ -1374,15 +1537,15 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
     <div class="acc reveal" id="faqList">
       <div class="acc-i" id="faq-envio-2-etapas">
         <h3><button type="button" class="acc-q" id="faq-q-envio-2-etapas" aria-expanded="false" aria-controls="faq-a-envio-2-etapas" data-faq="envio-2-etapas">Como funciona o envio da carta em 2 etapas?<span class="pm" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="acc-a" id="faq-a-envio-2-etapas" role="region" aria-labelledby="faq-q-envio-2-etapas"><div><p>Na primeira etapa, você informa a situação e a origem da carta, a administradora, o valor que deseja receber e, se tiver, anexa o extrato atualizado. Na segunda, preenche os seus dados de contato e aceita a Política de Privacidade. As duas etapas seguem juntas, em um único envio, com o extrato anexado.</p></div></div>
+        <div class="acc-a" id="faq-a-envio-2-etapas" role="region" aria-labelledby="faq-q-envio-2-etapas"><div><p>Na primeira etapa, você informa a situação e a origem da carta e o valor que deseja receber e anexa o extrato atualizado. Na segunda, preenche os seus dados de contato e aceita a Política de Privacidade. As duas etapas seguem juntas, em um único envio, com o extrato anexado.</p></div></div>
       </div>
       <div class="acc-i" id="faq-extrato-formato">
         <h3><button type="button" class="acc-q" id="faq-q-extrato-formato" aria-expanded="false" aria-controls="faq-a-extrato-formato" data-faq="extrato-formato">Qual extrato devo anexar e em qual formato?<span class="pm" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="acc-a" id="faq-a-extrato-formato" role="region" aria-labelledby="faq-q-extrato-formato"><div><p>O extrato atualizado da cota, emitido pela administradora no aplicativo, no site ou pelo atendimento dela. Aceitamos PDF ou foto nítida (JPG, PNG ou WEBP) de até 3 MB. Quando o arquivo é um PDF, a página já lê os dados principais da cota, como grupo, cota e crédito, para adiantar a pré-análise.</p></div></div>
+        <div class="acc-a" id="faq-a-extrato-formato" role="region" aria-labelledby="faq-q-extrato-formato"><div><p>O extrato atualizado da cota, emitido pela administradora no aplicativo, no site ou pelo atendimento dela. Aceitamos PDF ou foto nítida (JPG, PNG ou WEBP) de até 3 MB. Quando o arquivo é um PDF, a página lê o extrato na hora e confirma o grupo e a cota da carta, para adiantar a pré-análise.</p></div></div>
       </div>
       <div class="acc-i" id="faq-sem-extrato">
-        <h3><button type="button" class="acc-q" id="faq-q-sem-extrato" aria-expanded="false" aria-controls="faq-a-sem-extrato" data-faq="sem-extrato">Não tenho o extrato agora. Posso enviar mesmo assim?<span class="pm" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="acc-a" id="faq-a-sem-extrato" role="region" aria-labelledby="faq-q-sem-extrato"><div><p>Pode. O extrato é opcional no formulário, mas, sem ele, a carta segue para triagem manual e a análise leva mais tempo, porque os dados da cota precisam ser confirmados depois. Se preferir, toque em “Falar com um especialista no WhatsApp”, logo abaixo do formulário, e um especialista orienta você.</p></div></div>
+        <h3><button type="button" class="acc-q" id="faq-q-sem-extrato" aria-expanded="false" aria-controls="faq-a-sem-extrato" data-faq="sem-extrato">Não tenho o extrato agora. O que eu faço?<span class="pm" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
+        <div class="acc-a" id="faq-a-sem-extrato" role="region" aria-labelledby="faq-q-sem-extrato"><div><p>O extrato é obrigatório para enviar a carta: é com ele que a Vero confirma a administradora, o grupo, a cota e o saldo. Peça a versão atualizada à administradora, pelo aplicativo, pelo site ou pelo atendimento dela. Se precisar de ajuda, toque em “Falar com um especialista no WhatsApp”, logo abaixo do formulário, e um especialista orienta você.</p></div></div>
       </div>
       <div class="acc-i" id="faq-validacao-email">
         <h3><button type="button" class="acc-q" id="faq-q-validacao-email" aria-expanded="false" aria-controls="faq-a-validacao-email" data-faq="validacao-email">Como funciona a validação por e-mail depois do envio?<span class="pm" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
@@ -1406,7 +1569,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
       </div>
       <div class="acc-i" id="faq-retorno">
         <h3><button type="button" class="acc-q" id="faq-q-retorno" aria-expanded="false" aria-controls="faq-a-retorno" data-faq="retorno">Quando recebo o retorno da análise?<span class="pm" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></button></h3>
-        <div class="acc-a" id="faq-a-retorno" role="region" aria-labelledby="faq-q-retorno"><div><p>Depois da triagem da carta. Com o extrato, a pré-análise é mais rápida; sem ele, a análise é manual e pode levar mais tempo. O retorno vem pelo canal e no horário que você escolher, dizendo se a Vero compra ou não a sua carta.</p></div></div>
+        <div class="acc-a" id="faq-a-retorno" role="region" aria-labelledby="faq-q-retorno"><div><p>Depois da triagem da carta, feita a partir dos dados e do extrato. O retorno vem pelo canal e no horário que você escolher, dizendo se a Vero compra ou não a sua carta.</p></div></div>
       </div>
     </div>
 
@@ -1423,87 +1586,6 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   </div>
 </section>
 
-<!-- ============================================================
-     5 · REDES SOCIAIS (escuro) — vitrine com 3 celulares recortados
-         (Instagram, LinkedIn e YouTube). As telas são ilustrações em HTML
-         com o logo e fotos da Vero: troque por capturas reais quando quiser.
-     ============================================================ -->
-<section class="sec theme-dark soc" id="redes" style="--gx:50%;--gy:100%;--gx2:50%;--gy2:0%">
-  <div class="wrap">
-    <div class="center" data-stagger="100">
-      <span class="label reveal">Redes Sociais</span>
-      <h2 class="h2 reveal">A Vero nas <em>redes</em></h2>
-      <p class="lead reveal">Conteúdo sobre consórcio, cartas contempladas e planejamento. Siga a Vero no Instagram, no LinkedIn e no YouTube.</p>
-      <div class="soc-btns reveal">
-        <a href="https://www.instagram.com/veroconsorcios/" target="_blank" rel="noopener noreferrer" data-social="instagram" aria-label="Instagram @veroconsorcios (abre em nova guia)"><svg class="ic"><use href="#i-instagram"/></svg></a>
-        <a href="https://www.linkedin.com/company/veroconsorcios" target="_blank" rel="noopener noreferrer" data-social="linkedin" aria-label="LinkedIn da Vero Consórcios (abre em nova guia)"><svg class="ic"><use href="#i-linkedin"/></svg></a>
-        <a href="https://www.youtube.com/@veroconsorcios" target="_blank" rel="noopener noreferrer" data-social="youtube" aria-label="YouTube @veroconsorcios (abre em nova guia)"><svg class="ic"><use href="#i-youtube"/></svg></a>
-      </div>
-    </div>
-  </div>
-  <div class="phones reveal" data-rv="zoom">
-    <!-- LinkedIn -->
-    <a class="phone ph-l" href="https://www.linkedin.com/company/veroconsorcios" target="_blank" rel="noopener noreferrer" data-social="linkedin" data-social-pos="celular" aria-label="Prévia da página da Vero Consórcios no LinkedIn (abre em nova guia)">
-      <span class="scr">
-        <span class="sb" aria-hidden="true"></span>
-        <span class="li-top"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg><i class="sk"></i></span>
-        <span class="li-ban" aria-hidden="true" style="display:block"></span>
-        <span class="li-logo"><img src="assets/img/logo/simbolo-escuro.webp" alt="Logo da Vero Consórcios na página do LinkedIn" width="180" height="141" loading="lazy" decoding="async"></span>
-        <span class="li-name" style="display:block">Vero Consórcios</span>
-        <span class="li-sub" style="display:block">Serviços financeiros · Porto Alegre, RS</span>
-        <span class="li-btns"><span class="pbtn b1">+ Seguir</span><span class="pbtn">Visitar site</span></span>
-        <span class="li-post">
-          <span class="li-ph"><span class="av"><img src="assets/img/logo/simbolo-escuro.webp" alt="Foto de perfil da Vero Consórcios no LinkedIn" width="180" height="141" loading="lazy" decoding="async"></span><i class="sk"></i></span>
-          <i class="sk"></i><i class="sk w60"></i>
-          <span class="li-img"><img src="assets/img/redes/escritorio.webp" alt="Publicação no LinkedIn com a foto do escritório da Vero Consórcios" width="480" height="360" loading="lazy" decoding="async"></span>
-        </span>
-      </span>
-    </a>
-    <!-- Instagram -->
-    <a class="phone ph-c" href="https://www.instagram.com/veroconsorcios/" target="_blank" rel="noopener noreferrer" data-social="instagram" data-social-pos="celular" aria-label="Prévia do perfil @veroconsorcios no Instagram (abre em nova guia)">
-      <span class="scr">
-        <span class="sb" aria-hidden="true"></span>
-        <span class="ig-top"><span>veroconsorcios</span><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></span>
-        <span class="ig-prof">
-          <span class="av"><img src="assets/img/logo/simbolo-escuro.webp" alt="Foto de perfil da Vero Consórcios no Instagram" width="180" height="141" loading="lazy" decoding="async"></span>
-          <span class="ig-stats" aria-hidden="true"><span><i class="sk"></i><i class="sk"></i></span><span><i class="sk"></i><i class="sk"></i></span><span><i class="sk"></i><i class="sk"></i></span></span>
-        </span>
-        <span class="ig-name" style="display:block">Vero Consórcios</span>
-        <span class="ig-bio" style="display:block">Consórcio com estratégia · Porto Alegre/RS</span>
-        <span class="ig-btns"><span class="pbtn b1">Seguir</span><span class="pbtn">Mensagem</span></span>
-        <span class="ig-hl" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span class="ig-grid">
-          <span><img src="assets/img/redes/escritorio.webp" alt="Publicação no Instagram com a foto do escritório da Vero" width="480" height="360" loading="lazy" decoding="async"></span>
-          <span class="t-b">Carta contemplada</span>
-          <span><img src="assets/img/redes/time-vero.webp" alt="Publicação no Instagram com a foto do time da Vero" width="360" height="450" loading="lazy" decoding="async"></span>
-          <span class="t-b2"><img src="assets/img/logo/simbolo-escuro.webp" alt="Publicação no Instagram com o símbolo da Vero Consórcios" width="180" height="141" loading="lazy" decoding="async"></span>
-          <span><img src="assets/img/redes/fundador.webp" alt="Publicação no Instagram com a foto do fundador da Vero" width="360" height="504" loading="lazy" decoding="async"></span>
-          <span class="t-b">Planejamento</span>
-        </span>
-      </span>
-    </a>
-    <!-- YouTube -->
-    <a class="phone ph-r" href="https://www.youtube.com/@veroconsorcios" target="_blank" rel="noopener noreferrer" data-social="youtube" data-social-pos="celular" aria-label="Prévia do canal @veroconsorcios no YouTube (abre em nova guia)">
-      <span class="scr">
-        <span class="sb" aria-hidden="true"></span>
-        <span class="yt-top"><svg class="ic" aria-hidden="true"><use href="#i-youtube"/></svg>YouTube</span>
-        <span class="yt-ban" style="display:block"><img src="assets/img/redes/escritorio.webp" alt="Capa do canal da Vero Consórcios no YouTube" width="480" height="360" loading="lazy" decoding="async"></span>
-        <span class="yt-ch"><span class="av"><img src="assets/img/logo/simbolo-escuro.webp" alt="Foto de perfil do canal da Vero Consórcios no YouTube" width="180" height="141" loading="lazy" decoding="async"></span><span><b>Vero Consórcios</b><small>@veroconsorcios</small></span></span>
-        <span class="pbtn b1 yt-sub">Inscrever-se</span>
-        <span class="yt-tabs" aria-hidden="true"><b>Início</b><span>Vídeos</span><span>Shorts</span></span>
-        <span class="yt-vid">
-          <span class="yt-th"><img src="assets/img/redes/time-vero.webp" alt="Miniatura de vídeo no YouTube com o time da Vero" width="360" height="450" loading="lazy" decoding="async"><span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span></span>
-          <i class="sk"></i><i class="sk w60"></i>
-        </span>
-        <span class="yt-vid">
-          <span class="yt-th"><img src="assets/img/redes/fundador.webp" alt="Miniatura de vídeo no YouTube com o fundador da Vero" width="360" height="504" loading="lazy" decoding="async"><span class="pl"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg></span></span>
-          <i class="sk"></i><i class="sk w45"></i>
-        </span>
-      </span>
-    </a>
-  </div>
-</section>
-
 </main>
 
 <!-- ============================================================
@@ -1514,7 +1596,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
     <div class="fgrid fgrid-vc">
       <div>
         <a class="logo" href="../index.html" data-lp-principal aria-label="Vero Consórcios, ir para a página principal">
-          <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async">
+          <img class="logo-img logo-neg" src="assets/img/logo/vero-consorcios-negativo.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async"><img class="logo-img logo-pos" src="assets/img/logo/vero-consorcios.webp" alt="Vero Consórcios" width="258" height="72" loading="lazy" decoding="async">
         </a>
         <div class="seals">
           <img class="selo" src="assets/img/selos/bacen.png" alt="BACEN, Banco Central do Brasil" width="45" height="56" style="--h:56px" loading="lazy" decoding="async">
@@ -1566,7 +1648,7 @@ fieldset.invalid .seg,fieldset.invalid .cat button,fieldset.invalid .adm button,
   <div class="dlg-b">
     <p><b>Versão <span data-termo-versao>1.0</span></b> · vale para os envios feitos nesta página.</p>
     <h4>1. Quais dados coletamos</h4>
-    <p>Os dados da carta (situação, origem, administradora, valor que você deseja receber e observações), o extrato anexado, com as informações que ele contém (como grupo, cota, crédito, saldo e dados do titular), e os seus dados de contato: nome, e-mail, celular, preferência de contato e melhor horário.</p>
+    <p>Os dados da carta (situação, origem, valor que você deseja receber e observações), o extrato anexado, com as informações que ele contém (como administradora, grupo, cota, crédito, saldo e dados do titular), e os seus dados de contato: nome, e-mail, celular, preferência de contato e melhor horário.</p>
     <h4>2. Para que usamos</h4>
     <ul><li>Analisar a possível compra da carta pela Vero Consórcios;</li><li>Validar o envio internamente: o time responsável recebe os dados e o extrato por e-mail e no CRM da Vero;</li><li>Entrar em contato com você pelo canal escolhido.</li></ul>
     <h4>3. Leitura do extrato</h4>
@@ -1601,6 +1683,8 @@ var CONFIG = {
   // Aprovar/Recusar e, aprovada, a compra entra em Contemplada › Compras. No arquivo do dist/, vale o endereço
   // do bloco vero-lp (window.VERO_LP.crm).
   crm: 'https://crm.veroconsorciosbr.com.br',
+  // Blog (menu): endereço do blog junto ao site
+  blogUrl: 'https://veroconsorciosbr.com.br/blog/',
   // Versão da Política de Privacidade (modal): vai com o aceite, a data e a hora do envio. Mude junto com o texto.
   termoVersao: '1.0',
   // Extrato: PDF ou foto até 3 MB (o mesmo limite do CRM). Fotos maiores são reduzidas no próprio navegador.
@@ -1626,7 +1710,7 @@ var CONFIG = {
   window.dataLayer = window.dataLayer || [];
   function track(ev, data) { var o = { event: ev }; for (var k in data) o[k] = data[k]; window.dataLayer.push(o); }
   function waLink(msg) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg); }
-  function lpId() { return (window.VERO_LP && window.VERO_LP.lp) || 'venda-carta-contemplada'; }
+  function lpId() { return (window.VERO_LP && window.VERO_LP.lp) || 'venda-carta'; }
   function pagina() { return location.href.split('#')[0]; }
   function nv(v) { return String(v || '').replace(/\s+/g, ' ').replace(/\s+([,.;:])/g, '$1').trim(); }
   function tamanho(n) { return n >= 1048576 ? DEC.format(n / 1048576) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
@@ -1662,16 +1746,97 @@ var CONFIG = {
     a.target = '_blank'; a.rel = 'noopener noreferrer';
     a.addEventListener('click', function () { track('whatsapp_sem_extrato', { origem_lp: lpId(), posicao: a.getAttribute('data-wa-sem-extrato'), pagina: pagina() }); });
   });
-  /* Redes sociais: network = instagram | linkedin | youtube (e facebook, no rodapé) */
+  /* Redes sociais do rodapé: network = instagram | facebook | linkedin | youtube */
   $$('[data-social]').forEach(function (a) {
-    a.addEventListener('click', function () { track('social_click', { network: a.getAttribute('data-social'), posicao: a.getAttribute('data-social-pos') || 'secao', origem_lp: lpId() }); });
+    a.addEventListener('click', function () { track('social_click', { network: a.getAttribute('data-social'), posicao: a.getAttribute('data-social-pos') || 'rodape', origem_lp: lpId() }); });
   });
   $$('[data-termo-versao]').forEach(function (el) { el.textContent = CONFIG.termoVersao; });
 
-  /* ---------------- Header ---------------- */
-  var hdr = $('#hdr');
+  /* ---------------- Header / menu (o mesmo da LP principal) ---------------- */
+  var hdr = $('#hdr'), menu = $('#menu'), hamb = $('#hamb');
   function onScrollHdr() { hdr.classList.toggle('scrolled', window.scrollY > 20); }
   window.addEventListener('scroll', onScrollHdr, { passive: true }); onScrollHdr();
+  hamb.addEventListener('click', function () {
+    var o = menu.classList.toggle('open');
+    hamb.setAttribute('aria-expanded', o ? 'true' : 'false');
+  });
+  $$('a', menu).forEach(function (a) { a.addEventListener('click', function () { menu.classList.remove('open'); hamb.setAttribute('aria-expanded', 'false'); }); });
+
+  /* Pílula transparente: acompanha o tom do bloco que passa por trás (vidro escuro nos blocos
+     escuros e claro nos claros). Olha a seção inteira, e não o card, para o texto não falhar
+     quando a pílula cruza um card de outro tom. */
+  (function navTom() {
+    var nav = $('.nav', hdr); if (!nav || !document.elementsFromPoint) return;
+    var tom = '', raf = 0;
+    function medir() {
+      raf = 0;
+      var r = nav.getBoundingClientRect(), pilha = document.elementsFromPoint(innerWidth / 2, r.top + r.height / 2), alvo = null;
+      for (var i = 0; i < pilha.length; i++) if (!hdr.contains(pilha[i])) { alvo = pilha[i]; break; }
+      var bloco = alvo && alvo.closest('.sec, .hero, .ftr');
+      var novo = bloco && bloco.classList.contains('theme-light') ? 'theme-light' : 'theme-dark';
+      if (novo !== tom) { if (tom) nav.classList.remove(tom); nav.classList.add(novo); tom = novo; }
+    }
+    function agenda() { if (!raf) raf = requestAnimationFrame(medir); }
+    window.addEventListener('scroll', agenda, { passive: true });
+    window.addEventListener('resize', agenda);
+    window.addEventListener('load', agenda);
+    medir();
+  })();
+
+  /* ---------------- Modo claro / escuro (seletor ao lado do "Vender minha carta") ---------------- */
+  var root = document.documentElement, themeTg = $('#themeTg'), metaTheme = $('meta[name="theme-color"]');
+  function applyTheme(t) {
+    var light = t === 'light';
+    root.setAttribute('data-theme', light ? 'light' : 'dark');
+    themeTg.setAttribute('aria-label', light ? 'Ativar modo escuro' : 'Ativar modo claro');
+    themeTg.title = light ? 'Modo escuro' : 'Modo claro';
+    if (metaTheme) metaTheme.setAttribute('content', light ? '#F7F8F6' : '#0D1B2A');
+  }
+  applyTheme(root.getAttribute('data-theme'));
+  themeTg.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    // transição suave entre os modos (quando o navegador suporta)
+    if (document.startViewTransition && !reduceMotion) document.startViewTransition(function () { applyTheme(next); });
+    else applyTheme(next);
+    try { localStorage.setItem('vero-tema', next); } catch (e) { /* navegação privada: vale só nesta visita */ }
+    track('tema_alterado', { tema: next, origem_lp: lpId() });
+  });
+
+  /* ---------------- Menu Ecossistema (Vero Planejamento) ---------------- */
+  var eco = $('.menu-eco'), ecoBtn = $('.menu-eco-btn');
+  if (eco) {
+    ecoBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var o = eco.classList.toggle('open'); ecoBtn.setAttribute('aria-expanded', o ? 'true' : 'false');
+    });
+    eco.addEventListener('mouseenter', function () { ecoBtn.setAttribute('aria-expanded', 'true'); });
+    eco.addEventListener('mouseleave', function () { if (!eco.classList.contains('open')) ecoBtn.setAttribute('aria-expanded', 'false'); });
+    document.addEventListener('click', function (e) { if (!eco.contains(e.target)) { eco.classList.remove('open'); ecoBtn.setAttribute('aria-expanded', 'false'); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { eco.classList.remove('open'); ecoBtn.setAttribute('aria-expanded', 'false'); } });
+    $('[data-eco-link]').addEventListener('click', function () { track('ecossistema_clique', { destino: 'vero_planejamento', origem_lp: lpId() }); });
+  }
+
+  /* ---------------- Blog (menu) ---------------- */
+  $$('[data-blog-link]').forEach(function (a) {
+    if (CONFIG.blogUrl) a.href = CONFIG.blogUrl;
+    a.addEventListener('click', function () { track('blog_clique', { origem: 'menu', origem_lp: lpId() }); });
+  });
+
+  /* ---------------- Menu: pílula clara na seção que está na tela (LiquidGlass v2) ---------------- */
+  (function menuAtivo() {
+    if (!('IntersectionObserver' in window)) return;
+    var links = $$('#menu > a[href^="#"]:not(.btn)').filter(function (a) { return a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1)); });
+    var alvos = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); })
+      .sort(function (a, b) { return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+    var vis = {};
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) { vis[en.target.id] = en.isIntersecting; });
+      var cur = '';
+      alvos.forEach(function (t) { if (vis[t.id]) cur = t.id; });
+      links.forEach(function (a) { if (a.getAttribute('href') === '#' + cur) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    alvos.forEach(function (t) { io.observe(t); });
+  })();
 
   /* ---------------- Grupos de opções (radiogroup): setas do teclado mudam a escolha ---------------- */
   $$('[role="radiogroup"]').forEach(function (g) {
@@ -1704,7 +1869,7 @@ var CONFIG = {
     }
   }
 
-  /* escolhas de um toque (situação, origem, administradora, contato, horário) */
+  /* escolhas de um toque (situação, origem, contato, horário) */
   function bindPicks(scope, store, onPick) {
     $$('[role="radiogroup"]', scope).forEach(function (g) {
       var fs = g.closest('[data-q],[data-f]'); if (!fs) return;
@@ -1728,27 +1893,18 @@ var CONFIG = {
   /* ==================================================================
      ETAPA 1 · DADOS DA CARTA
      ================================================================== */
-  var st = { situacao: '', origem: '', administradora: '', valor: 0, arquivo: null, leitura: null };
+  var st = { situacao: '', origem: '', valor: 0, arquivo: null, leitura: null };
   var started = false;
   function markStarted() { if (!started) { started = true; track('venda_carta_iniciada', { origem_lp: lpId() }); } }
   var SIT_HINT = {
     'Contemplada': 'Cota já contemplada, por sorteio ou lance.',
     'Em andamento': 'Cota ativa e em dia, ainda não contemplada.',
-    'Cancelada': 'Cota excluída ou cancelada do grupo.',
-    'Não sei': 'Sem problema: a situação da cota é confirmada pelo extrato, na triagem.'
+    'Cancelada': 'Cota excluída ou cancelada do grupo.'
   };
   bindPicks(front, st, function (key, v) {
     markStarted();
     if (key === 'situacao') $('#sitHint').textContent = SIT_HINT[v] || '';
-    if (key === 'administradora') {
-      var outra = v === 'Outra', box = $('[data-f="admOutra"]');
-      box.hidden = !outra;
-      if (outra) setTimeout(function () { $('#fAdmOutra').focus({ preventScroll: true }); }, 30);
-    }
   });
-  var admOutra = $('#fAdmOutra');
-  admOutra.addEventListener('input', function () { var b = $('[data-f="admOutra"]'); b.classList.remove('invalid'); $('.err', b).textContent = ''; $('#err1').textContent = ''; });
-  function admNome() { return st.administradora === 'Outra' ? admOutra.value.trim().replace(/\s+/g, ' ').slice(0, 80) : st.administradora; }
 
   /* valor desejado: máscara de moeda (os dígitos entram pela direita, em centavos) */
   var valorEl = $('#fValor');
@@ -1959,7 +2115,7 @@ var CONFIG = {
 
   /* ---------------- Extrato: anexo (PDF ou foto), conferência e leitura ---------------- */
   var drop = $('#dropZone'), inp = $('#fExtrato'), inp2 = $('#fExtrato2'), fileRow = $('#fileRow');
-  var extSt = $('#extStatus'), extSum = $('#extSum'), aviso = $('#extAviso'), leituraId = 0;
+  var extSt = $('#extStatus'), extSum = $('#extSum'), leituraId = 0;
   var MIMES = { 'application/pdf': 'PDF', 'image/jpeg': 'JPG', 'image/png': 'PNG', 'image/webp': 'WEBP' };
   var EXT = { 'application/pdf': 'pdf', 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
   function lerBuffer(blob) {
@@ -2023,15 +2179,11 @@ var CONFIG = {
       img.src = url;
     });
   }
-  var RESUMO = [['Grupo', 'Grupo'], ['Cota', 'Cota'], ['Produto', 'Bem'], ['Credito', 'Crédito'], ['Valor_Contrib_Mensal', 'Parcela'], ['Saldo_Devedor', 'Saldo devedor'], ['Data_Contemplacao', 'Contemplação']];
+  /* retorno da leitura bem simples: só o grupo e a cota (os demais dados lidos seguem para o CRM) */
+  var RESUMO = [['Grupo', 'Grupo'], ['Cota', 'Cota']];
   function resumo(d) {
     extSum.innerHTML = '';
-    var itens = !d ? [] : RESUMO.map(function (r) {
-      var v = r[0] === 'Credito' ? (d.Credito_Corrigido || d.Credito) : d[r[0]];
-      if (!v) return null;
-      if (/^(Credito|Valor_Contrib_Mensal|Saldo_Devedor)$/.test(r[0])) v = 'R$ ' + v;
-      return [r[1], v];
-    }).filter(Boolean);
+    var itens = !d ? [] : RESUMO.map(function (r) { return d[r[0]] ? [r[1], d[r[0]]] : null; }).filter(Boolean);
     itens.forEach(function (it) {
       var w = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
       dt.textContent = it[0]; dd.textContent = it[1]; w.appendChild(dt); w.appendChild(dd); extSum.appendChild(w);
@@ -2052,7 +2204,7 @@ var CONFIG = {
     leituraId++;
     st.arquivo = null; st.leitura = null;
     inp.value = ''; inp2.value = '';
-    fileRow.hidden = true; drop.hidden = false; extSt.hidden = true; extSum.hidden = true; aviso.hidden = false;
+    fileRow.hidden = true; drop.hidden = false; extSt.hidden = true; extSum.hidden = true;
     syncH();
   }
   function erroArquivo(msg, motivo) {
@@ -2065,7 +2217,7 @@ var CONFIG = {
     $('#fileNome').textContent = a.nome;
     $('#fileInfo').textContent = MIMES[a.tipo] + ' · ' + tamanho(a.tamanho) + (a.reduzido ? ' (foto reduzida)' : '');
     $('use', $('#fileIc')).setAttribute('href', a.tipo === 'application/pdf' ? '#i-file' : '#i-image');
-    drop.hidden = true; fileRow.hidden = false; aviso.hidden = true;
+    drop.hidden = true; fileRow.hidden = false;
     limpaErro($('[data-q="extrato"]'));
   }
   function anexar(file) {
@@ -2092,7 +2244,7 @@ var CONFIG = {
         mostrarArquivo();
         if (a.tipo === 'application/pdf') return lerPdf(a.buf, id);
         st.leitura = { status: 'imagem' };
-        status('success', 'Arquivo validado com sucesso.', 'Deu tudo certo. O extrato foi anexado para conferência na triagem.' + (a.reduzido ? ' A foto foi reduzida para caber no limite de 3 MB.' : ''));
+        status('success', 'Extrato recebido', 'Deu tudo certo com o arquivo: o time confere o grupo e a cota na triagem.' + (a.reduzido ? ' A foto foi reduzida para caber no limite de 3 MB.' : ''));
         track('extrato_anexado', { tipo: 'imagem', leitura: 'sem_leitura', origem_lp: lpId() });
         return null;
       });
@@ -2109,16 +2261,15 @@ var CONFIG = {
       var d = r.data, ok = !!(d.Grupo && d.Cota);
       var achados = Leitor.campos.filter(function (k) { return d[k]; }).length;
       st.leitura = { status: ok ? 'ok' : 'parcial', data: d, paginas: r.paginas, campos: achados };
-      if (ok) status('success', 'Extrato lido com sucesso', 'Deu tudo certo na leitura do extrato. Grupo ' + d.Grupo + ' e Cota ' + d.Cota + ' identificados.', d);
-      else status('warning', 'Extrato anexado', 'O extrato foi lido, mas Grupo e Cota não foram identificados automaticamente. O arquivo seguirá para conferência na triagem.', achados ? d : null);
+      if (ok) status('success', 'Extrato lido com sucesso', 'Deu tudo certo na leitura do seu extrato.', d);
+      else status('success', 'Extrato recebido', 'Deu tudo certo com o arquivo: o time confere o grupo e a cota na triagem.');
       track('extrato_anexado', { tipo: 'pdf', leitura: ok ? 'ok' : 'parcial', paginas: r.paginas, origem_lp: lpId() });
     }, function (e) {
       if (id !== leituraId) return;
       var senha = e && e.name === 'PasswordException';
       st.leitura = { status: senha ? 'senha' : 'sem_leitura' };
-      status('warning', 'Extrato anexado', senha
-        ? 'O PDF tem senha, por isso os dados não foram lidos agora. Ele segue anexado; se puder, envie uma versão sem senha ou uma foto do extrato.'
-        : 'O arquivo foi anexado para conferência na triagem.');
+      if (senha) status('warning', 'Extrato recebido', 'O PDF tem senha, por isso os dados não foram lidos agora. Ele segue anexado; se puder, envie uma versão sem senha ou uma foto do extrato.');
+      else status('success', 'Extrato recebido', 'Deu tudo certo com o arquivo: o time confere o grupo e a cota na triagem.');
       track('extrato_anexado', { tipo: 'pdf', leitura: senha ? 'senha' : 'sem_leitura', origem_lp: lpId() });
     });
   }
@@ -2138,20 +2289,17 @@ var CONFIG = {
     }
     if (!st.situacao) falta('[data-q="situacao"]', 'Escolha a situação da carta.', $('[data-q="situacao"] [data-v]', front));
     if (!st.origem) falta('[data-q="origem"]', 'Conte se a carta é sua ou se você intermedia a venda.', $('[data-q="origem"] [data-v]', front));
-    if (!st.administradora) falta('[data-q="administradora"]', 'Escolha a administradora da carta.', $('[data-q="administradora"] [data-v]', front));
-    else if (st.administradora === 'Outra' && admNome().length < 2) {
-      var bx = $('[data-f="admOutra"]'); bx.classList.add('invalid'); $('.err', bx).textContent = 'Digite o nome da administradora.';
-      erros.push({ msg: 'Digite o nome da administradora.', foco: admOutra });
-    }
     if (!(st.valor > 0)) falta('[data-q="valor"]', 'Informe quanto deseja receber pela carta.', valorEl);
+    // o extrato é obrigatório: com ele a Vero identifica a administradora, o grupo e a cota
     if (extSt.classList.contains('is-loading') && !extSt.hidden) erros.push({ msg: 'Aguarde um instante: estamos conferindo o extrato.', foco: null });
+    else if (!st.arquivo) falta('[data-q="extrato"]', 'Anexe o extrato atualizado da carta.', inp);
     if (erros.length) {
       $('#err1').textContent = erros.length === 1 ? erros[0].msg : 'Falta pouco: ' + erros[0].msg.charAt(0).toLowerCase() + erros[0].msg.slice(1);
       if (erros[0].foco) erros[0].foco.focus();
       return;
     }
     $('#err1').textContent = '';
-    track('venda_carta_etapa1', { situacao: st.situacao, origem: st.origem, administradora: admNome(), extrato: st.arquivo ? (st.leitura && st.leitura.status) || 'anexado' : 'sem_extrato', origem_lp: lpId() });
+    track('venda_carta_etapa1', { situacao: st.situacao, origem: st.origem, extrato: (st.leitura && st.leitura.status) || 'anexado', origem_lp: lpId() });
     preencherContato();
     flip(true);
     setTimeout(function () { $('#fNome').focus({ preventScroll: true }); }, reduceMotion ? 0 : 650);
@@ -2210,7 +2358,7 @@ var CONFIG = {
   }
 
   /* ---------------- Envio único: as duas etapas + o extrato, direto ao CRM ---------------- */
-  var SIT = { 'Contemplada': 'contemplada', 'Em andamento': 'em_andamento', 'Cancelada': 'cancelada', 'Não sei': 'nao_informada' };
+  var SIT = { 'Contemplada': 'contemplada', 'Em andamento': 'em_andamento', 'Cancelada': 'cancelada' };
   var ORI = { 'Carta própria': 'propria', 'Intermediação': 'intermediacao' };
   function dinheiro(s) {
     if (!s) return null;
@@ -2222,12 +2370,7 @@ var CONFIG = {
     try { return d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); }
     catch (e) { return d.toISOString(); }
   }
-  /* "Não sei" conta como contemplada só quando o extrato traz a data da contemplação */
-  function contemplada(d) {
-    if (st.situacao === 'Contemplada') return true;
-    if (st.situacao === 'Em andamento' || st.situacao === 'Cancelada') return false;
-    return !!(d && d.Data_Contemplacao);
-  }
+  function contemplada() { return st.situacao === 'Contemplada'; }
   function utm() {
     try { if (window.VeroRastreio && window.VeroRastreio.utm) return window.VeroRastreio.utm(); } catch (e) { /* segue com a URL */ }
     var out = {};
@@ -2260,7 +2403,7 @@ var CONFIG = {
     var nome = $('#fNome').value.trim().replace(/\s+/g, ' '), email = $('#fEmail').value.trim(), tel = cel.value.replace(/\D/g, '');
     var obsCli = obs.value.trim(), acesso = origemAcesso(u);
     var notas = [
-      'Situação informada: ' + st.situacao + (st.situacao === 'Não sei' ? ' (confirmar pelo extrato na triagem)' : ''),
+      'Situação informada: ' + st.situacao,
       'Origem: ' + (st.origem === 'Intermediação' ? 'intermediação (representa o titular)' : 'carta própria (titular)'),
       'Contato: ' + S2.contato + ' · ' + S2.horario,
       a ? 'Extrato: ' + a.nome + ' (' + MIMES[a.tipo] + ', ' + tamanho(a.tamanho) + ')' + resumoLeitura() : 'Sem extrato: triagem manual',
@@ -2272,8 +2415,7 @@ var CONFIG = {
     var p = {
       // Campos que o CRM lê (Contemplada › Compras)
       nome: nome, telefone: tel, email: email,
-      administradora: admNome(),
-      contemplada: contemplada(d),
+      contemplada: contemplada(),
       valor_desejado: st.valor,
       observacoes: notas,
       utm: u, pagina: pagina(),
@@ -2296,7 +2438,7 @@ var CONFIG = {
       if (cr) p.credito = cr;
       if (pc) p.valor_parcela = pc;
       if (sd) p.saldo_devedor = sd;
-      p.dados_extrato = { administradora: admNome(), observacao: 'Leitura automática na LP: ' + (st.leitura.status === 'ok' ? 'Grupo e Cota identificados' : 'conferir Grupo e Cota') + ' (' + st.leitura.paginas + ' pág.)' };
+      p.dados_extrato = { observacao: 'Leitura automática na LP: ' + (st.leitura.status === 'ok' ? 'Grupo e Cota identificados' : 'conferir Grupo e Cota') + ' (' + st.leitura.paginas + ' pág.)' };
       if (d.Produto) p.dados_extrato.segmento = d.Produto;
       if (d.Grupo) p.dados_extrato.grupo = d.Grupo;
       if (d.Cota) p.dados_extrato.cota = d.Cota;
@@ -2337,7 +2479,7 @@ var CONFIG = {
     else if (!on && sp) sp.parentNode.removeChild(sp);
   }
   function mostraErroEnvio(titulo, msg) {
-    var resumoCarta = 'Situação: ' + st.situacao + ' · Origem: ' + st.origem + ' · Administradora: ' + admNome() + ' · Valor desejado: ' + brl(st.valor);
+    var resumoCarta = 'Situação: ' + st.situacao + ' · Origem: ' + st.origem + ' · Valor desejado: ' + brl(st.valor);
     sendErr.innerHTML = '';
     var b = document.createElement('b'); b.textContent = titulo;
     var s = document.createElement('span'); s.textContent = msg + ' Se preferir, ';
@@ -2381,7 +2523,7 @@ var CONFIG = {
     $('#resTitle').textContent = 'Recebemos a sua carta, ' + p.nome.split(' ')[0] + '!';
     $('#resCodeBox').hidden = !codigo;
     if (codigo) $('#resCode').textContent = codigo;
-    $('#resTxt').textContent = 'O time da Vero faz a triagem ' + (p.sem_extrato ? 'com os dados enviados. Sem o extrato, a análise é manual e pode levar mais tempo.' : 'da carta a partir dos dados e do extrato.') +
+    $('#resTxt').textContent = 'O time da Vero faz a triagem da carta a partir dos dados e do extrato.' +
       ' Um especialista retorna ' + (p.preferencia_contato === 'WhatsApp' ? 'pelo WhatsApp' : 'por ligação') + ', ' + periodo(p.melhor_horario) + ', com o resultado da análise.' +
       (conf ? ' Enviamos a confirmação com o código para ' + p.email + '.' : '');
     $('#resWa').href = waLink('Olá! Enviei a minha carta pela página de venda de carta contemplada da Vero' + (codigo ? '. Código do envio: ' + codigo : '') + '.');
@@ -2393,9 +2535,9 @@ var CONFIG = {
   $('#tRestart').addEventListener('click', function () {
     resultShown = false; form.reset(); S2.horario = ''; S2.contato = 'WhatsApp';
     $$('[data-v]', form).forEach(function (x) { x.setAttribute('aria-checked', x.getAttribute('data-v') === 'WhatsApp' ? 'true' : 'false'); });
-    st.situacao = ''; st.origem = ''; st.administradora = ''; st.valor = 0;
+    st.situacao = ''; st.origem = ''; st.valor = 0;
     $$('[data-v]', front).forEach(function (x) { x.setAttribute('aria-checked', 'false'); });
-    $('#sitHint').textContent = ''; $('[data-f="admOutra"]').hidden = true; admOutra.value = '';
+    $('#sitHint').textContent = '';
     valorEl.value = ''; obs.value = ''; obsCount.textContent = '0/600';
     limparExtrato();
     $('#leadPanel').hidden = false; $('#resultPanel').hidden = true; sendErr.hidden = true;

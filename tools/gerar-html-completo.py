@@ -5,11 +5,13 @@ publicar ou abrir as páginas sem a pasta assets/.
   index.html               -> dist/lp-consorcios.html   (Vero Consórcios)
   planejamento/index.html  -> dist/lp-planejamento.html (Vero Planejamento)
   troca-facil/index.html   -> dist/lp-troca-facil.html  (Troca Fácil, consórcio de veículos para o Instagram)
-  venda-carta-contemplada/index.html -> dist/lp-venda-carta-contemplada.html (compra de cartas contempladas)
+  venda-carta-contemplada/index.html -> dist/venda-carta.html (venda de carta: compra de cartas contempladas;
+                                        publicada em lp.veroconsorciosbr.com.br/venda-carta.html)
 
 Os links entre as LPs apontam para os endereços finais da hospedagem (HostGator):
   - menu Ecossistema da LP de consórcios -> https://veroconsorciosbr.com.br/planejamento/
   - logo da Troca Fácil e da LP de venda de carta -> https://veroconsorciosbr.com.br/
+  - menu Ecossistema da LP de venda de carta -> https://veroconsorciosbr.com.br/planejamento/
 
 CRM: todo arquivo gerado já sai ligado ao CRM (https://crm.veroconsorciosbr.com.br). O gerador embute no <head>
 o bloco "vero-lp" (o mesmo formato do scripts/preparar-lp.js do CRM): a configuração window.VERO_LP, o trecho
@@ -97,8 +99,8 @@ LPS = [
     (RAIZ / 'planejamento' / 'index.html', 'lp-planejamento.html', 'planejamento', 'planejamento', [], 'lead'),
     (RAIZ / 'troca-facil' / 'index.html', 'lp-troca-facil.html', 'troca-facil', 'consorcio',
      [('href="../index.html"', f'href="{SITE}/"')], 'lead'),   # o logo leva à LP principal
-    (RAIZ / 'venda-carta-contemplada' / 'index.html', 'lp-venda-carta-contemplada.html', 'venda-carta-contemplada', 'consorcio',
-     [('href="../index.html"', f'href="{SITE}/"')], 'compra'),
+    (RAIZ / 'venda-carta-contemplada' / 'index.html', 'venda-carta.html', 'venda-carta', 'consorcio',
+     [('href="../index.html"', f'href="{SITE}/"'), ('href="../planejamento/index.html"', f'href="{SITE}/planejamento/"')], 'compra'),
 ]
 
 
