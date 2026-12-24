@@ -1,10 +1,11 @@
 # LPs de captação — Vero Consórcios e Vero Planejamento
 
-O repositório tem três landing pages separadas, com a mesma identidade visual (cores, fontes, componentes e modo claro/escuro):
+O repositório tem quatro landing pages separadas, com a mesma identidade visual (cores, fontes, componentes e modo claro/escuro):
 
 - **Vero Consórcios** (`index.html`): consultoria de consórcio. Descrita a partir daqui.
 - **Vero Planejamento** (`planejamento/index.html`): planejamento financeiro. Ver a seção [LP Vero Planejamento](#lp-vero-planejamento).
 - **Troca Fácil** (`troca-facil/index.html`): consórcio de veículos para campanhas do Instagram, com consulta à Tabela FIPE. Ver a seção [LP Troca Fácil](#lp-troca-fácil).
+- **Venda de carta contemplada** (`venda-carta-contemplada/index.html`): a Vero compra a carta do cliente (contemplada, em andamento ou cancelada), com envio do extrato e aprovação por e-mail no CRM. Ver a seção [LP Venda de Carta Contemplada](#lp-venda-de-carta-contemplada).
 
 No topo da LP de consórcios, o menu **Ecossistema** mostra o logo da Vero Planejamento ao passar o mouse; o clique abre a LP de planejamento em nova guia. A LP de planejamento não tem nenhuma referência à Vero Consórcios.
 
@@ -15,8 +16,10 @@ index.html                    página (usa os arquivos de assets/)
 dist/lp-consorcios.html       LP Vero Consórcios em arquivo único
 dist/lp-planejamento.html     LP Vero Planejamento em arquivo único
 dist/lp-troca-facil.html      LP Troca Fácil em arquivo único
+dist/lp-venda-carta-contemplada.html  LP de venda de carta contemplada em arquivo único
 planejamento/                 LP Vero Planejamento (index.html + assets/ próprios)
 troca-facil/                  LP Troca Fácil (index.html + assets/ próprios)
+venda-carta-contemplada/      LP de venda de carta (index.html, .htaccess, assets/ e o leitor de PDF em assets/pdfjs/)
 assets/css/design-tokens.css  tokens oficiais da marca (referência)
 assets/fonts/                 arquivos licenciados da Famels
 assets/img/                   logo, fotos do fundador e do escritório, capa do vídeo do Trabalhe Conosco
@@ -24,7 +27,7 @@ assets/img/metodologia/       fotos dos 4 passos da Metodologia (Pexels, uso liv
 assets/video/time-vero.mp4    vídeo de fundo do Trabalhe Conosco (sem áudio, ~0,5 MB)
 assets/img/adm/               logos das administradoras (Névoa, fundo transparente)
 tools/converter-logo.py       converte novos logos para o padrão da faixa
-tools/gerar-html-completo.py  gera os três arquivos únicos da pasta dist/ (minificados)
+tools/gerar-html-completo.py  gera os arquivos únicos da pasta dist/ (minificados)
 tools/minificar.mjs           minificação usada pelo gerador (instale com: cd tools && npm install)
 tools/vero-lp/vero-rastreio.js rastreio e envio ao CRM (cópia do public/lp/vero-rastreio.js do repositório do CRM)
 tools/vero-lp/lp-pela-pasta.js identifica a LP pela pasta em que ela foi publicada
@@ -148,7 +151,7 @@ Coloque os arquivos licenciados em `assets/fonts/Famels-Regular.woff2` e `assets
 
 ## HTML completo (arquivo único)
 
-O `dist/lp-consorcios.html` (consórcios), o `dist/lp-planejamento.html` (planejamento) e o `dist/lp-troca-facil.html` (Troca Fácil) têm tudo dentro deles: CSS, JavaScript, ícones e imagens. Funcionam sozinhos, sem a pasta `assets/`, e saem **já ligados ao CRM** (veja "Leads no CRM"). Os links entre as LPs apontam para os endereços finais: o menu Ecossistema abre `https://veroconsorciosbr.com.br/planejamento/` e o logo da Troca Fácil leva a `https://veroconsorciosbr.com.br/`.
+O `dist/lp-consorcios.html` (consórcios), o `dist/lp-planejamento.html` (planejamento), o `dist/lp-troca-facil.html` (Troca Fácil) e o `dist/lp-venda-carta-contemplada.html` (venda de carta) têm tudo dentro deles: CSS, JavaScript, ícones e imagens. Funcionam sozinhos, sem a pasta `assets/`, e saem **já ligados ao CRM** (veja "Leads no CRM"). Os links entre as LPs apontam para os endereços finais: o menu Ecossistema abre `https://veroconsorciosbr.com.br/planejamento/` e o logo da Troca Fácil e da LP de venda de carta leva a `https://veroconsorciosbr.com.br/`.
 
 **Onde publicar (HostGator).** Cada LP é uma pasta com um arquivo `index.html` dentro; o nome da pasta vira o endereço (minúsculas, sem acento, sem espaço, com hífen):
 
@@ -159,7 +162,9 @@ public_html/                         → veroconsorciosbr.com.br (páginas princ
   seguros/index.html
 lp.veroconsorciosbr.com.br/          → lp.veroconsorciosbr.com.br (LPs de campanha e de afiliados)
   troca-facil/index.html             ← dist/lp-troca-facil.html
-  compra-carta-contemplada/index.html
+  venda-carta-contemplada/index.html ← dist/lp-venda-carta-contemplada.html
+  venda-carta-contemplada/.htaccess  ← venda-carta-contemplada/.htaccess (segurança; envie junto)
+  venda-carta-contemplada/assets/pdfjs/ ← opcional: sem ela, o leitor de PDF vem do CDN jsDelivr
   afiliados/nome-do-afiliado/index.html
 ```
 
@@ -304,8 +309,9 @@ Todo arquivo da pasta `dist/` sai ligado ao CRM (`https://crm.veroconsorciosbr.c
 
 - **A LP se identifica pela pasta.** O lead chega ao CRM com o identificador da página de onde veio: `veroconsorciosbr.com.br/planejamento/` → `planejamento`; `lp.veroconsorciosbr.com.br/troca-facil/` → `troca-facil`; `lp.veroconsorciosbr.com.br/afiliados/joao-silva/` → `afiliados-joao-silva`. Na raiz do site, vale o identificador padrão da LP (`consorcios`). O mesmo arquivo pode ser publicado em várias pastas (ex.: uma por afiliado), e cada uma chega ao CRM separada. No CRM, o lead entra com origem LP, a LP, o formulário, a área, a página, as UTMs, o primeiro e o último toque e os identificadores de clique (gclid, fbclid…), e a roleta distribui.
 - **Nome amigável no CRM:** em Ferramentas › LPs e rastreio, cadastre o identificador (ex.: `afiliados-joao-silva`) com nome e área. Sem cadastro, o lead chega como "LP Afiliados joao silva", com a área da LP.
-- **Identificador e área de cada LP:** tabela `LPS` do `tools/gerar-html-completo.py` (consórcios → `consorcios`/`consorcio`; planejamento → `planejamento`/`planejamento`; Troca Fácil → `troca-facil`/`consorcio`). Uma LP nova entra nessa tabela, e o gerador recusa uma LP sem `leadEndpoint`, para nenhuma sair desligada do CRM.
-- **Sites autorizados no CRM:** o CRM grava o lead de qualquer endereço, mas só libera a resposta ao navegador para os sites da lista `LP_ALLOWED_ORIGINS` (variável do CRM na Vercel). Inclua `https://lp.veroconsorciosbr.com.br` na lista, junto com `https://veroconsorciosbr.com.br` e `https://www.veroconsorciosbr.com.br`.
+- **Identificador e área de cada LP:** tabela `LPS` do `tools/gerar-html-completo.py` (consórcios → `consorcios`/`consorcio`; planejamento → `planejamento`/`planejamento`; Troca Fácil → `troca-facil`/`consorcio`; venda de carta → `venda-carta-contemplada`/`consorcio`). Uma LP nova entra nessa tabela, e o gerador recusa uma LP sem `leadEndpoint`, para nenhuma sair desligada do CRM.
+- **LP de venda de carta:** não gera lead. Ela envia a carta para a **compra de contempladas** do CRM (`/api/publico/compra-contemplada`), com o extrato anexado (envio "compra" na tabela `LPS`; o gerador confere essa rota em vez do `leadEndpoint`). Veja a seção [LP Venda de Carta Contemplada](#lp-venda-de-carta-contemplada).
+- **Sites autorizados no CRM:** o CRM grava o lead de qualquer endereço, mas só libera a resposta ao navegador para os sites da lista `LP_ALLOWED_ORIGINS` (variável do CRM na Vercel). Inclua `https://lp.veroconsorciosbr.com.br` na lista, junto com `https://veroconsorciosbr.com.br` e `https://www.veroconsorciosbr.com.br`. **Na LP de venda de carta isso é obrigatório:** ela envia em JSON, e o navegador pergunta ao CRM antes de enviar; sem o site na lista, a carta não é enviada (o visitante vê o aviso com a opção do WhatsApp).
 - **Testes:** abrir o arquivo do `dist/` no computador e enviar o formulário cria um lead de verdade no CRM. Use dados de teste e apague o cadastro depois.
 - **Rastreio:** o `tools/vero-lp/vero-rastreio.js` é cópia do `public/lp/vero-rastreio.js` do repositório do CRM. Quando o CRM mudar esse arquivo, copie de novo e gere os arquivos.
 
@@ -347,7 +353,7 @@ Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generat
 ## O que falta preencher
 - [x] WhatsApp comercial: (51) 98912-1113 (botão flutuante, Dúvidas e rodapé)
 - [x] Envio dos leads ao CRM (gerador, em todos os arquivos do `dist/`)
-- [ ] Incluir `https://lp.veroconsorciosbr.com.br` em `LP_ALLOWED_ORIGINS` no CRM (Vercel)
+- [ ] Incluir `https://lp.veroconsorciosbr.com.br` em `LP_ALLOWED_ORIGINS` no CRM (Vercel) — sem isso a LP de venda de carta não envia
 - [x] Estoque de cartas contempladas do parceiro (planilha de 07/11/2026)
 - [ ] Atualizar o estoque de contempladas sempre que o parceiro enviar a planilha nova (`tools/importar-contempladas.py`)
 - [x] Logos das 11 administradoras parceiras
@@ -513,6 +519,65 @@ O CET do financiamento fica em torno de 28% a.a. No consórcio, a taxa aparece c
 - [ ] Confirmar a taxa de administração (16%), o fundo de reserva (1,98%), o prazo (100 meses) e o redutor (50%) com a administradora parceira
 - [ ] Confirmar a autorização de uso das fotos dos carros e da foto do topo: vieram do site do Consórcio Volkswagen (Volkswagen/Embracon). Se a Vero não tiver essa autorização, troque pelos arquivos do kit da administradora ou por fotos próprias, com os mesmos nomes
 - [ ] Uma vez por mês, conferir se o carrossel mostra o mês de referência novo da FIPE (a atualização é automática; se não mudar, atualize os `data-fipe` dos cartões)
+
+## LP Venda de Carta Contemplada
+
+Página separada (`venda-carta-contemplada/index.html`) para quem quer **vender a carta de consórcio** para a Vero: o foco é a carta contemplada, e a página também recebe cartas em andamento e canceladas. Segue o padrão da Vero (modo escuro com blocos claros, LiquidGlass, Famels/Manrope e Poppins), sem cores, fontes, vídeos ou redes sociais da LP de referência. Endereço: `https://lp.veroconsorciosbr.com.br/venda-carta-contemplada/`.
+
+| # | Seção | Conteúdo |
+|---|-------|----------|
+| 0 | **Cabeçalho** | Logo (leva à LP principal), WhatsApp e "Vender minha carta", que leva ao formulário. |
+| 1 | **Topo + formulário** | Título focado na carta contemplada e o formulário em 2 etapas. Logo abaixo, o bloco "Não tem o extrato em mãos agora?", com o botão "Falar com um especialista no WhatsApp" (link exato da especificação). |
+| 2 | **Como funciona** | Três etapas: envio dos dados e do extrato, triagem da carta e retorno da análise (se a Vero compra ou não). |
+| 3 | **Quais Consórcios Compramos** | Carta contemplada (foco principal, na largura toda), em andamento e cancelada, com o texto da especificação. O botão de cada tipo já marca a situação no formulário. |
+| 4 | **Perguntas Frequentes** | Nove perguntas em acordeão acessível (teclado e leitor de tela). O `<head>` traz o mesmo conteúdo em JSON-LD (`FAQPage`). |
+| 5 | **Redes sociais** | Três celulares cortados (Instagram, LinkedIn e YouTube) antes do rodapé; no celular, a versão simplificada, sem rolagem lateral. |
+
+**Formulário em 2 etapas** (um único envio no fim, com o extrato):
+- **Etapa 1 · a carta:** situação (Contemplada, Em andamento, Cancelada ou Não sei), origem (carta própria ou intermediação), administradora (logos; "Outra" abre o campo do nome), quanto deseja receber (R$), o extrato (opcional: PDF ou foto até 3 MB) e observações.
+- **Etapa 2 · contato:** nome, e-mail, celular, preferência de contato, melhor horário e o aceite da Política de Privacidade (o envio registra a versão do termo, a data e a hora).
+- Ao voltar da Etapa 2 para a 1, as respostas e o arquivo continuam lá. Sem o aceite, o envio não sai.
+
+**Leitura do extrato.** O PDF é lido no próprio navegador pelo PDF.js 5.6.205 (pasta `assets/pdfjs/` ou, se ela não for publicada, o CDN jsDelivr), com as regras de leitura da LP de referência: grupo, cota, bem, crédito, parcela, saldo devedor, data da contemplação e outros campos. O resumo aparece para o cliente conferir e segue para o CRM com o arquivo. Na carta própria, o nome e o telefone do titular já preenchem a Etapa 2. Foto acima de 3 MB é reduzida no navegador; PDF acima de 3 MB, arquivo vazio ou de outro tipo (conferido pelo conteúdo, não pelo nome) é recusado com a explicação. PDF sem grupo e cota identificados segue anexado para a triagem.
+
+**Para onde vai.** Direto para o CRM, em Contemplada › Compras (`/api/publico/compra-contemplada`). A carta entra como "Aguardando aprovação", com um código `CP-000000`, e o CRM manda aos aprovadores o e-mail com os dados, o extrato anexado e os botões **Aprovar** e **Recusar**. Aprovada, a compra vai para "Em análise"; recusada, fica registrada com o motivo. O link vale 15 dias, e um segundo clique só mostra a decisão já tomada. O cliente vê o código do envio e como será o retorno. Se o envio falhar, a página explica o motivo e oferece o WhatsApp com o resumo da carta (sem dados pessoais).
+
+**No CRM (uma vez):**
+- `LP_ALLOWED_ORIGINS` com `https://lp.veroconsorciosbr.com.br` (sem isso a página não consegue enviar).
+- Configurações › aprovadores: `admin@veroconsorciosbr.com.br` (sem a lista, o e-mail vai para os administradores).
+- E-mail do CRM (SMTP) configurado, para o e-mail de aprovação sair.
+
+**Configurações da página** (objeto `CONFIG`, no início do `<script>`): `whatsapp`, `crm` (no arquivo do `dist/` vale o endereço do bloco `vero-lp`), `termoVersao` (mude junto com o texto da Política de Privacidade), `extratoMaxBytes`, `pdfjs`, `tempoMinimo` e `textoSemExtrato`.
+
+**Eventos** (`window.dataLayer`, sem dados pessoais, todos com `origem_lp`):
+
+| Evento | Quando |
+|--------|--------|
+| `venda_carta_iniciada` | primeira interação com o formulário |
+| `extrato_anexado` | arquivo aceito, com `tipo` (pdf ou imagem), `leitura` (ok, parcial, senha, sem_leitura) e `paginas` |
+| `extrato_erro` | arquivo recusado, com o `motivo` (formato, tamanho, vazio, leitura) |
+| `extrato_removido` | arquivo removido |
+| `venda_carta_etapa1` | Etapa 1 concluída |
+| `lead_venda_carta` | carta enviada (use como conversão); dispara também `generate_lead` e `Lead` quando `gtag` e `fbq` existirem |
+| `venda_carta_erro` | falha no envio, com o `status` (429, 400, rede, tempo) |
+| `whatsapp_sem_extrato` | clique no WhatsApp do bloco "Não tem o extrato", com a `posicao` e a `pagina` |
+| `whatsapp_clique` | outros botões de WhatsApp, com a `origem` |
+| `faq_item_expand` | pergunta aberta, com `question_id` e `question` |
+| `social_click` | clique numa rede, com `network` (instagram, linkedin, youtube, facebook) e `posicao` |
+
+**Segurança.**
+- **Na página:** confere o tipo do arquivo pelos primeiros bytes e o tamanho; campo invisível contra robôs e tempo mínimo de preenchimento; envio em JSON com verificação de origem (CORS); tempo máximo de 60 s; eventos sem dados pessoais.
+- **No CRM (já existe):** valida os campos de novo, confere tipo e conteúdo do arquivo (até 3 MB), aceita só os sites da lista, limita 6 envios a cada 10 minutos por IP e o corpo a 4,4 MB, e a compra só passa de "Aguardando aprovação" para "Em análise" ou "Recusada". Os links de aprovação são aleatórios, guardados só como hash (SHA-256), valem 15 dias e não repetem a decisão.
+- **Na hospedagem:** `venda-carta-contemplada/.htaccess` (só HTTPS, sem listagem da pasta, cabeçalhos de segurança e o tipo certo para o leitor de PDF). Publique junto com o `index.html`.
+- **Testes:** enviar pelo arquivo do `dist/` cria uma compra de verdade no CRM. Use dados de teste e recuse ou apague a compra depois.
+
+**O que falta na LP de venda de carta**
+- [ ] `LP_ALLOWED_ORIGINS`, aprovadores e SMTP no CRM (acima)
+- [ ] E-mail de confirmação para o vendedor: o CRM ainda não envia (mudança no CRM)
+- [ ] Aviso no WhatsApp (grupo "VERO Notificações") a cada carta: depende do endereço ou da integração que o Paulo vai passar (mudança no CRM)
+- [ ] Firewall/CDN com bloqueio de robôs na frente do domínio (ex.: Cloudflare), antivírus/quarentena dos extratos e fila com novas tentativas no e-mail de aprovação (hoje a falha fica registrada na compra e aparece no sino do CRM)
+- [ ] Meta Pixel e Google Tag Manager no `<head>`; imagem de compartilhamento (`og:image`)
+- [ ] Texto da Política de Privacidade revisado pelo jurídico (versão 1.0)
 
 ## Observações
 - **Resultado só depois do cadastro.** O simulador mostra a estimativa apenas após o cadastro, para que o cliente deixe os dados antes de ver o valor.

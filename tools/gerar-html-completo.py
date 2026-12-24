@@ -5,17 +5,22 @@ publicar ou abrir as páginas sem a pasta assets/.
   index.html               -> dist/lp-consorcios.html   (Vero Consórcios)
   planejamento/index.html  -> dist/lp-planejamento.html (Vero Planejamento)
   troca-facil/index.html   -> dist/lp-troca-facil.html  (Troca Fácil, consórcio de veículos para o Instagram)
+  venda-carta-contemplada/index.html -> dist/lp-venda-carta-contemplada.html (compra de cartas contempladas)
 
 Os links entre as LPs apontam para os endereços finais da hospedagem (HostGator):
   - menu Ecossistema da LP de consórcios -> https://veroconsorciosbr.com.br/planejamento/
-  - logo da Troca Fácil                  -> https://veroconsorciosbr.com.br/
+  - logo da Troca Fácil e da LP de venda de carta -> https://veroconsorciosbr.com.br/
 
 CRM: todo arquivo gerado já sai ligado ao CRM (https://crm.veroconsorciosbr.com.br). O gerador embute no <head>
 o bloco "vero-lp" (o mesmo formato do scripts/preparar-lp.js do CRM): a configuração window.VERO_LP, o trecho
 tools/vero-lp/lp-pela-pasta.js e o tools/vero-lp/vero-rastreio.js (cópia do public/lp/vero-rastreio.js do CRM),
-e troca o leadEndpoint vazio da LP pelo endereço do CRM. A LP se identifica pela pasta em que for publicada
+e troca o leadEndpoint vazio da LP pelo endereço do CRM. A LP de venda de carta contemplada não gera lead: ela envia
+a carta para a compra de contempladas do CRM (/api/publico/compra-contemplada), lendo o endereço do mesmo bloco
+(envio "compra" na tabela LPS). A LP se identifica pela pasta em que for publicada
 (ex.: lp.veroconsorciosbr.com.br/afiliados/joao-silva/ -> afiliados-joao-silva); na raiz do site, usa o
 identificador padrão da tabela LPS abaixo. Toda LP nova entra na tabela LPS com o identificador e a área.
+O leitor de PDF da LP de venda de carta (pasta assets/pdfjs/) não é embutido: publique a pasta junto com o
+arquivo ou deixe sem ela, que a página usa o mesmo leitor no CDN jsDelivr.
 O vídeo de fundo da LP de planejamento (planejamento/assets/video/familia.mp4) é embutido
 quando existe e tem até 8 MB; acima disso, publique o vídeo junto com o arquivo.
 
@@ -83,13 +88,17 @@ CRM = 'https://crm.veroconsorciosbr.com.br'
 AREAS = ('consorcio', 'planejamento', 'seguros', 'investimentos')
 INICIO, FIM = '<!-- vero-lp:inicio -->', '<!-- vero-lp:fim -->'
 
-# origem -> arquivo único, identificador padrão no CRM (usado na raiz do site), área no CRM e trocas de texto
+# origem -> arquivo único, identificador padrão no CRM (usado na raiz do site), área no CRM, trocas de texto e envio:
+#   "lead"   formulário de lead (leadEndpoint ligado ao CRM)
+#   "compra" carta enviada à compra de contempladas do CRM (/api/publico/compra-contemplada, com o extrato anexado)
 LPS = [
     (RAIZ / 'index.html', 'lp-consorcios.html', 'consorcios', 'consorcio',
-     [('href="planejamento/index.html"', f'href="{SITE}/planejamento/"')]),
-    (RAIZ / 'planejamento' / 'index.html', 'lp-planejamento.html', 'planejamento', 'planejamento', []),
+     [('href="planejamento/index.html"', f'href="{SITE}/planejamento/"')], 'lead'),
+    (RAIZ / 'planejamento' / 'index.html', 'lp-planejamento.html', 'planejamento', 'planejamento', [], 'lead'),
     (RAIZ / 'troca-facil' / 'index.html', 'lp-troca-facil.html', 'troca-facil', 'consorcio',
-     [('href="../index.html"', f'href="{SITE}/"')]),   # o logo leva à LP principal
+     [('href="../index.html"', f'href="{SITE}/"')], 'lead'),   # o logo leva à LP principal
+    (RAIZ / 'venda-carta-contemplada' / 'index.html', 'lp-venda-carta-contemplada.html', 'venda-carta-contemplada', 'consorcio',
+     [('href="../index.html"', f'href="{SITE}/"')], 'compra'),
 ]
 
 
@@ -101,8 +110,9 @@ def sem_cabecalho(arquivo):
     return js.strip()
 
 
-def ligar_crm(destino, lp, area):
-    """Embute o bloco vero-lp logo depois do <head> (substitui um bloco anterior) e liga o leadEndpoint ao CRM."""
+def ligar_crm(destino, lp, area, envio='lead'):
+    """Embute o bloco vero-lp logo depois do <head> (substitui um bloco anterior) e liga o leadEndpoint ao CRM.
+    No envio "compra" a página já lê o endereço do CRM no bloco (window.VERO_LP.crm): só confere a rota de envio."""
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]{0,39}', lp) or area not in AREAS:
         raise SystemExit(f'{destino.name}: identificador ou área inválidos ({lp}, {area}).')
     cfg = '{crm:%s,lp:%s,area:%s}' % tuple(json.dumps(x) for x in (CRM, lp, area))
@@ -121,15 +131,20 @@ def ligar_crm(destino, lp, area):
         charset = re.compile(r'<meta\s+charset=["\']?[\w-]+["\']?\s*/?>', re.I).search(html, head.end(), head.end() + 400)
         pos = charset.end() if charset else head.end()
         html = html[:pos] + '\n' + bloco + html[pos:]
-    html, n = re.subn(r'leadEndpoint\s*:\s*(""|\'\')', 'leadEndpoint:window.VeroLP?VeroLP.endpoint():""', html)
-    if not n and 'leadEndpoint:window.VeroLP?VeroLP.endpoint():""' not in html:
-        raise SystemExit(f'{destino.name}: não encontrei leadEndpoint:"" na LP; o formulário não chegaria ao CRM.')
+    if envio == 'compra':
+        if '/api/publico/compra-contemplada' not in html:
+            raise SystemExit(f'{destino.name}: não encontrei o envio para /api/publico/compra-contemplada; a carta não chegaria ao CRM.')
+    else:
+        html, n = re.subn(r'leadEndpoint\s*:\s*(""|\'\')', 'leadEndpoint:window.VeroLP?VeroLP.endpoint():""', html)
+        if not n and 'leadEndpoint:window.VeroLP?VeroLP.endpoint():""' not in html:
+            raise SystemExit(f'{destino.name}: não encontrei leadEndpoint:"" na LP; o formulário não chegaria ao CRM.')
     destino.write_text(html, encoding='utf-8')
-    print(f'{destino.relative_to(RAIZ)}: ligada ao CRM (lp padrão "{lp}", área "{area}")')
+    print(f'{destino.relative_to(RAIZ)}: ligada ao CRM (lp padrão "{lp}", área "{area}"'
+          + (', envio da carta à compra de contempladas)' if envio == 'compra' else ')'))
 
 
-for origem, nome, lp, area, trocas in LPS:
+for origem, nome, lp, area, trocas, envio in LPS:
     gerar(origem, RAIZ / 'dist' / nome, trocas=trocas)
 minificar(*(RAIZ / 'dist' / nome for _, nome, *_ in LPS))
-for _, nome, lp, area, _ in LPS:
-    ligar_crm(RAIZ / 'dist' / nome, lp, area)
+for _, nome, lp, area, _, envio in LPS:
+    ligar_crm(RAIZ / 'dist' / nome, lp, area, envio)
