@@ -542,10 +542,13 @@ Página separada (`venda-carta-contemplada/index.html`) para quem quer **vender 
 
 **Para onde vai.** Direto para o CRM, em Contemplada › Compras (`/api/publico/compra-contemplada`). A carta entra como "Aguardando aprovação", com um código `CP-000000`, e o CRM manda aos aprovadores o e-mail com os dados, o extrato anexado e os botões **Aprovar** e **Recusar**. Aprovada, a compra vai para "Em análise"; recusada, fica registrada com o motivo. O link vale 15 dias, e um segundo clique só mostra a decisão já tomada. O cliente vê o código do envio e como será o retorno. Se o envio falhar, a página explica o motivo e oferece o WhatsApp com o resumo da carta (sem dados pessoais).
 
+**Confirmação e aviso (CRM no ramo `claude/magical-knuth-g409xu`, ainda não publicado).** Quem informa o e-mail recebe "Recebemos a sua carta" com o código, a situação, a origem, o valor pedido, se o extrato veio e os próximos passos (com a versão sem extrato); a página só diz "Enviamos a confirmação com o código para …" quando o CRM confirma o envio (`confirmacao_email: true`), então funciona igual com o CRM antigo. No máximo 3 confirmações por endereço em 24 horas. Cada carta também gera uma mensagem no grupo de WhatsApp escolhido (ex.: "VERO Notificações"), enviada pelo WhatsApp Lite do próprio CRM, sem telefone nem e-mail do vendedor e com o link para aprovar. Se o envio falhar, o CRM tenta de novo até 3 vezes em 6 horas, registra cada tentativa em Integrações › Avisos por WhatsApp e avisa os administradores no sino. O histórico da compra mostra "Confirmação ao vendedor" e "Aviso no WhatsApp". Não depende de endereço externo.
+
 **No CRM (uma vez):**
 - `LP_ALLOWED_ORIGINS` com `https://lp.veroconsorciosbr.com.br` (sem isso a página não consegue enviar).
 - Configurações › aprovadores: `admin@veroconsorciosbr.com.br` (sem a lista, o e-mail vai para os administradores).
-- E-mail do CRM (SMTP) configurado, para o e-mail de aprovação sair.
+- E-mail do CRM (SMTP) configurado, para o e-mail de aprovação e a confirmação ao vendedor saírem.
+- Aviso no grupo (depois de publicar o ramo do CRM): Contemplada › Parceiros › Configuração do módulo › **Aviso das cartas da LP no WhatsApp**. Escolha o número do WhatsApp Lite que participa do grupo, cole o link de convite do grupo, clique em **Reconhecer**, depois em **Enviar mensagem de teste** e em **Salvar configuração**.
 
 **Configurações da página** (objeto `CONFIG`, no início do `<script>`): `whatsapp`, `crm` (no arquivo do `dist/` vale o endereço do bloco `vero-lp`), `termoVersao` (mude junto com o texto da Política de Privacidade), `extratoMaxBytes`, `pdfjs`, `tempoMinimo` e `textoSemExtrato`.
 
@@ -573,8 +576,9 @@ Página separada (`venda-carta-contemplada/index.html`) para quem quer **vender 
 
 **O que falta na LP de venda de carta**
 - [ ] `LP_ALLOWED_ORIGINS`, aprovadores e SMTP no CRM (acima)
-- [ ] E-mail de confirmação para o vendedor: o CRM ainda não envia (mudança no CRM)
-- [ ] Aviso no WhatsApp (grupo "VERO Notificações") a cada carta: depende do endereço ou da integração que o Paulo vai passar (mudança no CRM)
+- [x] E-mail de confirmação para o vendedor (CRM, ramo `claude/magical-knuth-g409xu`)
+- [x] Aviso no WhatsApp a cada carta, com novas tentativas e registro das falhas (CRM, mesmo ramo; pelo WhatsApp Lite, sem depender de endereço externo)
+- [ ] Publicar o ramo do CRM (juntar ao ramo principal) e configurar o aviso no grupo (acima)
 - [ ] Firewall/CDN com bloqueio de robôs na frente do domínio (ex.: Cloudflare), antivírus/quarentena dos extratos e fila com novas tentativas no e-mail de aprovação (hoje a falha fica registrada na compra e aparece no sino do CRM)
 - [ ] Meta Pixel e Google Tag Manager no `<head>`; imagem de compartilhamento (`og:image`)
 - [ ] Texto da Política de Privacidade revisado pelo jurídico (versão 1.0)

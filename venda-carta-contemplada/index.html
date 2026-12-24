@@ -2364,7 +2364,7 @@ var CONFIG = {
       track('lead_venda_carta', { situacao: p.situacao_carta, origem: p.origem_carta, extrato: p.sem_extrato ? 'sem_extrato' : p.extrato_anexo.leitura, origem_lp: lpId() });
       if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'BRL', value: st.valor });
       if (window.fbq) window.fbq('track', 'Lead', { currency: 'BRL', value: st.valor });
-      mostrarRetorno(j && j.codigo, p);
+      mostrarRetorno(j && j.codigo, p, !!(j && j.confirmacao_email));
     }, function (err) {
       enviando = false; carregandoBtn(false);
       err = err || {};
@@ -2375,13 +2375,15 @@ var CONFIG = {
       else mostraErroEnvio('Não foi possível enviar agora', 'Não conseguimos falar com o nosso sistema. Confira a internet e toque em enviar de novo.');
     });
   });
-  function mostrarRetorno(codigo, p) {
+  /* conf: o CRM confirmou que mandou o e-mail de confirmação ao vendedor (só então a tela fala do e-mail). */
+  function mostrarRetorno(codigo, p, conf) {
     if (resultShown) return; resultShown = true;
     $('#resTitle').textContent = 'Recebemos a sua carta, ' + p.nome.split(' ')[0] + '!';
     $('#resCodeBox').hidden = !codigo;
     if (codigo) $('#resCode').textContent = codigo;
     $('#resTxt').textContent = 'O time da Vero faz a triagem ' + (p.sem_extrato ? 'com os dados enviados. Sem o extrato, a análise é manual e pode levar mais tempo.' : 'da carta a partir dos dados e do extrato.') +
-      ' Um especialista retorna ' + (p.preferencia_contato === 'WhatsApp' ? 'pelo WhatsApp' : 'por ligação') + ', ' + periodo(p.melhor_horario) + ', com o resultado da análise.';
+      ' Um especialista retorna ' + (p.preferencia_contato === 'WhatsApp' ? 'pelo WhatsApp' : 'por ligação') + ', ' + periodo(p.melhor_horario) + ', com o resultado da análise.' +
+      (conf ? ' Enviamos a confirmação com o código para ' + p.email + '.' : '');
     $('#resWa').href = waLink('Olá! Enviei a minha carta pela página de venda de carta contemplada da Vero' + (codigo ? '. Código do envio: ' + codigo : '') + '.');
     $('#leadPanel').hidden = true; $('#resultPanel').hidden = false;
     syncH();
