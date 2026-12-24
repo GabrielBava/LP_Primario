@@ -332,7 +332,7 @@ Campos do **pop-up de alavancagem**:
 - `simulacao` (`credito_simulado`, `repetir_ciclo`, `investimento_inicial_mensal`, `patrimonio_projetado_10_anos`)
 - `aceite_privacidade`, `origem` ("LP Mecanismo de Alavancagem"), `pagina`, `data`, `utm`
 
-**Eventos.** Estes eventos são enviados ao `window.dataLayer` (Google Tag Manager), sem dados pessoais:
+**Eventos.** Estes eventos são enviados ao `window.dataLayer` (Google Tag Manager), sem dados pessoais. Os de acesso, rupturas de sessão e segurança estão em [Google Tag Manager e GA4](#google-tag-manager-e-ga4-lp-principal).
 
 | Evento | Quando |
 |--------|--------|
@@ -349,7 +349,80 @@ Campos do **pop-up de alavancagem**:
 | `linkedin_clique` | clique no LinkedIn do Trabalhe Conosco, com a `origem` (`trabalhe_conosco`, no painel azul, ou `trabalhe_conosco_envio`, depois do envio) |
 | `blog_clique` | clique em "Blog" no menu |
 
-Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generate_lead` e `Lead`. O envio de currículo não dispara essas conversões.
+As conversões do GA4 e do Google Ads saem do GTM, a partir de `lead_simulacao` e `lead_alavancagem`. Se o Meta Pixel (`fbq`) estiver na página, os dois leads também disparam `Lead`. O envio de currículo não dispara essas conversões.
+
+## Google Tag Manager e GA4 (LP principal)
+
+A LP principal (`index.html` → `dist/lp-consorcios.html` → `public_html/index.html`) tem o **Google Tag Manager, contêiner `GTM-WD26V7W4`**, com o código de instalação atual do Google, o mais alto possível no `<head>`. O GA4 é configurado dentro do GTM, não na página. As marcas `<!-- htmlmin:ignore -->` em volta do código deixam ele fora da minificação do gerador.
+
+### O que a página envia
+
+Tudo vai para o `window.dataLayer`, **sem nome, e-mail, telefone nem o que foi digitado**: só nomes de seções e de campos, números e códigos. Cada evento zera os parâmetros do evento anterior, para o GA4 não receber valores antigos.
+
+**Acessos e rupturas de sessão**
+
+| Evento | Quando | Parâmetros |
+|--------|--------|-----------|
+| `secao_vista` | a seção chega ao meio da tela pela primeira vez (o rodapé, quando 1/4 dele aparece) | `secao`: `inicio`, `quem-somos`, `contempladas`, `como-funciona`, `solucoes`, `alavancagem`, `beneficios`, `utilizacoes`, `depoimentos`, `duvidas`, `trabalhe-conosco`, `rodape` |
+| `rolagem` | a rolagem passa de 25, 50, 75 e 90% da página (uma vez cada) | `percentual` |
+| `saida_pagina` | a pessoa fecha a página, sai dela ou troca de aba ou de app (uma vez por visita; de novo se ela voltar pelo botão Voltar) | `ultima_secao` (onde ela estava), `rolagem_max` (%), `tempo_s` (segundos na página) |
+
+**Formulários** (`formulario`: `simulacao`, `alavancagem` ou `trabalhe_conosco`)
+
+| Evento | Quando | Parâmetros |
+|--------|--------|-----------|
+| `form_inicio` | primeira interação com os campos do formulário | `formulario` |
+| `form_erro` | tentativa de envio com campos inválidos (no simulador, também o valor zerado) | `formulario`, `campos` (ex.: `email,celular`) |
+| `form_falha` | o CRM (ou o endereço do Trabalhe Conosco) recusou o envio ou não respondeu | `formulario`, `http` (código da resposta; `0` = sem conexão) |
+| `form_abandono` | a pessoa saiu da página com o formulário começado e não enviado | `formulario`, `etapa` (`simulador` ou `popup` = só abriu; `dados` = chegou aos dados pessoais), `ultimo_campo` (o último campo em que mexeu), `tempo_s` |
+
+O `form_abandono` vai na primeira saída da página. Se a pessoa voltar depois e enviar, o lead também aparece. Para a taxa de abandono, use o funil (`form_inicio` → `lead_simulacao`); o `form_abandono` mostra **onde** ela parou.
+
+**Segurança: `alerta_seguranca`**, com `tipo` e `detalhe` (e `formulario`, quando houver):
+
+| `tipo` | O que indica |
+|--------|--------------|
+| `iframe` | a página foi aberta dentro de outro site (`detalhe`: o site) — cópia ou golpe |
+| `dominio_nao_oficial` | a página está publicada num endereço que não é `veroconsorciosbr.com.br` (`detalhe`: o endereço) — cópia da página |
+| `automacao` | navegador controlado por programa (robô, teste automatizado, ferramentas como o PageSpeed) |
+| `inspecao_codigo` | atalho para abrir o código ou as ferramentas do desenvolvedor (F12, Ctrl+U, Ctrl+Shift+I…) — uma vez por visita |
+| `entrada_suspeita` | texto com cara de ataque num campo (código, SQL, caminho de arquivo); o `detalhe` é só o **nome** do campo, nunca o texto |
+| `envio_rapido` | formulário enviado menos de 3 segundos depois de a página abrir |
+| `envio_sem_digitacao` | formulário enviado com os campos de texto preenchidos sem nenhuma digitação (por programa) |
+| `envio_bloqueado` | o CRM recusou por excesso de envios (`429`) ou bloqueio (`403`) |
+
+São sinais, não provas: um teste com ferramenta automatizada aparece como `automacao`, e quem aperta F12 por curiosidade aparece como `inspecao_codigo`. O que importa é a repetição: muitos alertas do mesmo tipo, da mesma cidade ou da mesma origem, no mesmo dia.
+
+**Limites.** O GA4 só vê quem abre a página no navegador. Ataques que vão direto ao servidor (robôs que enviam ao CRM sem abrir a página, varreduras de pastas, tentativas de senha) **não aparecem no GA4**. Para esses, use:
+- **HostGator** (cPanel › Métricas): *Visitantes* e *Erros* mostram os acessos e as tentativas a páginas que não existem (ex.: `/wp-login.php`, `/.env`), com o IP; em *Segurança › Bloqueador de IP* dá para bloquear um endereço.
+- **Vercel** (projeto do CRM › Logs): os envios recusados com `429` (muitos envios do mesmo IP) e as origens recusadas.
+
+### Configurar o GA4 no GTM (uma vez)
+
+1. **GA4**: em [analytics.google.com](https://analytics.google.com), *Administrador › Fluxos de dados › Web* (crie o fluxo para `veroconsorciosbr.com.br`, se não existir) e copie o **ID de medição** (`G-XXXXXXXXXX`).
+2. **Importar no GTM**: em [tagmanager.google.com](https://tagmanager.google.com), contêiner `GTM-WD26V7W4` › *Administrador › Importar contêiner* › arquivo `tools/gtm/gtm-lp-consorcios.json` › espaço de trabalho *Existente* › **Mesclar** › *Renomear tags, acionadores e variáveis conflitantes* › *Confirmar*. Isso cria:
+   - a variável **`GA4 - ID de medição`** (constante);
+   - a tag **`GA4 - Google tag`** (todas as páginas: carrega o GA4 e envia o `page_view`);
+   - a tag **`GA4 - Eventos da LP`**, que envia cada evento da tabela acima com o mesmo nome e os parâmetros dele;
+   - o acionador **`CE - Eventos da LP (rastreio da página)`** e uma variável `DLV - …` por parâmetro.
+3. Abra a variável `GA4 - ID de medição` e troque `G-XXXXXXXXXX` pelo seu ID.
+4. Se o contêiner **já tinha** uma tag do Google com o mesmo ID `G-`, apague uma das duas (senão as visitas contam em dobro).
+5. **Visualizar** (Tag Assistant) com o endereço do site: role a página, abra o simulador e confira os eventos e a tag `GA4 - Eventos da LP` disparando. Depois, **Enviar › Publicar**.
+
+Sem importar: crie as mesmas peças à mão. Uma tag *Evento do Google Analytics* com nome do evento `{{Event}}`, os parâmetros da tabela como *Variável da camada de dados* e o acionador *Evento personalizado* com a expressão regular `^(secao_vista|rolagem|saida_pagina|form_inicio|form_erro|form_falha|form_abandono|simulacao_iniciada|simulacao_etapa1|lead_simulacao|alavancagem_popup_aberto|lead_alavancagem|whatsapp_clique|blog_clique|ecossistema_clique|linkedin_clique|tema_alterado|contemplada_interesse|contempladas_segmento|curriculo_enviado|alerta_seguranca)$`.
+
+### Depois, no GA4
+
+1. **Dimensões personalizadas** (*Administrador › Definições personalizadas › Criar dimensão*, escopo *Evento*), com o mesmo nome do parâmetro: `secao`, `ultima_secao`, `percentual`, `formulario`, `etapa`, `ultimo_campo`, `campos`, `http`, `tipo`, `detalhe`, `origem`, `categoria`. **Métricas personalizadas**: `tempo_s` (segundos), `rolagem_max` e `credito` (moeda). O GA4 só mostra os parâmetros a partir do dia em que eles são registrados.
+2. **Eventos-chave** (*Administrador › Eventos*): marque `lead_simulacao` e `lead_alavancagem` (e `whatsapp_clique`, se quiser contar o contato pelo WhatsApp). Depois importe-os no Google Ads como conversões.
+3. **Medição otimizada** (*Fluxos de dados › Web*): pode desligar *Interações com formulários*, que fica duplicada com `form_inicio` e os leads. As outras podem ficar ligadas.
+4. **Relatórios** (*Explorar*):
+   - **Onde as visitas se interrompem**: *Forma livre* com a dimensão `ultima_secao` e a contagem do evento `saida_pagina`.
+   - **Funil do simulador**: *Exploração de funil* com `simulacao_iniciada` → `simulacao_etapa1` → `form_inicio` (formulario = simulacao) → `lead_simulacao`. Faça o mesmo com `alavancagem_popup_aberto` → `form_inicio` → `lead_alavancagem`.
+   - **Campos que travam**: `form_erro` por `campos`, e `form_abandono` por `ultimo_campo` e `etapa`.
+   - **Segurança**: `alerta_seguranca` por `tipo` e `detalhe`, com país, cidade, navegador e origem do tráfego. Dica: crie um alerta em *Insights* para quando o evento passar de um número por dia.
+
+**LGPD.** A Política de Privacidade (modal `#privacy`) ganhou o item *Cookies e medição de acessos*. O GTM e o GA4 usam cookies; para pedir consentimento antes de medir, recomenda-se um aviso de cookies com o *Modo de consentimento* do Google (ainda não instalado).
 
 ## O que falta preencher
 - [x] WhatsApp comercial: (51) 98912-1113 (botão flutuante, Dúvidas e rodapé)
@@ -376,6 +449,10 @@ Se `gtag` ou `fbq` estiverem na página, os dois leads também disparam `generat
 - [ ] Publicar o blog em https://veroconsorciosbr.com.br/blog/ (hoje o endereço responde "página não encontrada") ou trocar `CONFIG.blogUrl` pelo endereço certo
 - [ ] Revisar as premissas do Mecanismo de Alavancagem (27%, poupança e renda fixa) e as taxas do bloco Benefícios quando a Selic mudar
 - [ ] Confirmar o uso dos logos do BACEN e da ABAC (a ABAC tem regras para associados)
+- [x] Google Tag Manager (`GTM-WD26V7W4`) na LP principal, com os eventos de acesso, rupturas de sessão e segurança
+- [ ] GA4 dentro do GTM: importar `tools/gtm/gtm-lp-consorcios.json`, pôr o ID `G-` e publicar (ver [Google Tag Manager e GA4](#google-tag-manager-e-ga4-lp-principal))
+- [ ] No GA4: dimensões personalizadas, eventos-chave (`lead_simulacao`, `lead_alavancagem`) e conversões no Google Ads
+- [ ] Aviso de cookies com o Modo de consentimento do Google (recomendado pela LGPD)
 
 ## LP Vero Planejamento
 

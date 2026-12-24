@@ -3,6 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============================================================
+     RASTREAMENTO: Google Tag Manager (contêiner GTM-WD26V7W4), com o código de
+     instalação atual do Google, o mais alto possível no <head>. O GA4 e as outras
+     tags (Google Ads, Meta…) são configurados no próprio GTM: veja "Google Tag
+     Manager e GA4" no README e o arquivo de importação tools/gtm/.
+     As marcas htmlmin:ignore deixam o código do Google fora da minificação do
+     gerador (a função gtag precisa manter o nome).
+     Eventos enviados ao window.dataLayer, sempre sem nome, e-mail, telefone ou
+     o que foi digitado (lista completa e parâmetros no README):
+       acessos e rupturas: secao_vista · rolagem · saida_pagina
+       formulários: form_inicio · form_erro · form_falha · form_abandono
+       simulador: simulacao_iniciada · simulacao_etapa1 · lead_simulacao
+       alavancagem: alavancagem_popup_aberto · lead_alavancagem
+       cliques: whatsapp_clique · blog_clique · ecossistema_clique · linkedin_clique
+                tema_alterado · contemplada_interesse · contempladas_segmento
+       trabalhe conosco: curriculo_enviado
+       segurança: alerta_seguranca
+     ============================================================ -->
+<!-- htmlmin:ignore -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WD26V7W4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<!-- htmlmin:ignore -->
 <!-- Modo claro/escuro: aplica a escolha salva antes da pintura (evita piscar) -->
 <script>try{if(localStorage.getItem('vero-tema')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 
@@ -19,14 +45,6 @@
 <meta property="og:title" content="Consórcio com estratégia: conquiste sem pagar juros | Vero Consórcios">
 <meta property="og:description" content="Simule seu consórcio de imóvel, veículo ou investimento e receba um plano personalizado.">
 <!-- <meta property="og:image" content="https://seudominio.com.br/assets/img/og.jpg"> -->
-
-<!-- ============================================================
-     RASTREAMENTO — cole aqui o Google Tag Manager / Meta Pixel.
-     Eventos enviados ao window.dataLayer:
-       simulacao_iniciada · simulacao_etapa1 · lead_simulacao
-       alavancagem_popup_aberto · lead_alavancagem · tema_alterado
-       curriculo_enviado · linkedin_clique · blog_clique
-     ============================================================ -->
 
 <!-- Tipografia da marca: Famels (comercial) com Manrope como substituta oficial + Poppins -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2405,9 +2423,11 @@ html[data-theme="light"] dialog::backdrop{background:rgba(13,27,42,.36)}
     <ul><li>Enviar o resultado da simulação e entrar em contato com uma proposta;</li><li>Verificar a elegibilidade junto às administradoras parceiras;</li><li>Enviar notificações sobre a sua simulação, mediante o seu consentimento.</li></ul>
     <h4>3. Compartilhamento</h4>
     <p>Os dados podem ser compartilhados apenas com administradoras de consórcio parceiras, para fins de cotação e contratação. Não vendemos dados pessoais.</p>
-    <h4>4. Seus direitos (LGPD)</h4>
+    <h4>4. Cookies e medição de acessos</h4>
+    <p>Usamos o Google Tag Manager e o Google Analytics para medir os acessos e o uso desta página (páginas e seções vistas, cliques, rolagem, uso dos formulários, origem da visita, dispositivo e região aproximada) e para identificar acessos suspeitos. Essas ferramentas usam cookies e não recebem o seu nome, e-mail, telefone nem o que você digita nos formulários. Você pode bloquear ou apagar os cookies nas configurações do seu navegador.</p>
+    <h4>5. Seus direitos (LGPD)</h4>
     <p>Você pode solicitar acesso, correção, portabilidade ou exclusão dos seus dados e revogar o consentimento a qualquer momento pelo e-mail contato@veroconsorciosbr.com.br.</p>
-    <h4>5. Termos de uso</h4>
+    <h4>6. Termos de uso</h4>
     <p>As simulações são estimativas e não constituem proposta comercial, garantia de contemplação ou de rentabilidade. As condições finais dependem do grupo escolhido e da análise da administradora.</p>
   </div>
 </dialog>
@@ -2911,7 +2931,156 @@ var CONFIG = {
   var COMPACT = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.dataLayer = window.dataLayer || [];
-  function track(ev, data) { var o = { event: ev }; for (var k in data) o[k] = data[k]; window.dataLayer.push(o); }
+  // Cada evento zera os parâmetros que os anteriores deixaram: no GTM, um valor enviado ao dataLayer continua valendo
+  // nos eventos seguintes, e o GA4 receberia, por exemplo, a seção ou o formulário de um evento antigo.
+  var chavesUsadas = {};
+  function track(ev, data) {
+    var o = { event: ev }, k;
+    for (k in chavesUsadas) o[k] = undefined;
+    for (k in data) { o[k] = data[k]; chavesUsadas[k] = true; }
+    window.dataLayer.push(o);
+  }
+
+  /* ---------------- Rastreio: rupturas de sessão e sinais de segurança ----------------
+     Mostra no GA4 (pelo GTM) até onde cada visita chega e onde ela se interrompe: seções vistas, rolagem, formulários
+     começados, com erro, com falha no envio ou largados, e a seção em que a pessoa saiu da página. Também avisa sinais
+     de abuso (alerta_seguranca). Nunca envia o que foi digitado: só nomes de campos e de seções, números e códigos. */
+  var rastro = (function () {
+    function alerta(tipo, dados) { var o = { tipo: tipo }; for (var k in dados) o[k] = dados[k]; track('alerta_seguranca', o); }
+    function host(u) { try { return new URL(u).hostname; } catch (e) { return ''; } }
+
+    // Página aberta dentro de outro site (iframe) ou num endereço que não é da Vero (cópia da página)
+    try {
+      if (window.top !== window.self) {
+        var pai = location.ancestorOrigins && location.ancestorOrigins.length ? location.ancestorOrigins[0] : document.referrer;
+        alerta('iframe', { detalhe: host(pai) || 'desconhecido' });
+      }
+    } catch (e) { alerta('iframe', { detalhe: 'desconhecido' }); }
+    var h = location.hostname;
+    var local = !h || h === 'localhost' || h === '[::1]' || /^(127\.|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || /\.translate\.goog$/.test(h);
+    if (!local && !/(^|\.)veroconsorciosbr\.com\.br$/.test(h)) alerta('dominio_nao_oficial', { detalhe: h.slice(0, 100) });
+    // Navegador controlado por programa (robôs, testes automatizados e ferramentas como o PageSpeed também aparecem aqui)
+    if (navigator.webdriver) alerta('automacao', { detalhe: 'navegador automatizado' });
+    // Atalhos para abrir o código ou as ferramentas do desenvolvedor (bloqueados pela proteção de conteúdo): uma vez por visita
+    var inspecionou = false;
+    function inspecao(atalho) { if (!inspecionou) { inspecionou = true; alerta('inspecao_codigo', { detalhe: atalho }); } }
+
+    // Seções na ordem da página (as de dentro vêm logo depois da que as contém). Conta como vista a seção que cruza o
+    // meio da tela; a "seção atual" é a mais interna que está ali.
+    var SECOES = [['inicio', '.hero'], ['quem-somos', '#quem-somos'], ['contempladas', '#contempladas'], ['como-funciona', '#como-funciona'],
+      ['solucoes', '#solucoes'], ['alavancagem', '#alavancagem'], ['beneficios', '#beneficios'], ['utilizacoes', '#utilizacoes'],
+      ['depoimentos', '#depoimentos'], ['duvidas', '#duvidas'], ['trabalhe-conosco', '#trabalhe-conosco'], ['rodape', 'footer.ftr']];
+    var secoes = [], vista = {}, naTela = {}, ultima = 'inicio';
+    SECOES.forEach(function (s) { var el = $(s[1]); if (el) secoes.push({ nome: s[0], el: el }); });
+    function nomeDe(el) { for (var i = 0; i < secoes.length; i++) if (secoes[i].el === el) return secoes[i].nome; }
+    function secaoAtual() {
+      for (var i = secoes.length - 1; i >= 0; i--) if (naTela[secoes[i].nome]) return secoes[i].nome;
+      return ultima;
+    }
+    function marca(nome, dentro) {
+      naTela[nome] = dentro;
+      if (dentro && !vista[nome]) { vista[nome] = true; track('secao_vista', { secao: nome }); }
+      ultima = secaoAtual();
+    }
+    if ('IntersectionObserver' in window) {
+      var meio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { marca(nomeDe(e.target), e.isIntersecting); });
+      }, { rootMargin: '-49% 0px -50% 0px' });
+      // o rodapé é baixo e pode nunca chegar ao meio da tela: conta quando 1/4 dele aparece
+      var baixo = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { marca('rodape', e.intersectionRatio >= 0.25); });
+      }, { threshold: [0, 0.25] });
+      secoes.forEach(function (s) { (s.nome === 'rodape' ? baixo : meio).observe(s.el); });
+    }
+
+    // Rolagem: 25, 50, 75 e 90% da página, uma vez cada
+    var MARCOS = [25, 50, 75, 90], marcou = {}, rolMax = 0, pedido = false;
+    function rolagem() {
+      pedido = false;
+      var total = document.documentElement.scrollHeight;
+      var pct = total ? Math.min(100, Math.round((window.pageYOffset + window.innerHeight) / total * 100)) : 0;
+      if (pct > rolMax) rolMax = pct;
+      MARCOS.forEach(function (m) { if (rolMax >= m && !marcou[m]) { marcou[m] = true; track('rolagem', { percentual: m }); } });
+    }
+    window.addEventListener('scroll', function () { if (!pedido) { pedido = true; requestAnimationFrame(rolagem); } }, { passive: true });
+    // a primeira medida espera a página carregar inteira (antes das imagens a altura total ainda é menor)
+    if (document.readyState === 'complete') rolagem(); else window.addEventListener('load', rolagem);
+
+    // Formulários: até onde a pessoa chegou (etapa), o último campo em que mexeu e se enviou
+    var ORDEM = { simulador: 1, popup: 1, dados: 2 }, forms = {};
+    function estado(n) { return forms[n] || (forms[n] = {}); }
+    function etapa(n, e) {
+      var s = estado(n);
+      if (!s.desde) s.desde = performance.now();
+      if (!s.etapa || ORDEM[e] > ORDEM[s.etapa]) s.etapa = e;
+    }
+    var APELIDOS = { tel: 'telefone', sal: 'salario', cv: 'curriculo' };
+    function nomeCampo(caixa) { var c = caixa.getAttribute('data-f').replace(/^tc-/, ''); return APELIDOS[c] || c; }
+    function campo(el) {
+      var b = el && el.closest && el.closest('[data-f]');
+      return b ? nomeCampo(b) : (el && el.name) || '';
+    }
+    var TEXTO = /^(text|email|tel|search|url|number)$/;
+    function observa(n, form) {
+      if (!form) return;
+      function toque(alvo, digitou) {
+        var c = campo(alvo); if (!c) return;
+        var s = estado(n); s.ultimo = c;
+        if (digitou) s.digitou = true;
+        if (!s.tocou) { s.tocou = true; track('form_inicio', { formulario: n }); }
+        etapa(n, 'dados');
+      }
+      // digitação, colar e preenchimento automático do navegador disparam "input"; valor posto por programa, não
+      form.addEventListener('input', function (e) { var t = e.target; toque(t, t.tagName === 'TEXTAREA' || TEXTO.test(t.type || '')); });
+      form.addEventListener('change', function (e) { toque(e.target, false); });
+      form.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-v]'); if (b) toque(b, false); });
+    }
+    // Texto com cara de ataque (código, SQL, caminho de arquivo, modelo): o alerta leva só o nome do campo
+    var SUSPEITO = /<\s*\/?\s*(script|iframe|img|svg|object|embed|style|link|meta|body|a)\b|javascript\s*:|\bon[a-z]+\s*=|\bunion\b[\s\S]{0,40}\bselect\b|\bselect\b[\s\S]{0,60}\bfrom\b|\b(drop|truncate|alter)\s+table\b|['"`]\s*(or|and)\s+['"`]?\w+['"`]?\s*=|;\s*(drop|delete|insert|update|exec)\b|\.\.[\/\\]|\$\{|\{\{|%3c|%27|%22|&#x?[0-9a-f]+;?/i;
+    var suspeitos = {};
+    // Chamado em toda tentativa de envio, com o resultado da validação
+    function envio(n, form, ok) {
+      $$('input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), textarea', form).forEach(function (i) {
+        var c = campo(i) || i.name || i.id, chave = n + ':' + c;
+        if (!suspeitos[chave] && SUSPEITO.test(i.value || '')) { suspeitos[chave] = true; alerta('entrada_suspeita', { formulario: n, detalhe: c }); }
+      });
+      if (!ok) {
+        var campos = $$('[data-f].invalid', form).map(nomeCampo);
+        track('form_erro', { formulario: n, campos: campos.join(',') || 'outro' });
+        return;
+      }
+      var s = estado(n), agora = performance.now();
+      // rápido demais para uma pessoa, ou com os campos de texto preenchidos sem nenhuma digitação (por programa)
+      if (agora < 3000) alerta('envio_rapido', { formulario: n, detalhe: 'aos ' + (agora / 1000).toFixed(1) + 's da página' });
+      else if (!s.digitou) alerta('envio_sem_digitacao', { formulario: n, detalhe: 'campos de texto preenchidos sem digitação' });
+      s.enviado = true;
+    }
+    function falha(n, http) {
+      track('form_falha', { formulario: n, http: http || 0 });
+      if (http === 429) alerta('envio_bloqueado', { formulario: n, detalhe: 'muitos envios em pouco tempo (http 429)' });
+      else if (http === 403) alerta('envio_bloqueado', { formulario: n, detalhe: 'envio recusado (http 403)' });
+    }
+
+    // Saída: fechar, sair ou trocar de aba/app. Uma vez por visita à página (de novo se ela voltar pelo botão Voltar).
+    var saiu = false;
+    function saida() {
+      if (saiu) return; saiu = true;
+      rolagem();
+      for (var n in forms) {
+        var s = forms[n];
+        if (s.etapa && !s.enviado && !s.avisado) {
+          s.avisado = true;
+          track('form_abandono', { formulario: n, etapa: s.etapa, ultimo_campo: s.ultimo || 'nenhum', tempo_s: Math.round((performance.now() - s.desde) / 1000) });
+        }
+      }
+      track('saida_pagina', { ultima_secao: secaoAtual(), rolagem_max: rolMax, tempo_s: Math.round(performance.now() / 1000) });
+    }
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saida(); });
+    window.addEventListener('pagehide', saida);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) saiu = false; });
+
+    return { observa: observa, etapa: etapa, envio: envio, falha: falha, inspecao: inspecao };
+  })();
   // Padrão do manual: R$ 1,4 mi · R$ 247,9 mil
   function brlShort(v) { return 'R$ ' + COMPACT.format(v).replace(/\s?mi$/, ' mi').replace(/\s?mil$/, ' mil'); }
   function waLink(msg) { return 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent(msg.replace(/ /g, ' ')); }
@@ -2932,6 +3101,9 @@ var CONFIG = {
         (mod && (e.shiftKey || e.altKey) && (k === 'KeyI' || k === 'KeyJ' || k === 'KeyC' || k === 'KeyK')) ||   // ferramentas do desenvolvedor
         (mod && (k === 'KeyC' || k === 'KeyX' || k === 'KeyA') && !campo(e.target));                             // copiar e selecionar tudo fora dos campos
       if (bloqueia) { e.preventDefault(); e.stopPropagation(); }
+      if (e.key === 'F12') rastro.inspecao('F12');
+      else if (mod && k === 'KeyU') rastro.inspecao('ver código-fonte');
+      else if (mod && (e.shiftKey || e.altKey) && /^Key[IJCK]$/.test(k)) rastro.inspecao('ferramentas do desenvolvedor');
     }, true);
   })();
 
@@ -3087,7 +3259,7 @@ var CONFIG = {
     $$('[data-chip]').forEach(function (b) { b.classList.toggle('on', +b.getAttribute('data-chip') === v); });
     if (v > 0) $('#simErr').textContent = '';
   }
-  function markStarted() { if (!started) { started = true; track('simulacao_iniciada', { categoria: S.cat }); } }
+  function markStarted() { if (!started) { started = true; track('simulacao_iniciada', { categoria: S.cat }); rastro.etapa('simulacao', 'simulador'); } }
 
   $$('[data-cat]', front).forEach(function (b) {
     b.addEventListener('click', function () { setCat(b.getAttribute('data-cat')); markStarted(); });
@@ -3142,9 +3314,11 @@ var CONFIG = {
     setValor(valor());
     if (S.mode === 'credito' && S.credito <= 0) {
       $('#simErr').textContent = 'Valor zerado: escolha um crédito acima de R$ 0 para simular.';
+      track('form_erro', { formulario: 'simulacao', campos: 'valor' });
       rangeEl.focus(); return;
     }
     track('simulacao_etapa1', { categoria: S.cat, modo: S.mode, credito: Math.round(S.credito), parcela: Math.round(S.parcela) });
+    rastro.etapa('simulacao', 'dados');
     flip(true);
     setTimeout(function () { $('#fNome').focus({ preventScroll: true }); }, reduceMotion ? 0 : 650);
   });
@@ -3154,6 +3328,7 @@ var CONFIG = {
      SIMULADOR — Etapa 2 (captação)
      ================================================================== */
   var form = $('#leadForm');
+  rastro.observa('simulacao', form);
   function maskPhone(v) {
     var d = v.replace(/\D/g, '').slice(0, 11);
     if (d.length <= 2) return d.length ? '(' + d : '';
@@ -3217,19 +3392,23 @@ var CONFIG = {
     return out;
   }
 
-  // Envia o lead ao CRM (POST JSON) sem deixar o cliente esperando se o CRM demorar
-  function postLead(lead, done) {
+  // Envia o lead ao CRM (POST JSON) sem deixar o cliente esperando se o CRM demorar.
+  // Uma resposta de erro ou a falta de conexão viram o evento form_falha (o cliente vê a confirmação mesmo assim).
+  function postLead(lead, done, formulario) {
     if (!CONFIG.leadEndpoint || !window.fetch) { done(); return; }
     var fired = false, end = function () { if (!fired) { fired = true; done(); } };
     var t = setTimeout(end, 4000);
     fetch(CONFIG.leadEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead), keepalive: true })
-      .catch(function () { /* falha silenciosa: a confirmação aparece mesmo assim */ })
+      .then(function (r) { if (!r.ok) rastro.falha(formulario, r.status); })
+      .catch(function () { rastro.falha(formulario, 0); })
       .then(function () { clearTimeout(t); end(); });
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!validate()) return;
+    var ok = validate();
+    rastro.envio('simulacao', form, ok);
+    if (!ok) return;
     var c = cat();
     var lead = {
       nome: $('#fNome').value.trim(),
@@ -3243,11 +3422,10 @@ var CONFIG = {
       utm: utms()
     };
     var btn = $('#leadSubmit'); btn.disabled = true;
-    // Conversão (sem dados pessoais) para GTM / Google Ads / Meta
+    // Conversão (sem dados pessoais): o GTM leva o lead_simulacao ao GA4 e ao Google Ads; o Meta Pixel, se instalado, recebe o Lead
     track('lead_simulacao', { categoria: S.cat, modo: S.mode, credito: lead.credito, parcela: lead.parcela });
-    if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'BRL', value: lead.credito });
     if (window.fbq) window.fbq('track', 'Lead');
-    postLead(lead, function () { btn.disabled = false; showResult(lead); });
+    postLead(lead, function () { btn.disabled = false; showResult(lead); }, 'simulacao');
   });
 
   /* ---------------- Etapa 3 · retorno ----------------
@@ -3369,6 +3547,7 @@ var CONFIG = {
 
   /* ---------------- Pop-up: Montar estratégia de alavancagem ---------------- */
   var aDlg = $('#alavDlg'), aForm = $('#aForm'), aCred = $('#aCred'), aRange = $('#aRange'), aTel = $('#aTel');
+  rastro.observa('alavancagem', aForm);
   var aSt = { credito: AL.credito.padrao, inicio: '', contato: 'WhatsApp', horario: '', ctx: {} };
   function aRender() {
     if (document.activeElement !== aCred) aCred.value = NUM.format(aSt.credito);
@@ -3414,6 +3593,7 @@ var CONFIG = {
     aSt.credito = ctx.credito; aRender();
     if (aDlg.showModal) aDlg.showModal(); else aDlg.setAttribute('open', '');
     track('alavancagem_popup_aberto', { credito: aSt.credito });
+    rastro.etapa('alavancagem', 'popup');
     setTimeout(function () { $('#aNome').focus({ preventScroll: true }); }, 60);
   }
   function closeAlavDlg() {
@@ -3428,7 +3608,9 @@ var CONFIG = {
   });
   aForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (!aValidate()) return;
+    var ok = aValidate();
+    rastro.envio('alavancagem', aForm, ok);
+    if (!ok) return;
     var lead = {
       tipo: 'alavancagem_financeira',
       nome: $('#aNome').value.trim(),
@@ -3445,7 +3627,6 @@ var CONFIG = {
     };
     var btn = $('#aSubmit'); btn.disabled = true;
     track('lead_alavancagem', { credito: lead.credito, inicio: lead.inicio, preferencia_contato: lead.preferencia_contato, melhor_horario: lead.melhor_horario });
-    if (window.gtag) window.gtag('event', 'generate_lead', { currency: 'BRL', value: lead.credito });
     if (window.fbq) window.fbq('track', 'Lead');
     postLead(lead, function () {
       btn.disabled = false;
@@ -3455,7 +3636,7 @@ var CONFIG = {
       aForm.hidden = true; $('#aDone').hidden = false;
       aDlg.scrollTop = 0;
       $('#aDoneTitle').focus({ preventScroll: true });
-    });
+    }, 'alavancagem');
   });
 
   /* ==================================================================
@@ -3661,6 +3842,7 @@ var CONFIG = {
      ================================================================== */
   (function trabalheConosco() {
     var tcForm = $('#tcForm'); if (!tcForm) return;
+    rastro.observa('trabalhe_conosco', tcForm);
     var TC = CONFIG.trabalheConosco || {}, MB = TC.maxMB || 5, MAX = MB * 1048576, EXT = /\.(pdf|docx?)$/i;
     var nome = $('#tcNome'), tel = $('#tcTel'), email = $('#tcEmail'), sal = $('#tcSal'), cv = $('#tcCv'), drop = $('#tcDrop'), aceite = $('#tcAceite');
     var cvName = $('#tcCvName'), cvInfo = $('#tcCvInfo'), nomePadrao = cvName.textContent, infoPadrao = cvInfo.textContent, arquivo = null;
@@ -3742,7 +3924,10 @@ var CONFIG = {
 
     tcForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (btn.disabled || !valida()) return;
+      if (btn.disabled) return;
+      var ok = valida();
+      rastro.envio('trabalhe_conosco', tcForm, ok);
+      if (!ok) return;
       var d = { nome: nome.value.trim(), telefone: tel.value.replace(/\D/g, ''), email: email.value.trim(), salario: salario(sal.value) };
       if (!TC.endpoint || !window.fetch || !window.FormData) {
         var para = TC.email || 'contato@veroconsorciosbr.com.br';
@@ -3760,10 +3945,10 @@ var CONFIG = {
       for (var k in u) fd.append(k, u[k]);
       btn.disabled = true; btn.textContent = 'Enviando…'; erroGeral.textContent = '';
       var ctrl = window.AbortController ? new AbortController() : null;
-      var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000);
+      var t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 30000), http = 0;
       fetch(TC.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctrl ? ctrl.signal : undefined })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); concluido(d, 'endpoint'); })
-        .catch(function () { erroGeral.textContent = 'Não conseguimos enviar agora. Tente de novo em instantes ou mande o currículo para ' + (TC.email || 'o nosso e-mail') + '.'; })
+        .then(function (r) { if (!r.ok) { http = r.status; throw new Error('HTTP ' + r.status); } concluido(d, 'endpoint'); })
+        .catch(function () { rastro.falha('trabalhe_conosco', http); erroGeral.textContent = 'Não conseguimos enviar agora. Tente de novo em instantes ou mande o currículo para ' + (TC.email || 'o nosso e-mail') + '.'; })
         .then(function () { clearTimeout(t); btn.disabled = false; btn.innerHTML = btnHtml; });
     });
 
