@@ -399,7 +399,7 @@ São sinais, não provas: um teste com ferramenta automatizada aparece como `aut
 
 ### Configurar o GA4 no GTM (uma vez)
 
-1. **GA4**: em [analytics.google.com](https://analytics.google.com), *Administrador › Fluxos de dados › Web* (crie o fluxo para `veroconsorciosbr.com.br`, se não existir) e copie o **ID de medição** (`G-XXXXXXXXXX`).
+1. **GA4**: em [analytics.google.com](https://analytics.google.com), *Administrador › Coleta e modificação de dados › Fluxos de dados › Web* (crie o fluxo para `veroconsorciosbr.com.br`, se não existir) e copie o **ID de medição** (`G-XXXXXXXXXX`).
 2. **Importar no GTM**: em [tagmanager.google.com](https://tagmanager.google.com), contêiner `GTM-WD26V7W4` › *Administrador › Importar contêiner* › arquivo `tools/gtm/gtm-lp-consorcios.json` › espaço de trabalho *Existente* › **Mesclar** › *Renomear tags, acionadores e variáveis conflitantes* › *Confirmar*. Isso cria:
    - a variável **`GA4 - ID de medição`** (constante);
    - a tag **`GA4 - Google tag`** (todas as páginas: carrega o GA4 e envia o `page_view`);
@@ -413,14 +413,15 @@ Sem importar: crie as mesmas peças à mão. Uma tag *Evento do Google Analytics
 
 ### Depois, no GA4
 
-1. **Dimensões personalizadas** (*Administrador › Definições personalizadas › Criar dimensão*, escopo *Evento*), com o mesmo nome do parâmetro: `secao`, `ultima_secao`, `percentual`, `formulario`, `etapa`, `ultimo_campo`, `campos`, `http`, `tipo`, `detalhe`, `origem`, `categoria`. **Métricas personalizadas**: `tempo_s` (segundos), `rolagem_max` e `credito` (moeda). O GA4 só mostra os parâmetros a partir do dia em que eles são registrados.
-2. **Eventos-chave** (*Administrador › Eventos*): marque `lead_simulacao` e `lead_alavancagem` (e `whatsapp_clique`, se quiser contar o contato pelo WhatsApp). Depois importe-os no Google Ads como conversões.
-3. **Medição otimizada** (*Fluxos de dados › Web*): pode desligar *Interações com formulários*, que fica duplicada com `form_inicio` e os leads. As outras podem ficar ligadas.
-4. **Relatórios** (*Explorar*):
+1. **Retenção de dados**: *Administrador › Coleta e modificação de dados › Retenção de dados* › **14 meses**. O padrão é 2 meses, e as explorações (funil, forma livre) só enxergam esse período.
+2. **Dimensões personalizadas** (*Administrador › Exibição de dados › Definições personalizadas › Criar dimensão personalizada*, escopo *Evento*), com o mesmo nome do parâmetro: `secao`, `ultima_secao`, `percentual`, `formulario`, `etapa`, `ultimo_campo`, `campos`, `http`, `tipo`, `detalhe`, `origem`, `categoria`. **Métricas personalizadas**: `tempo_s` (segundos), `rolagem_max` e `credito` (moeda). O GA4 só mostra os parâmetros a partir do dia em que eles são registrados.
+3. **Eventos principais** (as antigas conversões; *Administrador › Exibição de dados › Eventos principais › Novo evento principal*): `lead_simulacao` e `lead_alavancagem` (e `whatsapp_clique`, se quiser contar o contato pelo WhatsApp), com o nome exato. Depois importe-os no Google Ads como conversões.
+4. **Medição otimizada** (*Administrador › Coleta e modificação de dados › Fluxos de dados › Web*): pode desligar *Interações com formulários*, que fica duplicada com `form_inicio` e os leads. As outras podem ficar ligadas.
+5. **Relatórios** (*Explorar*):
    - **Onde as visitas se interrompem**: *Forma livre* com a dimensão `ultima_secao` e a contagem do evento `saida_pagina`.
    - **Funil do simulador**: *Exploração de funil* com `simulacao_iniciada` → `simulacao_etapa1` → `form_inicio` (formulario = simulacao) → `lead_simulacao`. Faça o mesmo com `alavancagem_popup_aberto` → `form_inicio` → `lead_alavancagem`.
    - **Campos que travam**: `form_erro` por `campos`, e `form_abandono` por `ultimo_campo` e `etapa`.
-   - **Segurança**: `alerta_seguranca` por `tipo` e `detalhe`, com país, cidade, navegador e origem do tráfego. Dica: crie um alerta em *Insights* para quando o evento passar de um número por dia.
+   - **Segurança**: `alerta_seguranca` por `tipo` e `detalhe`, com país, cidade, navegador e origem do tráfego.
 
 **LGPD.** A Política de Privacidade (modal `#privacy`) ganhou o item *Cookies e medição de acessos*. O GTM e o GA4 usam cookies; para pedir consentimento antes de medir, recomenda-se um aviso de cookies com o *Modo de consentimento* do Google (ainda não instalado).
 
@@ -451,7 +452,7 @@ Sem importar: crie as mesmas peças à mão. Uma tag *Evento do Google Analytics
 - [ ] Confirmar o uso dos logos do BACEN e da ABAC (a ABAC tem regras para associados)
 - [x] Google Tag Manager (`GTM-WD26V7W4`) na LP principal, com os eventos de acesso, rupturas de sessão e segurança
 - [ ] GA4 dentro do GTM: importar `tools/gtm/gtm-lp-consorcios.json`, pôr o ID `G-` e publicar (ver [Google Tag Manager e GA4](#google-tag-manager-e-ga4-lp-principal))
-- [ ] No GA4: dimensões personalizadas, eventos-chave (`lead_simulacao`, `lead_alavancagem`) e conversões no Google Ads
+- [ ] No GA4: retenção de 14 meses, dimensões personalizadas, eventos principais (`lead_simulacao`, `lead_alavancagem`) e conversões no Google Ads
 - [ ] Aviso de cookies com o Modo de consentimento do Google (recomendado pela LGPD)
 
 ## LP Vero Planejamento
